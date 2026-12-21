@@ -15,7 +15,6 @@ import { findAccountByHandle } from '../src/friends/service'
 
 const migrations = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'migrations')
 const ALL_IDS = CHAMPION_DEFS.map((d) => d.id)
-const CLAIM = 'qa-claim-secret'
 
 let app: FastifyInstance
 let ip = 0
@@ -34,13 +33,12 @@ async function profileOf(accessToken: string) {
   return res.json() as { data: { unlockedChampions: string[] } }
 }
 
-async function register(username: string, claim?: string) {
-  const res = await post('/auth/register', { username, password: 'a strong password', claim })
+async function register(username: string) {
+  const res = await post('/auth/register', { username, password: 'a strong password' })
   return res
 }
 
 beforeAll(async () => {
-  process.env.RESERVED_CLAIM_SECRET = CLAIM
   const db = await getDb()
   await migrate(db, migrations)
   app = await buildApp({ db })
@@ -48,7 +46,6 @@ beforeAll(async () => {
 })
 
 afterAll(async () => {
-  delete process.env.RESERVED_CLAIM_SECRET
   if (app) await app.close()
   await closeDb()
 })
@@ -129,28 +126,26 @@ describe('owner rename boot migration', () => {
 })
 
 describe('reserved identities', () => {
-  test('a reserved name needs the claim secret', async () => {
-    const plain = await register('moon')
-    expect(plain.statusCode).toBe(403)
-    expect(plain.json().error).toBe('username-reserved')
-
-    const wrong = await register('moon', 'not-the-secret')
-    expect(wrong.statusCode).toBe(403)
-
-    const right = await register('Moon', CLAIM)
-    expect(right.statusCode).toBe(201)
-    expect(right.json().account.publicId).toBe('moon#2')
-    const profile = await profileOf(right.json().accessToken)
+  test('a reserved name registers first-come without any secret', async () => {
+    const first = await register('Moon')
+    expect(first.statusCode).toBe(201)
+    expect(first.json().account.publicId).toBe('moon#2')
+    const profile = await profileOf(first.json().accessToken)
     expect([...profile.data.unlockedChampions].sort()).toEqual([...ALL_IDS].sort())
 
     // Once created the unique indexes keep it: no second moon, any case.
-    const taken = await register('MOON', CLAIM)
+    const taken = await register('MOON')
     expect(taken.statusCode).toBe(409)
     expect(taken.json().error).toBe('username-taken')
+
+    // The owner signs in normally afterwards.
+    const login = await post('/auth/login', { username: 'moon', password: 'a strong password' })
+    expect(login.statusCode).toBe(200)
+    expect(login.json().account.publicId).toBe('moon#2')
   })
 
-  test('the claim only unlocks reserved names, never a random public ID', async () => {
-    const res = await register('Somebody Else', CLAIM)
+  test('a normal user keeps a normal ID and the starter unlocks', async () => {
+    const res = await register('Somebody Else')
     expect(res.statusCode).toBe(201)
     expect(res.json().account.publicId).toMatch(/^somebody-else#\d+$/)
     expect(res.json().account.publicId).not.toBe('moon#2')

@@ -11,11 +11,7 @@ import { withTransaction, type Queryable } from '../db'
 import { emptyProfile, normalizeProfile } from '../profile'
 import { hashPassword, verifyPassword } from './passwords'
 import { hashRefreshToken, newRefreshToken, refreshExpiry, signAccessToken } from './tokens'
-import {
-  claimMatches,
-  hasReservedIdentity,
-  reservedIdentityFor,
-} from '../accounts/identity'
+import { hasReservedIdentity, reservedIdentityFor } from '../accounts/identity'
 
 export interface AccountRow {
   id: string
@@ -166,14 +162,12 @@ export interface RegisterInput {
   username: string
   password: string
   guestId?: string
-  /** Proof for a reserved name; compared to RESERVED_CLAIM_SECRET. */
-  claim?: string
 }
 
 /**
  * Creates (or upgrades a guest into) a registered account.
- * Reserved names require an environment-set claim, and privileged accounts
- * are granted the full roster here, idempotently.
+ * Reserved names are first-come, first-served (no secret), and privileged
+ * accounts are granted the full roster here, idempotently.
  */
 export async function registerAccount(db: Queryable, input: RegisterInput): Promise<AccountRow> {
   const display = normalizeUsername(input.username)
@@ -183,11 +177,10 @@ export async function registerAccount(db: Queryable, input: RegisterInput): Prom
   const existing = await db.query<AccountRow>('SELECT * FROM accounts WHERE username_key = $1', [key])
   if (existing.rows[0]) throw new AuthError('username-taken', 409)
 
-  // A reserved name can only be created by someone holding the claim secret.
-  // Checked before any row is written, so the race is settled by the unique
-  // index plus this gate: the first valid claim creates it, everyone else 409.
+  // Reserved names are claimed first-come, first-served. The check above
+  // rejects an existing name; a simultaneous race is settled by the unique
+  // indexes (the short window is accepted).
   const reserved = reservedIdentityFor(key)
-  if (reserved && !claimMatches(input.claim)) throw new AuthError('username-reserved', 403)
 
   const passwordHash = await hashPassword(input.password)
   const { publicId, discriminator } = reserved

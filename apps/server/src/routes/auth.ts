@@ -23,9 +23,6 @@ const registerBody = z.object({
   username,
   password,
   guestId: z.string().uuid().optional(),
-  // Only used for reserved names (limitless / moon); checked server-side
-  // against RESERVED_CLAIM_SECRET and never echoed back.
-  claim: z.string().min(1).max(200).optional(),
 })
 const loginBody = z.object({
   username,

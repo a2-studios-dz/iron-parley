@@ -2,6 +2,12 @@
 
 ## 2026-12-21
 
+### 1.4.1 - Reserved names are first-come, no secret
+- **`limitless` and `moon` register without a secret.** The `RESERVED_CLAIM_SECRET` requirement is gone: no header, field or environment variable is needed. The first registration takes the name (the short race window is accepted).
+- **Fixed identities stay.** `limitless` registers as `limitless#1` and `moon` as `moon#2`, both with all 39 champions granted server-side on registration. Once taken they are locked normally: a second registration is rejected and the owner signs in with a normal login.
+- **Backend needs no extra secret.** It runs with only `OWNER_USERNAME=limitless` set, or without it. The owner rename boot migration is unchanged and idempotent.
+- Version 1.4.1 everywhere (`package.json` is the single source); Android `versionName 1.4.1`, `versionCode 14100`.
+
 ### 1.4.0 - Sign in first, and a form the keyboard cannot shrink
 - **Sign in / sign up comes first.** On launch the account gate opens before the menu, big and clear, with Sign up and Sign in tabs. A device that already holds a registered session goes straight to the menu. "Continue as guest" is a small secondary link, remembered only in `sessionStorage`: it survives a reload in the same tab but never bypasses the gate on a fresh launch.
 - **The keyboard no longer shrinks the form.** Root cause: the account dialog lived inside the scaled 1344x756 stage, and the stage scale is `min(vw, vh) / 756`, so when the on-screen keyboard reduced the viewport height the whole form scaled down with it. The gate and dialog are now portalled to `document.body` with fixed pixel sizing: the keyboard shrinks the overlay, which scrolls, while the panel keeps its size and the focused field and submit stay reachable.

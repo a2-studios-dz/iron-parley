@@ -2,16 +2,11 @@
  * Reserved account identities.
  *
  * 'limitless' and 'moon' are privileged names: they always get the fixed
- * public IDs limitless#1 / moon#2 and the full roster. They are reserved
- * before creation, so a stranger can never register them first, and the
- * unique username/public-id indexes keep them locked afterwards.
- *
- * Claiming a reserved name needs RESERVED_CLAIM_SECRET (an environment
- * secret, never stored in the repository). Without it reserved registration
- * is simply refused: a closed door, never a takeover.
+ * public IDs limitless#1 / moon#2 and the full roster. They are claimed
+ * first-come, first-served: the first registration takes the name without any
+ * secret, and the unique username/public-id indexes keep it locked afterwards
+ * (a second registration is rejected and the owner signs in normally).
  */
-
-import { createHash, timingSafeEqual } from 'node:crypto'
 
 export interface ReservedIdentity {
   username: string
@@ -42,16 +37,4 @@ export function hasReservedIdentity(account: {
   const reserved = reservedIdentityFor(account.username_key)
   if (!reserved || !account.public_id) return false
   return account.public_id.toLowerCase() === reserved.publicId.toLowerCase()
-}
-
-/**
- * Constant-time comparison against RESERVED_CLAIM_SECRET.
- * Both sides are hashed first so different lengths compare safely.
- */
-export function claimMatches(provided: string | undefined | null): boolean {
-  const secret = process.env.RESERVED_CLAIM_SECRET
-  if (!secret || !provided) return false
-  const a = createHash('sha256').update(provided, 'utf8').digest()
-  const b = createHash('sha256').update(secret, 'utf8').digest()
-  return timingSafeEqual(a, b)
 }
