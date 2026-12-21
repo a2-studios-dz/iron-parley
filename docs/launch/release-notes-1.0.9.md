@@ -15,10 +15,14 @@ The first packaged release of the full game for Windows and Android.
 - **Private-room PvP by code** - create a room, share the five-letter code,
   join, draft, battle on an authoritative server. Casual queue and ranked
   ladder included; no account required.
-- **Configurable backend address** - set at build time with
-  `VITE_BACKEND_URL` or at runtime in **Settings > Duelling Server**. The
-  shipped default is the placeholder `https://YOUR-BACKEND.onrender.com`;
-  offline PvE ignores it entirely.
+- **Configurable backend address** - the public server
+  `https://iron-parley-server.onrender.com` is the default; override it at
+  build time with `VITE_BACKEND_URL` or at runtime in
+  **Settings > Duelling Server**. Offline PvE ignores it entirely.
+- **Cold-start honest** - the backend runs on a free Render instance that
+  sleeps when idle: the first connect can take ~50 s, later ones are fast.
+  Until a managed database is attached, online accounts and cloud saves may
+  reset when the instance restarts.
 - **Offline-first** - every PvE mode works with no server; cloud save and PvP
   degrade silently with a short timeout.
 - **Android app** - Capacitor shell, landscape-locked, `com.ironparley.game`,
@@ -33,9 +37,10 @@ The first packaged release of the full game for Windows and Android.
 - The APK is signed for sideloading, not uploaded to Google Play. Android may
   ask to allow installs from unknown apps, and Play Protect may ask for
   confirmation.
-- Online play needs a backend. The default address is a placeholder until you
-  deploy one (see `docs/DEPLOY.md`); free hosts sleep and cold-start in
-  30-60 s.
+- Online play needs the backend (`https://iron-parley-server.onrender.com`).
+  The free instance sleeps when idle, so the first connect can take ~50 s.
+  Without a managed database attached, online accounts and cloud saves may
+  reset after a restart (see `docs/DEPLOY.md`).
 - Match state lives in server memory: a server restart ends a match in progress
   (history already written stays in the database).
 

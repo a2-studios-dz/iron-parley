@@ -54,12 +54,15 @@ project's local release key (not a Play Store upload).
 
 ## Playing online (private room code)
 
-Online play needs a running Iron Parley backend. See
-[docs/DEPLOY.md](docs/DEPLOY.md) to host one for free, then:
+Online play uses the public Iron Parley backend, already configured in the
+app: `https://iron-parley-server.onrender.com`. It is a free-tier instance, so
+the first connect after idle can take about 50 seconds while it cold-starts
+(later connects are fast). You can point the app at another server in
+**Settings > Duelling Server**; offline PvE never touches the network.
 
-1. On **both** devices open **Settings > Duelling Server**, paste the server
-   address (e.g. `https://iron-parley-server.onrender.com`), press **Save**.
-   The default is a placeholder until you deploy your own.
+1. On **both** devices, open **Duel** (the address is preconfigured; change it
+   in **Settings > Duelling Server** only if you host your own backend, then
+   press **Save**).
 2. Main menu > **Duel**.
 3. Pick a battlefield (the room host's choice is used).
 4. **Create Private Room** - a five-letter code appears, e.g. `Y4KPV`.
@@ -119,7 +122,13 @@ $env:PORT="8791"; npm run server:dev
 
 Resolution order (see `src/api/base.ts`): the address saved in Settings, then
 the build-time `VITE_BACKEND_URL`, then the dev-server default
-`http://<host>:8791`, then the placeholder `https://YOUR-BACKEND.onrender.com`.
+`http://<host>:8791`, then the public default
+`https://iron-parley-server.onrender.com`.
+
+> **Note:** the free backend has no managed database attached yet, so online
+> accounts and cloud saves can disappear when the instance restarts. PvP rooms
+> and offline progress are unaffected in the moment; add `DATABASE_URL` (see
+> [docs/DEPLOY.md](docs/DEPLOY.md)) for durable online data.
 
 ## Layout
 

@@ -6,7 +6,7 @@
  *      survives restarts, and is what a deployed client should use;
  *   2. the build-time `VITE_BACKEND_URL` (legacy alias `VITE_API_URL`);
  *   3. `http://<page host>:8791` only in the Vite dev server;
- *   4. the public placeholder below, meant to be replaced after deploy.
+ *   4. the public backend below (release default).
  *
  * Nothing here is required to play: PvE never touches the backend, and every
  * cloud call is best-effort with a short timeout.
@@ -14,8 +14,11 @@
 
 export const BACKEND_URL_STORAGE_KEY = 'iron-parley-backend-url'
 
-/** Shown in Settings until Aymen deploys his own server. */
-export const BACKEND_URL_PLACEHOLDER = 'https://YOUR-BACKEND.onrender.com'
+/**
+ * Public backend for release builds. Free Render instance: it sleeps after
+ * ~15 minutes idle, so the first connect can take ~50 s while it cold-starts.
+ */
+export const DEFAULT_BACKEND_URL = 'https://iron-parley-server.onrender.com'
 
 /** Trim, add https:// when the scheme is missing, reject non-http(s). */
 export function normalizeBackendUrl(raw: string | null | undefined): string | null {
@@ -62,7 +65,7 @@ export function defaultBackendUrl(): string {
   if (import.meta.env.DEV && typeof window !== 'undefined' && window.location.hostname) {
     return `http://${window.location.hostname}:8791`
   }
-  return BACKEND_URL_PLACEHOLDER
+  return DEFAULT_BACKEND_URL
 }
 
 /** Live backend origin: read at call time so Settings applies immediately. */
@@ -75,8 +78,8 @@ export function wsUrl(): string {
   return `${apiBase().replace(/^http/, 'ws')}/ws`
 }
 
-/** True when the client still points at the placeholder or nothing real. */
+/** True when the client points at a placeholder or nothing real. */
 export function isPlaceholderBackend(): boolean {
   const base = apiBase()
-  return base === BACKEND_URL_PLACEHOLDER || /YOUR-BACKEND/i.test(base)
+  return !base || /YOUR-BACKEND/i.test(base)
 }
