@@ -8,10 +8,14 @@ const config: CapacitorConfig = {
   appId: 'com.ironparley.game',
   appName: 'Iron Parley',
   webDir: 'dist',
+  // Paint the WebView with the game's slate so no white/black flash shows
+  // between the splash screen and the first frame.
+  backgroundColor: '#05070a',
   android: {
     // The game is fully local; no cleartext or mixed content is needed.
     allowMixedContent: false,
     webContentsDebuggingEnabled: false,
+    backgroundColor: '#05070a',
   },
   server: {
     androidScheme: 'https',

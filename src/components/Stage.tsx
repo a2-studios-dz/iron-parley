@@ -3,6 +3,12 @@
  * source key art). Everything inside is laid out in stage pixels and the
  * whole canvas is uniformly scaled to fit the browser window, so layouts,
  * hit targets and VFX stay pixel-consistent at any resolution.
+ *
+ * On phones the viewport is much wider than 16:9 (≈20:9). Rather than leaving
+ * black letterbox bars, the same backdrop is painted full-bleed behind the
+ * stage (cover) while the interactive 16:9 UI stays contained on top. The
+ * contained stage is centered inside the safe-area insets so no control sits
+ * under a notch or a system bar.
  */
 
 import { useEffect, useState, type ReactNode } from 'react'
@@ -32,22 +38,53 @@ export const DRAFT_SLOT_H = 224
 interface StageProps {
   children: ReactNode
   className?: string
-  /** Optional ambient backdrop rendered in the letterbox bars (data URI or url) */
+  /** Optional ambient backdrop rendered full-bleed behind the 16:9 stage */
   backdrop?: string
+}
+
+interface Insets {
+  top: number
+  right: number
+  bottom: number
+  left: number
+}
+
+const ZERO_INSETS: Insets = { top: 0, right: 0, bottom: 0, left: 0 }
+
+/** Read the CSS env(safe-area-inset-*) values exposed as custom properties. */
+function readInsets(): Insets {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return ZERO_INSETS
+  const cs = getComputedStyle(document.documentElement)
+  const px = (name: string): number => {
+    const value = Number.parseFloat(cs.getPropertyValue(name))
+    return Number.isFinite(value) && value > 0 ? value : 0
+  }
+  return {
+    top: px('--safe-top'),
+    right: px('--safe-right'),
+    bottom: px('--safe-bottom'),
+    left: px('--safe-left'),
+  }
 }
 
 export function Stage({ children, className = '', backdrop }: StageProps) {
   const t = useT()
   const [scale, setScale] = useState(1)
   const [size, setSize] = useState({ w: 1, h: 1 })
+  const [insets, setInsets] = useState<Insets>(ZERO_INSETS)
   const [portraitDismissed, setPortraitDismissed] = useState(false)
 
   useEffect(() => {
     const fit = () => {
       const w = window.innerWidth
       const h = window.innerHeight
+      const safe = readInsets()
       setSize({ w, h })
-      setScale(Math.min(w / STAGE_W, h / STAGE_H))
+      setInsets(safe)
+      // Lay the interactive stage out inside the safe area only.
+      const availW = Math.max(1, w - safe.left - safe.right)
+      const availH = Math.max(1, h - safe.top - safe.bottom)
+      setScale(Math.min(availW / STAGE_W, availH / STAGE_H))
     }
     fit()
     window.addEventListener('resize', fit)
@@ -63,16 +100,37 @@ export function Stage({ children, className = '', backdrop }: StageProps) {
 
   return (
     <div className="stage-letterbox fixed inset-0 overflow-hidden bg-[#05070a]">
+      {/* Full-bleed art: on 20:9 phones this paints the side bands that the
+          16:9 stage cannot reach, so there are no black bars. */}
       {backdrop && (
         <div
-          className="absolute inset-0 opacity-35 blur-2xl scale-110"
-          style={{ backgroundImage: `url(${backdrop})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
+          className="stage-bleed absolute inset-0"
+          style={{ backgroundImage: `url(${backdrop})` }}
+          aria-hidden="true"
         />
       )}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(0,0,0,0.55)_100%)]" />
 
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-        <div style={{ width: STAGE_W * scale, height: STAGE_H * scale }} className="relative">
+      {/* Interactive 16:9 UI, contained inside the safe area. */}
+      <div
+        className="absolute flex items-center justify-center"
+        style={{
+          top: insets.top,
+          right: insets.right,
+          bottom: insets.bottom,
+          left: insets.left,
+        }}
+      >
+        <div
+          className="stage-frame relative"
+          data-stage-frame=""
+          data-stage-scale={scale.toFixed(4)}
+          data-safe-top={insets.top}
+          data-safe-right={insets.right}
+          data-safe-bottom={insets.bottom}
+          data-safe-left={insets.left}
+          style={{ width: STAGE_W * scale, height: STAGE_H * scale }}
+        >
           <div
             className={`absolute left-0 top-0 origin-top-left overflow-hidden ${className}`}
             style={{
@@ -87,7 +145,10 @@ export function Stage({ children, className = '', backdrop }: StageProps) {
       </div>
 
       {showRotate && (
-        <div className="absolute inset-0 z-[90] flex flex-col items-center justify-center gap-5 bg-[#05070a]/95 px-8 text-center">
+        <div
+          className="absolute inset-0 z-[90] flex flex-col items-center justify-center gap-5 bg-[#05070a]/95 px-8 text-center"
+          data-rotate-prompt=""
+        >
           <svg width="110" height="110" viewBox="0 0 96 96" fill="none" aria-hidden="true" className="text-[#c9a45a]">
             <g className="device-tilt">
               <rect x="34" y="20" width="28" height="52" rx="6" stroke="currentColor" strokeWidth="2" />

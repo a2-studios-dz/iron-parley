@@ -2,6 +2,14 @@
 
 ## 2026-12-21
 
+### 1.1.0 — Immersive fullscreen on phones
+- **Android** now runs truly immersive: status and navigation bars are hidden with sticky behaviour (swipe reveals them transiently), the layout draws into the display cutout on the short edges, edge-to-edge is on, the WebView is painted in the game's slate, and the screen stays on. Landscape lock is unchanged.
+- **Web stage** no longer shows black letterbox bars on ~20:9 phones: the screen backdrop is painted full-bleed (cover) behind the interactive 16:9 stage, which stays contained and is centred inside `env(safe-area-inset-*)` so no control sits under a notch or system bar. Desktop 1344×756 and the portrait rotate prompt are unchanged.
+- Version 1.1.0 everywhere (`package.json` is the single source); Android `versionName 1.1.0`, `versionCode 11000` (past 1.0.9's 10009). Windows portable exe and signed Android APK rebuilt.
+- Public PvP re-proved against `wss://iron-parley-server.onrender.com/ws` with two independent human clients, 19-star drafts and six strikes (three each way) where every client preview equalled the applied HP change (room `53ZDU`).
+
+## 2026-12-21
+
 ### Q24 — PvP proof, portrait touch target, desktop version
 - Two-human ranked PvP proof against the live server (no bot seat): 3+ strikes each way, every client-side preview matched the HP the server actually removed, a mid-match disconnect/reconnect resumed the exact same state, and result, rating delta and match history were recorded for both players.
 - Fixed rider abilities (Vael Ash-Taxer's mark, brand) whose HP damage was applied after the blow but missing from `computeAttackPreview`, so the preview under-reported the real damage.

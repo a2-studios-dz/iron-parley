@@ -13,6 +13,24 @@
     --brass-bright: #d4c49a;
     --gold: #8a2b1e;
     --text-scale: 1;
+    /* Immersive fullscreen on Android: the stage keeps controls clear of the
+       notch and transient system bars. Zero everywhere else. */
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+  }
+
+  /* Full-bleed continuation of the screen backdrop behind the 16:9 stage.
+     Blurred and dimmed so the sharp stage edge still reads as the table. */
+  .stage-bleed {
+    background-color: #05070a;
+    background-size: cover;
+    background-position: center;
+    filter: blur(10px) brightness(0.62) saturate(0.9);
+    transform: scale(1.06);
+    transform-origin: center;
+    opacity: 0.9;
   }
 
   html[data-text-size='large'] {

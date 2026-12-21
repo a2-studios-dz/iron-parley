@@ -1,0 +1,697 @@
+{
+  "generatedAt": "2026-12-21T17:37:18.467Z",
+  "base": "http://127.0.0.1:4173",
+  "viewports": [
+    {
+      "w": 915,
+      "h": 412,
+      "label": "915x412",
+      "screens": [
+        {
+          "id": "menu",
+          "file": "docs/screenshots/v1.1.0/menu-915x412.png",
+          "viewport": {
+            "w": 915,
+            "h": 412
+          },
+          "safe": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "stage": {
+            "x": 91.28,
+            "y": 0,
+            "w": 732.44,
+            "h": 412
+          },
+          "scale": 0.545,
+          "bands": {
+            "left": 91.28,
+            "right": 91.28,
+            "top": 0,
+            "bottom": 0
+          },
+          "withinSafeArea": true,
+          "rotatePrompt": false,
+          "backdropPainted": true,
+          "bandSamples": {
+            "left": {
+              "mean": [
+                29.3,
+                25.2,
+                20
+              ],
+              "stdDev": 1.34,
+              "exactBaseShare": 0,
+              "filled": true
+            },
+            "right": {
+              "mean": [
+                37.8,
+                31.4,
+                25
+              ],
+              "stdDev": 5.22,
+              "exactBaseShare": 0,
+              "filled": true
+            }
+          }
+        },
+        {
+          "id": "campaign",
+          "file": "docs/screenshots/v1.1.0/campaign-915x412.png",
+          "viewport": {
+            "w": 915,
+            "h": 412
+          },
+          "safe": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "stage": {
+            "x": 91.28,
+            "y": 0,
+            "w": 732.44,
+            "h": 412
+          },
+          "scale": 0.545,
+          "bands": {
+            "left": 91.28,
+            "right": 91.28,
+            "top": 0,
+            "bottom": 0
+          },
+          "withinSafeArea": true,
+          "rotatePrompt": false,
+          "backdropPainted": true,
+          "bandSamples": {
+            "left": {
+              "mean": [
+                22.3,
+                18.5,
+                14.3
+              ],
+              "stdDev": 0.52,
+              "exactBaseShare": 0,
+              "filled": true
+            },
+            "right": {
+              "mean": [
+                29.4,
+                21.9,
+                16.6
+              ],
+              "stdDev": 1.62,
+              "exactBaseShare": 0,
+              "filled": true
+            }
+          }
+        },
+        {
+          "id": "draft",
+          "file": "docs/screenshots/v1.1.0/draft-915x412.png",
+          "viewport": {
+            "w": 915,
+            "h": 412
+          },
+          "safe": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "stage": {
+            "x": 91.28,
+            "y": 0,
+            "w": 732.44,
+            "h": 412
+          },
+          "scale": 0.545,
+          "bands": {
+            "left": 91.28,
+            "right": 91.28,
+            "top": 0,
+            "bottom": 0
+          },
+          "withinSafeArea": true,
+          "rotatePrompt": false,
+          "backdropPainted": true,
+          "bandSamples": {
+            "left": {
+              "mean": [
+                22.3,
+                18.5,
+                14.3
+              ],
+              "stdDev": 0.52,
+              "exactBaseShare": 0,
+              "filled": true
+            },
+            "right": {
+              "mean": [
+                29.4,
+                21.9,
+                16.6
+              ],
+              "stdDev": 1.62,
+              "exactBaseShare": 0,
+              "filled": true
+            }
+          }
+        },
+        {
+          "id": "battle",
+          "file": "docs/screenshots/v1.1.0/battle-915x412.png",
+          "viewport": {
+            "w": 915,
+            "h": 412
+          },
+          "safe": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "stage": {
+            "x": 91.28,
+            "y": 0,
+            "w": 732.44,
+            "h": 412
+          },
+          "scale": 0.545,
+          "bands": {
+            "left": 91.28,
+            "right": 91.28,
+            "top": 0,
+            "bottom": 0
+          },
+          "withinSafeArea": true,
+          "rotatePrompt": false,
+          "backdropPainted": true,
+          "bandSamples": {
+            "left": {
+              "mean": [
+                22.3,
+                18.5,
+                14.3
+              ],
+              "stdDev": 0.53,
+              "exactBaseShare": 0,
+              "filled": true
+            },
+            "right": {
+              "mean": [
+                29.4,
+                21.9,
+                16.7
+              ],
+              "stdDev": 1.61,
+              "exactBaseShare": 0,
+              "filled": true
+            }
+          }
+        }
+      ],
+      "tutorial": "clicked skip"
+    },
+    {
+      "w": 800,
+      "h": 360,
+      "label": "800x360",
+      "screens": [
+        {
+          "id": "menu",
+          "file": "docs/screenshots/v1.1.0/menu-800x360.png",
+          "viewport": {
+            "w": 800,
+            "h": 360
+          },
+          "safe": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "stage": {
+            "x": 80,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "scale": 0.4762,
+          "bands": {
+            "left": 80,
+            "right": 80,
+            "top": 0,
+            "bottom": 0
+          },
+          "withinSafeArea": true,
+          "rotatePrompt": false,
+          "backdropPainted": true,
+          "bandSamples": {
+            "left": {
+              "mean": [
+                30.1,
+                26,
+                20.7
+              ],
+              "stdDev": 1.66,
+              "exactBaseShare": 0,
+              "filled": true
+            },
+            "right": {
+              "mean": [
+                37.3,
+                31.1,
+                24.6
+              ],
+              "stdDev": 5.06,
+              "exactBaseShare": 0,
+              "filled": true
+            }
+          }
+        },
+        {
+          "id": "campaign",
+          "file": "docs/screenshots/v1.1.0/campaign-800x360.png",
+          "viewport": {
+            "w": 800,
+            "h": 360
+          },
+          "safe": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "stage": {
+            "x": 80,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "scale": 0.4762,
+          "bands": {
+            "left": 80,
+            "right": 80,
+            "top": 0,
+            "bottom": 0
+          },
+          "withinSafeArea": true,
+          "rotatePrompt": false,
+          "backdropPainted": true,
+          "bandSamples": {
+            "left": {
+              "mean": [
+                22.3,
+                18.5,
+                14.3
+              ],
+              "stdDev": 0.54,
+              "exactBaseShare": 0,
+              "filled": true
+            },
+            "right": {
+              "mean": [
+                29.8,
+                22.2,
+                16.8
+              ],
+              "stdDev": 1.8,
+              "exactBaseShare": 0,
+              "filled": true
+            }
+          }
+        },
+        {
+          "id": "draft",
+          "file": "docs/screenshots/v1.1.0/draft-800x360.png",
+          "viewport": {
+            "w": 800,
+            "h": 360
+          },
+          "safe": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "stage": {
+            "x": 80,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "scale": 0.4762,
+          "bands": {
+            "left": 80,
+            "right": 80,
+            "top": 0,
+            "bottom": 0
+          },
+          "withinSafeArea": true,
+          "rotatePrompt": false,
+          "backdropPainted": true,
+          "bandSamples": {
+            "left": {
+              "mean": [
+                22.4,
+                18.4,
+                14.3
+              ],
+              "stdDev": 0.53,
+              "exactBaseShare": 0,
+              "filled": true
+            },
+            "right": {
+              "mean": [
+                29.9,
+                22.2,
+                16.8
+              ],
+              "stdDev": 1.8,
+              "exactBaseShare": 0,
+              "filled": true
+            }
+          }
+        },
+        {
+          "id": "battle",
+          "file": "docs/screenshots/v1.1.0/battle-800x360.png",
+          "viewport": {
+            "w": 800,
+            "h": 360
+          },
+          "safe": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "stage": {
+            "x": 80,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "scale": 0.4762,
+          "bands": {
+            "left": 80,
+            "right": 80,
+            "top": 0,
+            "bottom": 0
+          },
+          "withinSafeArea": true,
+          "rotatePrompt": false,
+          "backdropPainted": true,
+          "bandSamples": {
+            "left": {
+              "mean": [
+                22.3,
+                18.5,
+                14.3
+              ],
+              "stdDev": 0.54,
+              "exactBaseShare": 0,
+              "filled": true
+            },
+            "right": {
+              "mean": [
+                29.8,
+                22.2,
+                16.8
+              ],
+              "stdDev": 1.8,
+              "exactBaseShare": 0,
+              "filled": true
+            }
+          }
+        }
+      ],
+      "tutorial": "not shown"
+    },
+    {
+      "w": 2400,
+      "h": 1080,
+      "label": "2400x1080",
+      "screens": [
+        {
+          "id": "menu",
+          "file": "docs/screenshots/v1.1.0/menu-2400x1080.png",
+          "viewport": {
+            "w": 2400,
+            "h": 1080
+          },
+          "safe": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "stage": {
+            "x": 240,
+            "y": 0,
+            "w": 1920,
+            "h": 1080
+          },
+          "scale": 1.4286,
+          "bands": {
+            "left": 240,
+            "right": 240,
+            "top": 0,
+            "bottom": 0
+          },
+          "withinSafeArea": true,
+          "rotatePrompt": false,
+          "backdropPainted": true,
+          "bandSamples": {
+            "left": {
+              "mean": [
+                31.5,
+                27.4,
+                21.9
+              ],
+              "stdDev": 3.59,
+              "exactBaseShare": 0,
+              "filled": true
+            },
+            "right": {
+              "mean": [
+                34.2,
+                29.7,
+                25.1
+              ],
+              "stdDev": 2.42,
+              "exactBaseShare": 0,
+              "filled": true
+            }
+          }
+        },
+        {
+          "id": "campaign",
+          "file": "docs/screenshots/v1.1.0/campaign-2400x1080.png",
+          "viewport": {
+            "w": 2400,
+            "h": 1080
+          },
+          "safe": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "stage": {
+            "x": 240,
+            "y": 0,
+            "w": 1920,
+            "h": 1080
+          },
+          "scale": 1.4286,
+          "bands": {
+            "left": 240,
+            "right": 240,
+            "top": 0,
+            "bottom": 0
+          },
+          "withinSafeArea": true,
+          "rotatePrompt": false,
+          "backdropPainted": true,
+          "bandSamples": {
+            "left": {
+              "mean": [
+                18.9,
+                17.3,
+                13.6
+              ],
+              "stdDev": 0.95,
+              "exactBaseShare": 0,
+              "filled": true
+            },
+            "right": {
+              "mean": [
+                27.8,
+                20.2,
+                14.6
+              ],
+              "stdDev": 0.86,
+              "exactBaseShare": 0,
+              "filled": true
+            }
+          }
+        },
+        {
+          "id": "draft",
+          "file": "docs/screenshots/v1.1.0/draft-2400x1080.png",
+          "viewport": {
+            "w": 2400,
+            "h": 1080
+          },
+          "safe": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "stage": {
+            "x": 240,
+            "y": 0,
+            "w": 1920,
+            "h": 1080
+          },
+          "scale": 1.4286,
+          "bands": {
+            "left": 240,
+            "right": 240,
+            "top": 0,
+            "bottom": 0
+          },
+          "withinSafeArea": true,
+          "rotatePrompt": false,
+          "backdropPainted": true,
+          "bandSamples": {
+            "left": {
+              "mean": [
+                18.9,
+                17.2,
+                13.6
+              ],
+              "stdDev": 0.95,
+              "exactBaseShare": 0,
+              "filled": true
+            },
+            "right": {
+              "mean": [
+                27.9,
+                20.2,
+                14.7
+              ],
+              "stdDev": 0.89,
+              "exactBaseShare": 0,
+              "filled": true
+            }
+          }
+        },
+        {
+          "id": "battle",
+          "file": "docs/screenshots/v1.1.0/battle-2400x1080.png",
+          "viewport": {
+            "w": 2400,
+            "h": 1080
+          },
+          "safe": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "stage": {
+            "x": 240,
+            "y": 0,
+            "w": 1920,
+            "h": 1080
+          },
+          "scale": 1.4286,
+          "bands": {
+            "left": 240,
+            "right": 240,
+            "top": 0,
+            "bottom": 0
+          },
+          "withinSafeArea": true,
+          "rotatePrompt": false,
+          "backdropPainted": true,
+          "bandSamples": {
+            "left": {
+              "mean": [
+                18.9,
+                17.3,
+                13.6
+              ],
+              "stdDev": 0.95,
+              "exactBaseShare": 0,
+              "filled": true
+            },
+            "right": {
+              "mean": [
+                27.8,
+                20.2,
+                14.6
+              ],
+              "stdDev": 0.86,
+              "exactBaseShare": 0,
+              "filled": true
+            }
+          }
+        }
+      ],
+      "tutorial": "not shown"
+    }
+  ],
+  "safeAreaSimulation": {
+    "simulatedInsets": {
+      "left": 44,
+      "top": 24,
+      "right": 0,
+      "bottom": 0
+    },
+    "viewport": {
+      "w": 915,
+      "h": 412
+    },
+    "safe": {
+      "top": 24,
+      "right": 0,
+      "bottom": 0,
+      "left": 44
+    },
+    "stage": {
+      "x": 134.61,
+      "y": 24,
+      "w": 689.77,
+      "h": 388
+    },
+    "scale": 0.5132,
+    "bands": {
+      "left": 134.61,
+      "right": 90.63,
+      "top": 24,
+      "bottom": 0
+    },
+    "withinSafeArea": true,
+    "rotatePrompt": false,
+    "backdropPainted": true,
+    "passed": true
+  },
+  "portrait": {
+    "viewport": {
+      "w": 360,
+      "h": 800
+    },
+    "rotatePrompt": true,
+    "passed": true
+  }
+}
