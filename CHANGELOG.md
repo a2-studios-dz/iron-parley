@@ -2,6 +2,15 @@
 
 ## 2026-12-21
 
+### 1.4.0 - Sign in first, and a form the keyboard cannot shrink
+- **Sign in / sign up comes first.** On launch the account gate opens before the menu, big and clear, with Sign up and Sign in tabs. A device that already holds a registered session goes straight to the menu. "Continue as guest" is a small secondary link, remembered only in `sessionStorage`: it survives a reload in the same tab but never bypasses the gate on a fresh launch.
+- **The keyboard no longer shrinks the form.** Root cause: the account dialog lived inside the scaled 1344x756 stage, and the stage scale is `min(vw, vh) / 756`, so when the on-screen keyboard reduced the viewport height the whole form scaled down with it. The gate and dialog are now portalled to `document.body` with fixed pixel sizing: the keyboard shrinks the overlay, which scrolls, while the panel keeps its size and the focused field and submit stay reachable.
+- **Android resize handling.** `windowSoftInputMode="adjustResize"` plus an IME-inset padding on the WebView (the app is edge-to-edge) and `interactive-widget=resizes-content` in the viewport meta.
+- **Owner account renamed.** An idempotent boot migration renames `Aymen aouni` (`aymen-aouni#9161`) to `limitless` (`limitless#1`), keeping the exact password hash. `limitless#1` and `moon#2` are reserved identities with a server-side 39/39 grant; claiming a reserved name requires `RESERVED_CLAIM_SECRET`, so a stranger can never register it first.
+- Version 1.4.0 everywhere (`package.json` is the single source); Android `versionName 1.4.0`, `versionCode 14000`.
+
+## 2026-12-21
+
 ### 1.3.1 - Sign in / Sign up is visible on the phone
 - **The account entry is now on the main menu.** A high-contrast SIGN IN / SIGN UP button sits in the top bar next to a clear Guest state, in English and French, at every window size including phone landscape (2400x1080, 915x412, 800x360). Signed in, the same bar shows the username, the public `name#1234` ID, Friends and Sign out.
 - **Root cause fixed, not duplicated.** The only auth UI used to live at the bottom of Settings > Cloud Save, and the 780x690 Settings panel clips its content with no scroll on short screens, so on a phone it was unreachable. Settings now scrolls and Cloud Save is the first block in its column.

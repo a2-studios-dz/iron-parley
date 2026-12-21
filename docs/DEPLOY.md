@@ -39,8 +39,13 @@ Workers cannot run this Fastify/WebSocket server unchanged.
 3. In the service's **Environment** tab set the values Render could not
    generate:
    - `OWNER_USERNAME` - the owner account name only (never a password or
-     secret value). Whoever registers that exact username first gets all 39
-     champions, so register promptly.
+     secret value). Set it to `limitless`: on boot the old `Aymen aouni`
+     account is renamed to `limitless#1` (same password hash) and the reserved
+     identity gets all 39 champions.
+   - `RESERVED_CLAIM_SECRET` - a long random secret. Reserved names
+     (`limitless`, `moon`) can only be registered by a client that sends this
+     value as `claim`; without it they stay locked, so nobody can take them
+     first. Never commit the value.
    - `DATABASE_URL` - optional; the Neon pooled string for durable data.
    - `CORS_ORIGIN` - the web client origin, or `*` while testing.
    - `ADMIN_TOKEN` - optional, only for support grants.
@@ -60,7 +65,7 @@ curl https://iron-parley-server.onrender.com/ready
 `/health` answers immediately; `/ready` also proves the database answers.
 
 ### Step 5 - Point the clients at it
-The 1.3.0 installers already default to
+The 1.4.0 installers already default to
 `https://iron-parley-server.onrender.com`, so nothing is needed for the
 official server. To use a different one, no rebuild is needed: **Settings >
 Duelling Server**, paste the address, press Save (stored on the device). A
@@ -73,6 +78,7 @@ build-time default can be baked in with
 | `DATABASE_URL` | Optional Postgres connection string (Neon pooled) |
 | `SQLITE_PATH` | SQLite file when `DATABASE_URL` is unset (default `.data/iron-parley.sqlite`) |
 | `OWNER_USERNAME` | Owner account name (a name, not a secret); grants all 39 champions |
+| `RESERVED_CLAIM_SECRET` | Secret that allows registering the reserved names `limitless` / `moon`; unset locks them |
 | `JWT_SECRET` | Signs access tokens - long random string |
 | `CORS_ORIGIN` | Allowed web origin (`*` while testing) |
 | `ACCESS_TTL` | Access token lifetime (e.g. `15m`) |

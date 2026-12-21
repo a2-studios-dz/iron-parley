@@ -56,6 +56,9 @@ const en: Dict = {
   'menu.continueRun': 'Continue Run · Depth {n}/7',
   'menu.footer': '39 champions · no packs · the road remembers',
 
+  'auth.gateTitle': 'Sign in or sign up',
+  'auth.gateSubtitle': 'Your warband follows the account',
+  'auth.continueGuest': 'Continue as guest',
   'auth.guest': 'Guest',
   'auth.signInUp': 'Sign in / Sign up',
   'auth.friends': 'Friends',
@@ -227,6 +230,9 @@ const fr: Dict = {
   'menu.continueRun': 'Reprendre la course · Profondeur {n}/7',
   'menu.footer': '39 champions · aucun pack · la route se souvient',
 
+  'auth.gateTitle': 'Connexion ou inscription',
+  'auth.gateSubtitle': 'Votre bande suit le compte',
+  'auth.continueGuest': 'Continuer en invité',
   'auth.guest': 'Invité',
   'auth.signInUp': 'Connexion / Inscription',
   'auth.friends': 'Amis',

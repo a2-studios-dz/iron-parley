@@ -4,6 +4,7 @@ import { buildApp } from './app'
 import { loadEnv } from './env'
 import { dbAvailable, getDb, unavailableDb } from './db'
 import { migrate } from './migrate'
+import { runAccountBootMigration } from './accounts/boot'
 
 const env = loadEnv()
 
@@ -31,14 +32,20 @@ try {
   process.exit(1)
 }
 
-// Local/dev convenience: apply pending migrations in the background after the
-// port is open. Set AUTO_MIGRATE=false to manage migrations out-of-band.
-if (process.env.AUTO_MIGRATE !== 'false' && dbAvailable()) {
+// Apply pending migrations, then the idempotent account maintenance, in the
+// background after the port is open. Set AUTO_MIGRATE=false to manage schema
+// migrations out-of-band (the account boot migration still runs).
+if (dbAvailable()) {
   const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'migrations')
   getDb()
-    .then((db) => migrate(db, dir))
-    .then((ran) => {
-      if (ran.length) app.log.info(`[migrate] applied: ${ran.join(', ')}`)
+    .then(async (db) => {
+      if (process.env.AUTO_MIGRATE !== 'false') {
+        const ran = await migrate(db, dir)
+        if (ran.length) app.log.info(`[migrate] applied: ${ran.join(', ')}`)
+      }
+      const boot = await runAccountBootMigration(db)
+      if (boot.renamed) app.log.info('[accounts] owner renamed to limitless#1')
+      if (boot.granted.length) app.log.info(`[accounts] roster granted: ${boot.granted.join(', ')}`)
     })
     .catch((err) => app.log.error({ err }, '[migrate] failed'))
 }

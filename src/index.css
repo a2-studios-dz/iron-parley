@@ -28,6 +28,18 @@
     height: 100dvh;
   }
 
+  /* Account overlays (launch gate + dialog) are portalled outside the scaled
+     stage and sized in fixed pixels. When the on-screen keyboard shrinks the
+     viewport the overlay scrolls; the panel itself never scales. */
+  .auth-overlay {
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    overscroll-behavior: contain;
+  }
+  .auth-panel {
+    flex-shrink: 0;
+  }
+
   /* Full-bleed screen art: cover to every edge at any aspect ratio, with no
      letterbox bands to hide. */
   .stage-bleed {

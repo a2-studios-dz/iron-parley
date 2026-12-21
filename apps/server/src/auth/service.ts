@@ -11,6 +11,11 @@ import { withTransaction, type Queryable } from '../db'
 import { emptyProfile, normalizeProfile } from '../profile'
 import { hashPassword, verifyPassword } from './passwords'
 import { hashRefreshToken, newRefreshToken, refreshExpiry, signAccessToken } from './tokens'
+import {
+  claimMatches,
+  hasReservedIdentity,
+  reservedIdentityFor,
+} from '../accounts/identity'
 
 export interface AccountRow {
   id: string
@@ -161,11 +166,14 @@ export interface RegisterInput {
   username: string
   password: string
   guestId?: string
+  /** Proof for a reserved name; compared to RESERVED_CLAIM_SECRET. */
+  claim?: string
 }
 
 /**
  * Creates (or upgrades a guest into) a registered account.
- * The owner username is granted the full roster here, idempotently.
+ * Reserved names require an environment-set claim, and privileged accounts
+ * are granted the full roster here, idempotently.
  */
 export async function registerAccount(db: Queryable, input: RegisterInput): Promise<AccountRow> {
   const display = normalizeUsername(input.username)
@@ -175,8 +183,16 @@ export async function registerAccount(db: Queryable, input: RegisterInput): Prom
   const existing = await db.query<AccountRow>('SELECT * FROM accounts WHERE username_key = $1', [key])
   if (existing.rows[0]) throw new AuthError('username-taken', 409)
 
+  // A reserved name can only be created by someone holding the claim secret.
+  // Checked before any row is written, so the race is settled by the unique
+  // index plus this gate: the first valid claim creates it, everyone else 409.
+  const reserved = reservedIdentityFor(key)
+  if (reserved && !claimMatches(input.claim)) throw new AuthError('username-reserved', 403)
+
   const passwordHash = await hashPassword(input.password)
-  const { publicId, discriminator } = await makePublicId(db, display)
+  const { publicId, discriminator } = reserved
+    ? { publicId: reserved.publicId, discriminator: reserved.discriminator }
+    : await makePublicId(db, display)
 
   let accountId: string
   if (input.guestId) {
@@ -226,15 +242,18 @@ export async function loginAccount(
 }
 
 /**
- * Owner grant. Only the exact normalized username from OWNER_USERNAME matches,
- * so no other account can claim it. It is idempotent: once all champions are
- * present nothing is written.
+ * A privileged account is either the OWNER_USERNAME account or one that owns
+ * a reserved identity (both the reserved name and its fixed public ID).
  */
-export async function applyOwnerGrant(db: Queryable, account: AccountRow): Promise<boolean> {
-  if (!isOwnerUsername(account.username_key)) return false
+export function isPrivilegedAccount(account: AccountRow): boolean {
+  return isOwnerUsername(account.username_key) || hasReservedIdentity(account)
+}
+
+/** Give one account the whole roster. Idempotent: false when already complete. */
+export async function grantAllChampions(db: Queryable, accountId: string): Promise<boolean> {
   const { rows } = await db.query<{ data: unknown }>(
     'SELECT data FROM player_profiles WHERE account_id = $1',
-    [account.id],
+    [accountId],
   )
   if (!rows[0]) return false
   const data = normalizeProfile(rows[0].data)
@@ -245,9 +264,18 @@ export async function applyOwnerGrant(db: Queryable, account: AccountRow): Promi
     `UPDATE player_profiles
         SET data = $2::jsonb, version = version + 1, updated_at = now()
       WHERE account_id = $1`,
-    [account.id, JSON.stringify(merged)],
+    [accountId, JSON.stringify(merged)],
   )
   return true
+}
+
+/**
+ * Owner grant, re-applied on register and login. Only OWNER_USERNAME or a
+ * verified reserved identity matches, so no other account can claim it.
+ */
+export async function applyOwnerGrant(db: Queryable, account: AccountRow): Promise<boolean> {
+  if (!isPrivilegedAccount(account)) return false
+  return grantAllChampions(db, account.id)
 }
 
 /* ------------------------------------------------------------------ */

@@ -3,8 +3,10 @@ package com.ironparley.game;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.View;
 import android.view.WindowManager;
 
+import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
@@ -25,6 +27,26 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         enterImmersiveMode();
+        applyImeInsets();
+    }
+
+    /**
+     * The game is edge-to-edge (decorFitsSystemWindows = false), so Android no
+     * longer resizes the window for the keyboard on its own even with
+     * adjustResize. Pad the WebView by the IME inset: the web viewport shrinks,
+     * the fixed-size auth panel keeps its pixels and its overlay scrolls to the
+     * focused field instead of being scaled down.
+     */
+    private void applyImeInsets() {
+        View root = getWindow().getDecorView();
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
+            int ime = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom;
+            if (bridge != null && bridge.getWebView() != null) {
+                bridge.getWebView().setPadding(0, 0, 0, ime);
+            }
+            return insets;
+        });
+        ViewCompat.requestApplyInsets(root);
     }
 
     private void enterImmersiveMode() {

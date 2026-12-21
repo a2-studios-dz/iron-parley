@@ -12,6 +12,9 @@ import { useGameStore } from './store/gameStore'
 import type { Screen } from './store/gameStore'
 import { useProfileStore } from './store/profileStore'
 import { useCloudStore } from './store/cloudStore'
+import { loadSession } from './api/cloud'
+import { readGuestContinue, rememberGuestContinue, shouldShowAuthGateFor } from './auth/gate'
+import { AuthGate } from './components/AuthGate'
 import { useCosmeticsStore } from './store/cosmeticsStore'
 import { soundEngine, setAppActive } from './audio/soundEngine'
 import { App as CapacitorApp } from '@capacitor/app'
@@ -53,6 +56,10 @@ function ScreenFallback() {
 
 export default function App() {
   const [audioReady, setAudioReady] = useState(false)
+  const [launchSession] = useState(loadSession)
+  const [guestContinued, setGuestContinued] = useState(readGuestContinue)
+  const [gatePassed, setGatePassed] = useState(false)
+  const cloudAccount = useCloudStore((s) => s.account)
   const screen = useGameStore((s) => s.screen)
   const reduceMotion = useProfileStore((s) => s.reduceMotion)
   const animationSpeed = useProfileStore((s) => s.animationSpeed)
@@ -82,6 +89,16 @@ export default function App() {
     void useCloudStore.getState().init()
     void useCosmeticsStore.getState().load()
   }, [])
+
+  // Once a real account signs in, the gate is passed for this launch even if
+  // the player signs out later (they stay on the menu instead of being trapped).
+  useEffect(() => {
+    if (cloudAccount?.kind === 'registered') setGatePassed(true)
+  }, [cloudAccount?.kind])
+
+  const sessionAccount = cloudAccount ?? launchSession?.account ?? null
+  const authGateOpen =
+    !gatePassed && shouldShowAuthGateFor(sessionAccount, guestContinued)
 
   // QA/screenshot override: ?screen=MAIN_MENU|CAMPAIGN|WARBAND_DRAFT|BATTLE|RUN|PVP
   useEffect(() => {
@@ -164,6 +181,15 @@ export default function App() {
         </motion.div>
         <AudioWidget />
       </Stage>
+      {authGateOpen && (
+        <AuthGate
+          onGuest={() => {
+            soundEngine.play('uiClick')
+            rememberGuestContinue()
+            setGuestContinued(true)
+          }}
+        />
+      )}
     </MotionConfig>
   )
 }
