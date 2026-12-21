@@ -1,0 +1,33 @@
+# electron-builder configuration for the Iron Parley desktop build.
+# Produces a single portable Windows executable in release/.
+
+appId: com.ironparley.game
+productName: Iron Parley
+copyright: Iron Parley
+
+directories:
+  output: release
+  buildResources: build
+
+# Ship only the built game, the Electron shell and the icon. The renderer is
+# fully bundled by Vite, so no node_modules are needed at runtime.
+files:
+  - dist/**/*
+  - electron/**/*
+  - build/icon.ico
+  - package.json
+  - '!node_modules/**/*'
+
+asar: true
+npmRebuild: false
+
+win:
+  target:
+    - target: portable
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: IronParley-${version}.${ext}
+
+portable:
+  requestExecutionLevel: user

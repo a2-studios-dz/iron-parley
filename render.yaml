@@ -1,0 +1,38 @@
+# Render Blueprint for the Iron Parley API + PvP server (free plan).
+# The database is NOT provisioned here: use free Neon Postgres and paste its
+# connection string into DATABASE_URL (see docs/DEPLOY.md). Without it the
+# server falls back to embedded PGlite on the instance's ephemeral disk and
+# every deploy or restart loses data.
+#
+# Aymen must connect this repo to Render himself (no account access here).
+
+services:
+  - type: web
+    name: iron-parley-server
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run server:start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      # Render injects PORT; the server reads it from the environment.
+      - key: DATABASE_URL
+        sync: false # Neon pooled connection string, set in the dashboard
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false # e.g. https://your-web-client, or * while testing
+      - key: ACCESS_TTL
+        value: 15m
+      - key: REFRESH_TTL_DAYS
+        value: "30"
+      - key: BCRYPT_ROUNDS
+        value: "10"
+      - key: ADMIN_TOKEN
+        sync: false # optional, only for support grants

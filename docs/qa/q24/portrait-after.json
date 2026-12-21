@@ -1,0 +1,75 @@
+{
+  "label": "after",
+  "viewport": {
+    "width": 360,
+    "height": 800
+  },
+  "dsf": 2,
+  "measuredAt": "2026-12-21T14:09:38.874Z",
+  "en": {
+    "found": true,
+    "text": "Continue Anyway",
+    "rect": {
+      "x": 78.5,
+      "y": 497.8,
+      "w": 203,
+      "h": 44
+    },
+    "pass44": true,
+    "computed": {
+      "minHeight": "44px",
+      "paddingTop": "12px",
+      "paddingBottom": "12px",
+      "paddingLeft": "24px",
+      "paddingRight": "24px",
+      "display": "flex",
+      "alignItems": "center",
+      "justifyContent": "center",
+      "fontSize": "11.5008px",
+      "direction": "ltr"
+    },
+    "promptText": "Turn the DeviceIron Parley is played on a wide war-table. Rotate to landscape for the full board.Continue Anyway",
+    "viewport": {
+      "w": 360,
+      "h": 800,
+      "dpr": 2
+    },
+    "htmlDir": "ltr",
+    "htmlLang": "en",
+    "overflowX": false
+  },
+  "enShot": "docs/qa/q24/portrait-after-360x800-en.png",
+  "rtl": {
+    "found": true,
+    "text": "المتابعة على أي حال",
+    "rect": {
+      "x": 114.1,
+      "y": 497.8,
+      "w": 131.8,
+      "h": 44
+    },
+    "pass44": true,
+    "computed": {
+      "minHeight": "44px",
+      "paddingTop": "12px",
+      "paddingBottom": "12px",
+      "paddingLeft": "24px",
+      "paddingRight": "24px",
+      "display": "flex",
+      "alignItems": "center",
+      "justifyContent": "center",
+      "fontSize": "11.5008px",
+      "direction": "rtl"
+    },
+    "promptText": "أدر الجهازتُلعب Iron Parley على طاولة حرب عريضة. أدر الجهاز إلى الوضع الأفقي لرؤية اللوح كاملًا.المتابعة على أي حال",
+    "viewport": {
+      "w": 360,
+      "h": 800,
+      "dpr": 2
+    },
+    "htmlDir": "rtl",
+    "htmlLang": "ar",
+    "overflowX": false
+  },
+  "rtlShot": "docs/qa/q24/portrait-after-360x800-rtl.png"
+}

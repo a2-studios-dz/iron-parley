@@ -1,0 +1,21 @@
+{
+  "viewport": {
+    "width": 800,
+    "height": 360
+  },
+  "dsf": 2,
+  "mode": "shots",
+  "shots": {
+    "menu": "docs/qa/q23/q23-menu-800x360.png",
+    "currency": "docs/qa/q23/q23-currency-800x360-crop.png",
+    "draft": "docs/qa/q23/q23-draft-800x360.png",
+    "currencyRect": {
+      "x": 576,
+      "y": 3,
+      "width": 104,
+      "height": 36,
+      "text": "1234567"
+    },
+    "currencyText": "1234567"
+  }
+}

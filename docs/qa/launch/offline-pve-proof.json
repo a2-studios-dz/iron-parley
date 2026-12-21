@@ -1,0 +1,36 @@
+{
+  "startedAt": "2026-12-21T15:49:34.317Z",
+  "backend": "http://127.0.0.1:9",
+  "checks": [
+    {
+      "mode": "campaign",
+      "marchedIntoStage": true,
+      "attacker": "Select Ash-Road Watchman — column 1",
+      "target": "Strike Garrison-Sentry — column 1",
+      "strikeEvent": "Ash-Road Watchman clashes directly with Garrison-Sentry for 4 damage.",
+      "campaignScreenRendered": true
+    },
+    {
+      "mode": "skirmish",
+      "attacker": "Select Ash-Road Watchman — column 1",
+      "target": "Strike Vael Ash-Taxer — column 1",
+      "strikeEvent": "Ash-Road Watchman clashes directly with Vael Ash-Taxer for 4 damage."
+    }
+  ],
+  "backendCalls": [
+    {
+      "url": "http://127.0.0.1:9/cosmetics?playerKey=19a10ab3-c0c5-4051-969c-101822473022",
+      "at": 1797868180921,
+      "failed": "Failed to fetch"
+    },
+    {
+      "url": "http://127.0.0.1:9/profile/migrate",
+      "at": 1797868180941,
+      "failed": "Failed to fetch"
+    }
+  ],
+  "backendCallsAllFailed": true,
+  "backendCallsCount": 2,
+  "pass": true,
+  "finishedAt": "2026-12-21T15:49:45.331Z"
+}

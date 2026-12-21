@@ -1,0 +1,13 @@
+﻿{
+  "name": "@iron-parley/protocol",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Wire types shared by the Iron Parley client and server.",
+  "exports": {
+    "./pvp": "./src/pvp.ts"
+  },
+  "dependencies": {
+    "@iron-parley/engine": "*"
+  }
+}

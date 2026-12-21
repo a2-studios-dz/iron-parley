@@ -1,0 +1,244 @@
+{
+  "viewport": {
+    "width": 800,
+    "height": 360
+  },
+  "dsf": 2,
+  "mode": "both",
+  "menu": {
+    "screen": "MAIN_MENU",
+    "scale": 0.4762,
+    "rows": [
+      {
+        "control": "PLAY (campaign seal)",
+        "width": 135.2,
+        "height": 52.4,
+        "x": 98.6,
+        "y": 167.3,
+        "boxWidth": 135.2,
+        "boxHeight": 52.4,
+        "pass": true,
+        "count": 1,
+        "text": "IThe Salt Road · Ch. IPlayThe Ashen Marches2/9",
+        "note": ""
+      },
+      {
+        "control": "Draft tile",
+        "width": 65.7,
+        "height": 45.7,
+        "x": 98.6,
+        "y": 224.4,
+        "boxWidth": 65.7,
+        "boxHeight": 45.7,
+        "pass": true,
+        "count": 1,
+        "text": "DraftMuster five",
+        "note": ""
+      },
+      {
+        "control": "Compendium tile",
+        "width": 65.7,
+        "height": 45.7,
+        "x": 168.1,
+        "y": 224.4,
+        "boxWidth": 65.7,
+        "boxHeight": 45.7,
+        "pass": true,
+        "count": 1,
+        "text": "CompendiumLore & roster",
+        "note": ""
+      },
+      {
+        "control": "Duel tile",
+        "width": 65.7,
+        "height": 45.7,
+        "x": 98.6,
+        "y": 274,
+        "boxWidth": 65.7,
+        "boxHeight": 45.7,
+        "pass": true,
+        "count": 1,
+        "text": "DuelPvP table",
+        "note": ""
+      },
+      {
+        "control": "War Ledger icon",
+        "width": 45.7,
+        "height": 45.7,
+        "x": 327.6,
+        "y": 3.8,
+        "boxWidth": 45.7,
+        "boxHeight": 45.7,
+        "pass": true,
+        "count": 2,
+        "text": "",
+        "note": ""
+      },
+      {
+        "control": "Field Manual icon",
+        "width": 45.7,
+        "height": 45.7,
+        "x": 377.1,
+        "y": 3.8,
+        "boxWidth": 45.7,
+        "boxHeight": 45.7,
+        "pass": true,
+        "count": 2,
+        "text": "",
+        "note": ""
+      },
+      {
+        "control": "Fullscreen icon",
+        "width": 45.7,
+        "height": 45.7,
+        "x": 426.7,
+        "y": 3.8,
+        "boxWidth": 45.7,
+        "boxHeight": 45.7,
+        "pass": true,
+        "count": 2,
+        "text": "",
+        "note": ""
+      }
+    ],
+    "currency": [
+      {
+        "text": "1234567",
+        "rect": {
+          "x": 582.4,
+          "y": 9.5,
+          "w": 91.9,
+          "h": 23.8
+        }
+      }
+    ],
+    "tiles": {
+      "draft": true,
+      "compendium": true,
+      "duel": true
+    }
+  },
+  "campaign": {
+    "screen": "CAMPAIGN",
+    "scale": 0.4762,
+    "rows": [
+      {
+        "control": "chapter card",
+        "width": 150.5,
+        "height": 45.7,
+        "x": 548.1,
+        "y": 312.1,
+        "boxWidth": 150.5,
+        "boxHeight": 45.7,
+        "pass": true,
+        "count": 6,
+        "text": "March",
+        "note": ""
+      }
+    ]
+  },
+  "draft": {
+    "screen": "WARBAND_DRAFT",
+    "scale": 0.4762,
+    "rows": [
+      {
+        "control": "Draft Back",
+        "width": 45.7,
+        "height": 45.7,
+        "x": 496.2,
+        "y": 0,
+        "boxWidth": 45.7,
+        "boxHeight": 45.7,
+        "pass": true,
+        "count": 1,
+        "text": "Back",
+        "note": ""
+      },
+      {
+        "control": "Draft Share/export",
+        "width": 45.7,
+        "height": 45.7,
+        "x": 644.8,
+        "y": 0,
+        "boxWidth": 45.7,
+        "boxHeight": 45.7,
+        "pass": true,
+        "count": 1,
+        "text": "Share",
+        "note": ""
+      },
+      {
+        "control": "Draft focus action (unlock/export)",
+        "width": 59.3,
+        "height": 45.7,
+        "x": 570,
+        "y": 281.5,
+        "boxWidth": 59.3,
+        "boxHeight": 45.7,
+        "pass": true,
+        "count": 1,
+        "text": "Unlock · 80 gems",
+        "note": "Unlock · 80 gems"
+      },
+      {
+        "control": "Enter Battle",
+        "width": 59.3,
+        "height": 45.7,
+        "x": 633.1,
+        "y": 281.5,
+        "boxWidth": 59.3,
+        "boxHeight": 45.7,
+        "pass": true,
+        "count": 1,
+        "text": "Enter Battle",
+        "note": ""
+      }
+    ]
+  },
+  "portrait": {
+    "rotatePrompt": true,
+    "continueButton": {
+      "w": 195,
+      "h": 35.3
+    }
+  },
+  "rtl": {
+    "dir": "rtl",
+    "lang": "ar",
+    "overflowX": false
+  },
+  "desktop": {
+    "quickActionsDisplay": "none",
+    "ledgerButtons": [
+      {
+        "w": 22,
+        "h": 22,
+        "visible": true
+      },
+      {
+        "w": 22,
+        "h": 22,
+        "visible": true
+      },
+      {
+        "w": 22,
+        "h": 22,
+        "visible": true
+      }
+    ]
+  },
+  "shots": {
+    "menu": "docs/qa/q23/q23-menu-800x360.png",
+    "currency": "docs/qa/q23/q23-currency-800x360-crop.png",
+    "draft": "docs/qa/q23/q23-draft-800x360.png",
+    "rtl": "docs/qa/q23/q23-menu-rtl-800x360.png",
+    "currencyRect": {
+      "x": 576,
+      "y": 3,
+      "width": 104,
+      "height": 36,
+      "text": "1234567"
+    },
+    "currencyText": "1234567"
+  }
+}

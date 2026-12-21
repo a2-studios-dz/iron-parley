@@ -1,0 +1,16 @@
+{
+  "name": "@iron-parley/content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Champion roster and game content shared by the client and server.",
+  "exports": {
+    ".": "./src/champions.ts",
+    "./champions": "./src/champions.ts",
+    "./unlocks": "./src/unlocks.ts",
+    "./economy": "./src/economy.ts"
+  },
+  "dependencies": {
+    "@iron-parley/engine": "*"
+  }
+}

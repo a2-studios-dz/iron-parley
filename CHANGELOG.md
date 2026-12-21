@@ -1,0 +1,141 @@
+# Changelog
+
+## 2026-12-21
+
+### Q24 — PvP proof, portrait touch target, desktop version
+- Two-human ranked PvP proof against the live server (no bot seat): 3+ strikes each way, every client-side preview matched the HP the server actually removed, a mid-match disconnect/reconnect resumed the exact same state, and result, rating delta and match history were recorded for both players.
+- Fixed rider abilities (Vael Ash-Taxer's mark, brand) whose HP damage was applied after the blow but missing from `computeAttackPreview`, so the preview under-reported the real damage.
+- The portrait rotate prompt's Continue button is now at least 44px tall (measured 203×44 at 360×800; RTL 131.8×44).
+- Desktop build bumped to 1.0.9; `package.json` is the single source of the version.
+
+### Q7 — Localization & launch
+- Arabic added to the interface (RTL menus, Battle Grid stays LTR), EN/FR/AR key-integrity test.
+- Two-human private-room PvP exercised across two browser origins; web upload zip built in `docs/launch`.
+
+### Q8 — Progression & content
+- Five-champion starter roster (2× 3★, 2× 4★, 1× 5★ = 19★); the other 34 champions are locked.
+- Two currencies: Gold (brass, earned in play) and Gems. Locked champions show their unlock path and gem price; unlocking is direct, never randomized.
+- Campaign grown from 9 to 45 stages across 5 chapters (9 each), with chapter bosses and first-clear Gold + Gem rewards. Every other stage awards a champion.
+- Six battlefields (Ashen Marches, Drowned Toll, Salt Throne Hall, Cinder Ford, Ossuary Crypt, Eclipse Bell) with per-arena grading, lighting and ambient motes; stage-linked and selectable for skirmish.
+- Save migration v1 → v2: existing saves keep every champion they had and receive a 300-gem grant; fresh saves start with the five starters.
+- Server draft validation now also checks a submitted unlock list (advisory for guest keys) plus the 19★ cap.
+
+### Q9 Amendment 2 — landscape phones
+- Phones now run the same 16:9 Stage as desktop; the portrait-only mobile shell is retired (not routed).
+- Portrait shows a rotate-device prompt in EN/FR/AR with a Continue Anyway escape.
+- Type scale lifted on small landscape screens; PWA manifest orientation set to landscape.
+
+## 2026-12-20
+
+### Slice 1 — Menu layout & composition
+- Standardized 24px margins, 74px headers and a shared bottom edge across screens.
+- One primary action per screen (PLAY / MARCH / ENTER BATTLE / DONE).
+- 180ms screen fades, pressed states, visible focus, modal focus traps.
+- Main menu rebuilt as a command ledger with a PLAY seal and warband fan.
+
+### Slice 2 — Icons & graphical elements
+- Expanded the custom SVG set (play, oath, renown, heart, grave, clash, cross-strike, flank cover, relic, check, help, sound).
+- Rarity frames read as materials: iron rivets (3★), silver filigree (4★), animated gold sheen (5★), reduced-motion safe.
+- Status badges use icon + label + texture, never colour alone.
+- Loading screen with seal and tips; favicon redrawn from the parley seal.
+
+### Slice 3 — VFX
+- All VFX durations routed through a pace helper; every battle effect completes within 1.2s at 1x.
+- Battle Speed setting (1x / 2x / off), persisted.
+- Skip control (button or S) for active effects.
+- Card tilt, lethal number shake, tiny lethal screen shake, grave rise, draft deploy spring, turn banner.
+
+### Slice 4 — SFX
+- Added procedural cues: confirm, back, card deploy, guard break, turn start, relic swear, coin, lethal impact.
+- Master limiter added; all cues follow the effects slider and mute.
+
+### Slice 5 — BGM
+- Context beds for menu, campaign/run and battle, plus a boss variant.
+- Campaign and boss beds synthesized live (drones, bells, war drum).
+- Crossfades between contexts; score ducks under impacts; victory/defeat stingers on the score bus.
+
+### Slice 6 — Polish
+- True 360px mobile interface for menu, campaign, run, draft, compendium, settings, credits, manual and battle (`src/mobile/`), with a QA override `?layout=mobile`.
+- Text Size setting (Standard / Large) backed by a scalable type system.
+- Card art and backgrounds converted to WebP: cards 31.93 MB → 5.87 MB, backgrounds 1.61 MB → 0.34 MB; originals kept in `art-source/`.
+- Contrast pass on muted text; focus traps on desktop and mobile dialogs; aria labels and keyboard access on draft slots.
+- Save export/import/reset on desktop and mobile.
+
+### Verification
+- `tsc -b` clean, 67/67 tests passing, production build succeeds.
+- Portable Windows build: `release/IronParley-1.0.0.exe`.
+
+## Q4–Q5 launch prep
+
+### Performance
+- Screens code-split: main chunk 814 KB → 569 KB (gzip 228 → 176 KB); six lazy chunks.
+- Images already WebP + lazy. `dist` totals 16.79 MB.
+
+### PWA & offline
+- `manifest.webmanifest`, generated icons, service worker with build-time precache manifest.
+- Fixed offline module loading: cached responses now store only `content-type`
+  (no `Content-Encoding`/hop-by-hop headers), and every chunk is precached.
+- Verified offline with the server stopped: shell, campaign chunk and a PvE battle load.
+
+### Launch pack
+- `docs/launch/`: store copy EN/FR, screenshot list, capsule specs, deploy checklist.
+- Generated capsule/banner art, true 1920×1080 and 360×800 captures.
+- Privacy and Terms rewritten as working launch text.
+
+### Localization
+- EN/FR dictionary with key-integrity test (76 web tests).
+- War Dispatch sentences translate through `translateDispatch`.
+
+### Verification
+- Web 76/76, server 40/40, production build, rebuilt portable exe.
+
+
+## Backend phase (B1–B3)
+
+### B1 — Foundation
+- `packages/engine` extracted as `@iron-parley/engine`, shared by client and server;
+  `packages/content` (`@iron-parley/content`) and `packages/protocol` added.
+- `apps/server`: Fastify API, `/health`, `/ready`, env loading, SQL migrations,
+  Postgres via `pg` or embedded WASM Postgres (PGlite) when Docker is unavailable.
+- `docker-compose.yml` for local Postgres; AGENTS.md updated to the new engine location.
+
+### B2 — Accounts and cloud save
+- Guest-first accounts, register/login, JWT access tokens and rotating refresh
+  tokens with reuse detection (family revocation).
+- Cloud-save profile with optimistic versioning (`409 version-conflict`) and
+  local-save migration/merge.
+- Password reset with a documented email stub (no paid email provider).
+- Web client: silent guest session, sync on load, register/login/sign-out in
+  Settings, fully offline-tolerant.
+
+### B3 — Authoritative PvP
+- WebSocket hub: private room codes, casual queue, clearly labeled bots,
+  server-validated 19★ drafts, authoritative strikes through the shared engine,
+  chess clocks, concede, 60s reconnect grace with full resync, rematch,
+  replay history and dispatch events.
+- Playable client: Duelling Table lobby, draft, battle board and results.
+- Two-client scripted WS test covers room create/join, draft, strikes with exact
+  damage, illegal action rejection, reconnect, concede and rematch.
+
+### B4 — Ranked & integrity
+- Elo rating with rank tiers, rank floors, peak, season stub and leaderboard.
+- Ranked queue over WebSocket; bot matches are always unranked and labeled.
+- Reports and blocks (blocks affect matchmaking and room joins).
+- Fixed emotes only: 3s cooldown, 8 per match, auto-mute setting, no open chat.
+- Socket flood guard; ranked rating updates pushed per seat at match end.
+
+### B5 — Live ops & shop scaffolding
+- Weekly mutator (applied to casual PvP stat lines only; ranked stays standard).
+- Server-tracked weekly contracts with claim-once rewards.
+- Cosmetic inventory, equip slots, entitlements, War Ledger (non-expiring).
+- Shop catalog with a payment-provider abstraction. Checkout returns
+  `501 payments-not-configured`; no fake purchases.
+- Nothing in the shop grants champions, packs, stars or combat power.
+
+### B6 — Hardening
+- 100 simulated WebSocket matches: 100 completed, 0 failures, 300 strikes,
+  avg 26ms, p95 37ms, max 41ms.
+- Helmet security headers with a CSP, CORS from configuration.
+- `/metrics` JSON (uptime, memory, PvP rooms/queue/clients).
+- Backup runbook, free-tier deploy guide, privacy and terms placeholders.
+

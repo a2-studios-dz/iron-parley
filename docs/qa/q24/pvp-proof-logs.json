@@ -1,0 +1,2377 @@
+{
+  "A": [
+    {
+      "at": "2026-12-21T14:07:57.422Z",
+      "dir": "out",
+      "message": {
+        "type": "hello",
+        "playerKey": "q24-alpha-mxxcnt9h",
+        "name": "Muse Alpha"
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.423Z",
+      "dir": "in",
+      "message": {
+        "type": "welcome",
+        "playerKey": "q24-alpha-mxxcnt9h",
+        "name": "Muse Alpha"
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.423Z",
+      "dir": "out",
+      "message": {
+        "type": "queue",
+        "ranked": true
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.423Z",
+      "dir": "in",
+      "message": {
+        "type": "queue-status",
+        "waiting": true,
+        "botInMs": 6000
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.424Z",
+      "dir": "in",
+      "message": {
+        "type": "room",
+        "code": "5P4Y9",
+        "status": "waiting",
+        "ranked": true,
+        "players": [
+          {
+            "name": "Muse Beta",
+            "side": "p1",
+            "connected": true,
+            "drafted": false
+          },
+          {
+            "name": "Muse Alpha",
+            "side": "p2",
+            "connected": true,
+            "drafted": false
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.424Z",
+      "dir": "in",
+      "message": {
+        "type": "room",
+        "code": "5P4Y9",
+        "status": "drafting",
+        "ranked": true,
+        "players": [
+          {
+            "name": "Muse Beta",
+            "side": "p1",
+            "connected": true,
+            "drafted": false
+          },
+          {
+            "name": "Muse Alpha",
+            "side": "p2",
+            "connected": true,
+            "drafted": false
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.424Z",
+      "dir": "in",
+      "message": {
+        "type": "draft-start"
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.425Z",
+      "dir": "out",
+      "message": {
+        "type": "draft",
+        "champions": [
+          {
+            "defId": "ash-road-watchman",
+            "col": 0
+          },
+          {
+            "defId": "khorvath-chain-binder",
+            "col": 1
+          },
+          {
+            "defId": "sister-hollow-tooth",
+            "col": 2
+          },
+          {
+            "defId": "ossuary-hound",
+            "col": 3
+          },
+          {
+            "defId": "solvane-eclipse-bell",
+            "col": 4
+          }
+        ],
+        "unlocked": [
+          "ash-road-watchman",
+          "khorvath-chain-binder",
+          "sister-hollow-tooth",
+          "ossuary-hound",
+          "solvane-eclipse-bell"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.425Z",
+      "dir": "in",
+      "message": {
+        "type": "draft-state",
+        "submitted": [
+          "q24-alpha-mxxcnt9h"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.425Z",
+      "dir": "in",
+      "message": {
+        "type": "draft-state",
+        "submitted": [
+          "q24-alpha-mxxcnt9h",
+          "q24-beta-mxxcnt9h"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.426Z",
+      "dir": "in",
+      "message": {
+        "type": "match-start",
+        "state": {
+          "turn": 1,
+          "activePlayer": "p1",
+          "p1": [
+            {
+              "id": "pitch-slinger",
+              "name": "Pitch-Slinger",
+              "star": 3,
+              "hp": 8,
+              "maxHp": 8,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/pitch-slinger.webp",
+              "col": 0,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "vael-ash-taxer",
+              "name": "Vael Ash-Taxer",
+              "star": 4,
+              "hp": 13,
+              "maxHp": 13,
+              "atk": 5,
+              "imagePath": "/assets/cards/4star/vael-ash-taxer.webp",
+              "col": 1,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Marks target to take 3 dmg before their next attack (CD 2)."
+            },
+            {
+              "id": "orin-salt-bearer",
+              "name": "Orin Salt-Bearer",
+              "star": 4,
+              "hp": 16,
+              "maxHp": 16,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/orin-salt-bearer.webp",
+              "col": 2,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Grants Guarded to lowest-HP other ally (CD 2)."
+            },
+            {
+              "id": "ossuary-hound",
+              "name": "Ossuary Hound",
+              "star": 3,
+              "hp": 9,
+              "maxHp": 9,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/ossuary-hound.webp",
+              "col": 3,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "salt-kings-effigy",
+              "name": "Salt-King's Effigy",
+              "star": 5,
+              "hp": 23,
+              "maxHp": 23,
+              "atk": 5,
+              "imagePath": "/assets/cards/5star/salt-kings-effigy.webp",
+              "col": 4,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Passive: +1 ATK per Grave on either side."
+            }
+          ],
+          "p2": [
+            {
+              "id": "ash-road-watchman",
+              "name": "Ash-Road Watchman",
+              "star": 3,
+              "hp": 14,
+              "maxHp": 14,
+              "atk": 3,
+              "imagePath": "/assets/cards/3star/ash-road-watchman.webp",
+              "col": 0,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "khorvath-chain-binder",
+              "name": "Khorvath, Chain-Binder",
+              "star": 4,
+              "hp": 17,
+              "maxHp": 17,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/khorvath-chain-binder.webp",
+              "col": 1,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Swaps target into Khorvath's column and exposes them (CD 2)."
+            },
+            {
+              "id": "sister-hollow-tooth",
+              "name": "Sister Hollow-Tooth",
+              "star": 4,
+              "hp": 15,
+              "maxHp": 15,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/sister-hollow-tooth.webp",
+              "col": 2,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Passive: whenever any unit dies, heal lowest-HP ally by 4 and pull an exposed ally back."
+            },
+            {
+              "id": "ossuary-hound",
+              "name": "Ossuary Hound",
+              "star": 3,
+              "hp": 9,
+              "maxHp": 9,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/ossuary-hound.webp",
+              "col": 3,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "solvane-eclipse-bell",
+              "name": "Solvane, Eclipse Bell",
+              "star": 5,
+              "hp": 21,
+              "maxHp": 21,
+              "atk": 6,
+              "imagePath": "/assets/cards/5star/solvane-eclipse-bell.webp",
+              "col": 4,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Direct Clash deals +2 dmg and exposes both enemies adjacent to target (CD 2)."
+            }
+          ],
+          "graves": [],
+          "gameOver": false,
+          "winner": null,
+          "parleyAvailable": false,
+          "parleyUsed": false
+        },
+        "you": "p2",
+        "clock": {
+          "p1": 600000,
+          "p2": 600000
+        },
+        "opponent": "Muse Beta",
+        "opponentKey": "q24-beta-mxxcnt9h",
+        "ranked": true,
+        "mutator": null,
+        "cosmetics": {
+          "you": {},
+          "opponent": {}
+        }
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.427Z",
+      "dir": "in",
+      "message": {
+        "type": "state",
+        "state": {
+          "turn": 2,
+          "activePlayer": "p2",
+          "p1": [
+            {
+              "id": "pitch-slinger",
+              "name": "Pitch-Slinger",
+              "star": 3,
+              "hp": 8,
+              "maxHp": 8,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/pitch-slinger.webp",
+              "col": 0,
+              "alive": true,
+              "exposed": true,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "vael-ash-taxer",
+              "name": "Vael Ash-Taxer",
+              "star": 4,
+              "hp": 13,
+              "maxHp": 13,
+              "atk": 5,
+              "imagePath": "/assets/cards/4star/vael-ash-taxer.webp",
+              "col": 1,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Marks target to take 3 dmg before their next attack (CD 2)."
+            },
+            {
+              "id": "orin-salt-bearer",
+              "name": "Orin Salt-Bearer",
+              "star": 4,
+              "hp": 16,
+              "maxHp": 16,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/orin-salt-bearer.webp",
+              "col": 2,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Grants Guarded to lowest-HP other ally (CD 2)."
+            },
+            {
+              "id": "ossuary-hound",
+              "name": "Ossuary Hound",
+              "star": 3,
+              "hp": 9,
+              "maxHp": 9,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/ossuary-hound.webp",
+              "col": 3,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "salt-kings-effigy",
+              "name": "Salt-King's Effigy",
+              "star": 5,
+              "hp": 23,
+              "maxHp": 23,
+              "atk": 5,
+              "imagePath": "/assets/cards/5star/salt-kings-effigy.webp",
+              "col": 4,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Passive: +1 ATK per Grave on either side."
+            }
+          ],
+          "p2": [
+            {
+              "id": "ash-road-watchman",
+              "name": "Ash-Road Watchman",
+              "star": 3,
+              "hp": 14,
+              "maxHp": 14,
+              "atk": 3,
+              "imagePath": "/assets/cards/3star/ash-road-watchman.webp",
+              "col": 0,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "khorvath-chain-binder",
+              "name": "Khorvath, Chain-Binder",
+              "star": 4,
+              "hp": 17,
+              "maxHp": 17,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/khorvath-chain-binder.webp",
+              "col": 1,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Swaps target into Khorvath's column and exposes them (CD 2)."
+            },
+            {
+              "id": "sister-hollow-tooth",
+              "name": "Sister Hollow-Tooth",
+              "star": 4,
+              "hp": 15,
+              "maxHp": 15,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/sister-hollow-tooth.webp",
+              "col": 2,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Passive: whenever any unit dies, heal lowest-HP ally by 4 and pull an exposed ally back."
+            },
+            {
+              "id": "ossuary-hound",
+              "name": "Ossuary Hound",
+              "star": 3,
+              "hp": 9,
+              "maxHp": 9,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/ossuary-hound.webp",
+              "col": 3,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "solvane-eclipse-bell",
+              "name": "Solvane, Eclipse Bell",
+              "star": 5,
+              "hp": 17,
+              "maxHp": 21,
+              "atk": 6,
+              "imagePath": "/assets/cards/5star/solvane-eclipse-bell.webp",
+              "col": 4,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Direct Clash deals +2 dmg and exposes both enemies adjacent to target (CD 2)."
+            }
+          ],
+          "graves": [],
+          "gameOver": false,
+          "winner": null,
+          "parleyAvailable": true,
+          "parleyUsed": false
+        },
+        "clock": {
+          "p1": 599999,
+          "p2": 600000
+        },
+        "event": {
+          "turn": 2,
+          "actor": "p1",
+          "type": "strike",
+          "text": "Pitch-Slinger strikes Solvane, Eclipse Bell for 4 damage."
+        }
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.427Z",
+      "dir": "out",
+      "message": {
+        "type": "strike",
+        "attackerCol": 4,
+        "targetCol": 4
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.428Z",
+      "dir": "in",
+      "message": {
+        "type": "state",
+        "state": {
+          "turn": 3,
+          "activePlayer": "p1",
+          "p1": [
+            {
+              "id": "pitch-slinger",
+              "name": "Pitch-Slinger",
+              "star": 3,
+              "hp": 8,
+              "maxHp": 8,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/pitch-slinger.webp",
+              "col": 0,
+              "alive": true,
+              "exposed": false,
+              "winded": true,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "vael-ash-taxer",
+              "name": "Vael Ash-Taxer",
+              "star": 4,
+              "hp": 13,
+              "maxHp": 13,
+              "atk": 5,
+              "imagePath": "/assets/cards/4star/vael-ash-taxer.webp",
+              "col": 1,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Marks target to take 3 dmg before their next attack (CD 2)."
+            },
+            {
+              "id": "orin-salt-bearer",
+              "name": "Orin Salt-Bearer",
+              "star": 4,
+              "hp": 16,
+              "maxHp": 16,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/orin-salt-bearer.webp",
+              "col": 2,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Grants Guarded to lowest-HP other ally (CD 2)."
+            },
+            {
+              "id": "ossuary-hound",
+              "name": "Ossuary Hound",
+              "star": 3,
+              "hp": 9,
+              "maxHp": 9,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/ossuary-hound.webp",
+              "col": 3,
+              "alive": true,
+              "exposed": false,
+              "winded": true,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "salt-kings-effigy",
+              "name": "Salt-King's Effigy",
+              "star": 5,
+              "hp": 16,
+              "maxHp": 23,
+              "atk": 5,
+              "imagePath": "/assets/cards/5star/salt-kings-effigy.webp",
+              "col": 4,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Passive: +1 ATK per Grave on either side."
+            }
+          ],
+          "p2": [
+            {
+              "id": "ash-road-watchman",
+              "name": "Ash-Road Watchman",
+              "star": 3,
+              "hp": 14,
+              "maxHp": 14,
+              "atk": 3,
+              "imagePath": "/assets/cards/3star/ash-road-watchman.webp",
+              "col": 0,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "khorvath-chain-binder",
+              "name": "Khorvath, Chain-Binder",
+              "star": 4,
+              "hp": 17,
+              "maxHp": 17,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/khorvath-chain-binder.webp",
+              "col": 1,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Swaps target into Khorvath's column and exposes them (CD 2)."
+            },
+            {
+              "id": "sister-hollow-tooth",
+              "name": "Sister Hollow-Tooth",
+              "star": 4,
+              "hp": 15,
+              "maxHp": 15,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/sister-hollow-tooth.webp",
+              "col": 2,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Passive: whenever any unit dies, heal lowest-HP ally by 4 and pull an exposed ally back."
+            },
+            {
+              "id": "ossuary-hound",
+              "name": "Ossuary Hound",
+              "star": 3,
+              "hp": 9,
+              "maxHp": 9,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/ossuary-hound.webp",
+              "col": 3,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "solvane-eclipse-bell",
+              "name": "Solvane, Eclipse Bell",
+              "star": 5,
+              "hp": 17,
+              "maxHp": 21,
+              "atk": 6,
+              "imagePath": "/assets/cards/5star/solvane-eclipse-bell.webp",
+              "col": 4,
+              "alive": true,
+              "exposed": true,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 2,
+              "ability": "Direct Clash deals +2 dmg and exposes both enemies adjacent to target (CD 2)."
+            }
+          ],
+          "graves": [],
+          "gameOver": false,
+          "winner": null,
+          "parleyAvailable": false,
+          "parleyUsed": true
+        },
+        "clock": {
+          "p1": 599999,
+          "p2": 600000
+        },
+        "event": {
+          "turn": 3,
+          "actor": "p2",
+          "type": "strike",
+          "text": "Solvane, Eclipse Bell clashes with Salt-King's Effigy for 7 damage."
+        }
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.428Z",
+      "dir": "in",
+      "message": {
+        "type": "state",
+        "state": {
+          "turn": 4,
+          "activePlayer": "p2",
+          "p1": [
+            {
+              "id": "pitch-slinger",
+              "name": "Pitch-Slinger",
+              "star": 3,
+              "hp": 8,
+              "maxHp": 8,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/pitch-slinger.webp",
+              "col": 0,
+              "alive": true,
+              "exposed": false,
+              "winded": true,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "vael-ash-taxer",
+              "name": "Vael Ash-Taxer",
+              "star": 4,
+              "hp": 13,
+              "maxHp": 13,
+              "atk": 5,
+              "imagePath": "/assets/cards/4star/vael-ash-taxer.webp",
+              "col": 1,
+              "alive": true,
+              "exposed": true,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 2,
+              "ability": "Marks target to take 3 dmg before their next attack (CD 2)."
+            },
+            {
+              "id": "orin-salt-bearer",
+              "name": "Orin Salt-Bearer",
+              "star": 4,
+              "hp": 16,
+              "maxHp": 16,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/orin-salt-bearer.webp",
+              "col": 2,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Grants Guarded to lowest-HP other ally (CD 2)."
+            },
+            {
+              "id": "ossuary-hound",
+              "name": "Ossuary Hound",
+              "star": 3,
+              "hp": 9,
+              "maxHp": 9,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/ossuary-hound.webp",
+              "col": 3,
+              "alive": true,
+              "exposed": false,
+              "winded": true,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "salt-kings-effigy",
+              "name": "Salt-King's Effigy",
+              "star": 5,
+              "hp": 16,
+              "maxHp": 23,
+              "atk": 5,
+              "imagePath": "/assets/cards/5star/salt-kings-effigy.webp",
+              "col": 4,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Passive: +1 ATK per Grave on either side."
+            }
+          ],
+          "p2": [
+            {
+              "id": "ash-road-watchman",
+              "name": "Ash-Road Watchman",
+              "star": 3,
+              "hp": 14,
+              "maxHp": 14,
+              "atk": 3,
+              "imagePath": "/assets/cards/3star/ash-road-watchman.webp",
+              "col": 0,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "khorvath-chain-binder",
+              "name": "Khorvath, Chain-Binder",
+              "star": 4,
+              "hp": 8,
+              "maxHp": 17,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/khorvath-chain-binder.webp",
+              "col": 1,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Swaps target into Khorvath's column and exposes them (CD 2)."
+            },
+            {
+              "id": "sister-hollow-tooth",
+              "name": "Sister Hollow-Tooth",
+              "star": 4,
+              "hp": 15,
+              "maxHp": 15,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/sister-hollow-tooth.webp",
+              "col": 2,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Passive: whenever any unit dies, heal lowest-HP ally by 4 and pull an exposed ally back."
+            },
+            {
+              "id": "ossuary-hound",
+              "name": "Ossuary Hound",
+              "star": 3,
+              "hp": 9,
+              "maxHp": 9,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/ossuary-hound.webp",
+              "col": 3,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "solvane-eclipse-bell",
+              "name": "Solvane, Eclipse Bell",
+              "star": 5,
+              "hp": 17,
+              "maxHp": 21,
+              "atk": 6,
+              "imagePath": "/assets/cards/5star/solvane-eclipse-bell.webp",
+              "col": 4,
+              "alive": true,
+              "exposed": false,
+              "winded": true,
+              "guarded": false,
+              "cooldown": 2,
+              "ability": "Direct Clash deals +2 dmg and exposes both enemies adjacent to target (CD 2)."
+            }
+          ],
+          "graves": [],
+          "gameOver": false,
+          "winner": null,
+          "parleyAvailable": false,
+          "parleyUsed": true
+        },
+        "clock": {
+          "p1": 599998,
+          "p2": 600000
+        },
+        "event": {
+          "turn": 4,
+          "actor": "p1",
+          "type": "strike",
+          "text": "Vael Ash-Taxer clashes with Khorvath, Chain-Binder for 9 damage."
+        }
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.428Z",
+      "dir": "out",
+      "message": {
+        "type": "strike",
+        "attackerCol": 3,
+        "targetCol": 2
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.429Z",
+      "dir": "in",
+      "message": {
+        "type": "state",
+        "state": {
+          "turn": 5,
+          "activePlayer": "p1",
+          "p1": [
+            {
+              "id": "pitch-slinger",
+              "name": "Pitch-Slinger",
+              "star": 3,
+              "hp": 8,
+              "maxHp": 8,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/pitch-slinger.webp",
+              "col": 0,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "vael-ash-taxer",
+              "name": "Vael Ash-Taxer",
+              "star": 4,
+              "hp": 13,
+              "maxHp": 13,
+              "atk": 5,
+              "imagePath": "/assets/cards/4star/vael-ash-taxer.webp",
+              "col": 1,
+              "alive": true,
+              "exposed": false,
+              "winded": true,
+              "guarded": false,
+              "cooldown": 2,
+              "ability": "Marks target to take 3 dmg before their next attack (CD 2)."
+            },
+            {
+              "id": "orin-salt-bearer",
+              "name": "Orin Salt-Bearer",
+              "star": 4,
+              "hp": 12,
+              "maxHp": 16,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/orin-salt-bearer.webp",
+              "col": 2,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Grants Guarded to lowest-HP other ally (CD 2)."
+            },
+            {
+              "id": "ossuary-hound",
+              "name": "Ossuary Hound",
+              "star": 3,
+              "hp": 9,
+              "maxHp": 9,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/ossuary-hound.webp",
+              "col": 3,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "salt-kings-effigy",
+              "name": "Salt-King's Effigy",
+              "star": 5,
+              "hp": 16,
+              "maxHp": 23,
+              "atk": 5,
+              "imagePath": "/assets/cards/5star/salt-kings-effigy.webp",
+              "col": 4,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Passive: +1 ATK per Grave on either side."
+            }
+          ],
+          "p2": [
+            {
+              "id": "ash-road-watchman",
+              "name": "Ash-Road Watchman",
+              "star": 3,
+              "hp": 14,
+              "maxHp": 14,
+              "atk": 3,
+              "imagePath": "/assets/cards/3star/ash-road-watchman.webp",
+              "col": 0,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "khorvath-chain-binder",
+              "name": "Khorvath, Chain-Binder",
+              "star": 4,
+              "hp": 8,
+              "maxHp": 17,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/khorvath-chain-binder.webp",
+              "col": 1,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Swaps target into Khorvath's column and exposes them (CD 2)."
+            },
+            {
+              "id": "sister-hollow-tooth",
+              "name": "Sister Hollow-Tooth",
+              "star": 4,
+              "hp": 15,
+              "maxHp": 15,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/sister-hollow-tooth.webp",
+              "col": 2,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Passive: whenever any unit dies, heal lowest-HP ally by 4 and pull an exposed ally back."
+            },
+            {
+              "id": "ossuary-hound",
+              "name": "Ossuary Hound",
+              "star": 3,
+              "hp": 9,
+              "maxHp": 9,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/ossuary-hound.webp",
+              "col": 3,
+              "alive": true,
+              "exposed": true,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "solvane-eclipse-bell",
+              "name": "Solvane, Eclipse Bell",
+              "star": 5,
+              "hp": 17,
+              "maxHp": 21,
+              "atk": 6,
+              "imagePath": "/assets/cards/5star/solvane-eclipse-bell.webp",
+              "col": 4,
+              "alive": true,
+              "exposed": false,
+              "winded": true,
+              "guarded": false,
+              "cooldown": 2,
+              "ability": "Direct Clash deals +2 dmg and exposes both enemies adjacent to target (CD 2)."
+            }
+          ],
+          "graves": [],
+          "gameOver": false,
+          "winner": null,
+          "parleyAvailable": false,
+          "parleyUsed": true
+        },
+        "clock": {
+          "p1": 599998,
+          "p2": 599999
+        },
+        "event": {
+          "turn": 5,
+          "actor": "p2",
+          "type": "strike",
+          "text": "Ossuary Hound strikes Orin Salt-Bearer for 4 damage."
+        }
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.429Z",
+      "dir": "in",
+      "message": {
+        "type": "state",
+        "state": {
+          "turn": 6,
+          "activePlayer": "p2",
+          "p1": [
+            {
+              "id": "pitch-slinger",
+              "name": "Pitch-Slinger",
+              "star": 3,
+              "hp": 8,
+              "maxHp": 8,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/pitch-slinger.webp",
+              "col": 0,
+              "alive": true,
+              "exposed": true,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "vael-ash-taxer",
+              "name": "Vael Ash-Taxer",
+              "star": 4,
+              "hp": 13,
+              "maxHp": 13,
+              "atk": 5,
+              "imagePath": "/assets/cards/4star/vael-ash-taxer.webp",
+              "col": 1,
+              "alive": true,
+              "exposed": false,
+              "winded": true,
+              "guarded": false,
+              "cooldown": 2,
+              "ability": "Marks target to take 3 dmg before their next attack (CD 2)."
+            },
+            {
+              "id": "orin-salt-bearer",
+              "name": "Orin Salt-Bearer",
+              "star": 4,
+              "hp": 12,
+              "maxHp": 16,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/orin-salt-bearer.webp",
+              "col": 2,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Grants Guarded to lowest-HP other ally (CD 2)."
+            },
+            {
+              "id": "ossuary-hound",
+              "name": "Ossuary Hound",
+              "star": 3,
+              "hp": 9,
+              "maxHp": 9,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/ossuary-hound.webp",
+              "col": 3,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "salt-kings-effigy",
+              "name": "Salt-King's Effigy",
+              "star": 5,
+              "hp": 16,
+              "maxHp": 23,
+              "atk": 5,
+              "imagePath": "/assets/cards/5star/salt-kings-effigy.webp",
+              "col": 4,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Passive: +1 ATK per Grave on either side."
+            }
+          ],
+          "p2": [
+            {
+              "id": "ash-road-watchman",
+              "name": "Ash-Road Watchman",
+              "star": 3,
+              "hp": 14,
+              "maxHp": 14,
+              "atk": 3,
+              "imagePath": "/assets/cards/3star/ash-road-watchman.webp",
+              "col": 0,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "khorvath-chain-binder",
+              "name": "Khorvath, Chain-Binder",
+              "star": 4,
+              "hp": 8,
+              "maxHp": 17,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/khorvath-chain-binder.webp",
+              "col": 1,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Swaps target into Khorvath's column and exposes them (CD 2)."
+            },
+            {
+              "id": "sister-hollow-tooth",
+              "name": "Sister Hollow-Tooth",
+              "star": 4,
+              "hp": 15,
+              "maxHp": 15,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/sister-hollow-tooth.webp",
+              "col": 2,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Passive: whenever any unit dies, heal lowest-HP ally by 4 and pull an exposed ally back."
+            },
+            {
+              "id": "ossuary-hound",
+              "name": "Ossuary Hound",
+              "star": 3,
+              "hp": 9,
+              "maxHp": 9,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/ossuary-hound.webp",
+              "col": 3,
+              "alive": true,
+              "exposed": false,
+              "winded": true,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "solvane-eclipse-bell",
+              "name": "Solvane, Eclipse Bell",
+              "star": 5,
+              "hp": 13,
+              "maxHp": 21,
+              "atk": 6,
+              "imagePath": "/assets/cards/5star/solvane-eclipse-bell.webp",
+              "col": 4,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 2,
+              "ability": "Direct Clash deals +2 dmg and exposes both enemies adjacent to target (CD 2)."
+            }
+          ],
+          "graves": [],
+          "gameOver": false,
+          "winner": null,
+          "parleyAvailable": false,
+          "parleyUsed": true
+        },
+        "clock": {
+          "p1": 599998,
+          "p2": 599999
+        },
+        "event": {
+          "turn": 6,
+          "actor": "p1",
+          "type": "strike",
+          "text": "Pitch-Slinger strikes Solvane, Eclipse Bell for 4 damage."
+        }
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.429Z",
+      "dir": "out",
+      "message": {
+        "type": "strike",
+        "attackerCol": 4,
+        "targetCol": 4
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.430Z",
+      "dir": "in",
+      "message": {
+        "type": "state",
+        "state": {
+          "turn": 7,
+          "activePlayer": "p1",
+          "p1": [
+            {
+              "id": "pitch-slinger",
+              "name": "Pitch-Slinger",
+              "star": 3,
+              "hp": 8,
+              "maxHp": 8,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/pitch-slinger.webp",
+              "col": 0,
+              "alive": true,
+              "exposed": false,
+              "winded": true,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "vael-ash-taxer",
+              "name": "Vael Ash-Taxer",
+              "star": 4,
+              "hp": 13,
+              "maxHp": 13,
+              "atk": 5,
+              "imagePath": "/assets/cards/4star/vael-ash-taxer.webp",
+              "col": 1,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 2,
+              "ability": "Marks target to take 3 dmg before their next attack (CD 2)."
+            },
+            {
+              "id": "orin-salt-bearer",
+              "name": "Orin Salt-Bearer",
+              "star": 4,
+              "hp": 12,
+              "maxHp": 16,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/orin-salt-bearer.webp",
+              "col": 2,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Grants Guarded to lowest-HP other ally (CD 2)."
+            },
+            {
+              "id": "ossuary-hound",
+              "name": "Ossuary Hound",
+              "star": 3,
+              "hp": 9,
+              "maxHp": 9,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/ossuary-hound.webp",
+              "col": 3,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "salt-kings-effigy",
+              "name": "Salt-King's Effigy",
+              "star": 5,
+              "hp": 9,
+              "maxHp": 23,
+              "atk": 5,
+              "imagePath": "/assets/cards/5star/salt-kings-effigy.webp",
+              "col": 4,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Passive: +1 ATK per Grave on either side."
+            }
+          ],
+          "p2": [
+            {
+              "id": "ash-road-watchman",
+              "name": "Ash-Road Watchman",
+              "star": 3,
+              "hp": 14,
+              "maxHp": 14,
+              "atk": 3,
+              "imagePath": "/assets/cards/3star/ash-road-watchman.webp",
+              "col": 0,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "khorvath-chain-binder",
+              "name": "Khorvath, Chain-Binder",
+              "star": 4,
+              "hp": 8,
+              "maxHp": 17,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/khorvath-chain-binder.webp",
+              "col": 1,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Swaps target into Khorvath's column and exposes them (CD 2)."
+            },
+            {
+              "id": "sister-hollow-tooth",
+              "name": "Sister Hollow-Tooth",
+              "star": 4,
+              "hp": 15,
+              "maxHp": 15,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/sister-hollow-tooth.webp",
+              "col": 2,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Passive: whenever any unit dies, heal lowest-HP ally by 4 and pull an exposed ally back."
+            },
+            {
+              "id": "ossuary-hound",
+              "name": "Ossuary Hound",
+              "star": 3,
+              "hp": 9,
+              "maxHp": 9,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/ossuary-hound.webp",
+              "col": 3,
+              "alive": true,
+              "exposed": false,
+              "winded": true,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "solvane-eclipse-bell",
+              "name": "Solvane, Eclipse Bell",
+              "star": 5,
+              "hp": 13,
+              "maxHp": 21,
+              "atk": 6,
+              "imagePath": "/assets/cards/5star/solvane-eclipse-bell.webp",
+              "col": 4,
+              "alive": true,
+              "exposed": true,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 1,
+              "ability": "Direct Clash deals +2 dmg and exposes both enemies adjacent to target (CD 2)."
+            }
+          ],
+          "graves": [],
+          "gameOver": false,
+          "winner": null,
+          "parleyAvailable": false,
+          "parleyUsed": true
+        },
+        "clock": {
+          "p1": 599998,
+          "p2": 599999
+        },
+        "event": {
+          "turn": 7,
+          "actor": "p2",
+          "type": "strike",
+          "text": "Solvane, Eclipse Bell clashes with Salt-King's Effigy for 7 damage."
+        }
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.431Z",
+      "dir": "in",
+      "message": {
+        "type": "opponent-left",
+        "graceMs": 60000
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.432Z",
+      "dir": "in",
+      "message": {
+        "type": "opponent-back"
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.432Z",
+      "dir": "in",
+      "message": {
+        "type": "room",
+        "code": "5P4Y9",
+        "status": "battle",
+        "ranked": true,
+        "players": [
+          {
+            "name": "Muse Beta",
+            "side": "p1",
+            "connected": true,
+            "drafted": true
+          },
+          {
+            "name": "Muse Alpha",
+            "side": "p2",
+            "connected": true,
+            "drafted": true
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.433Z",
+      "dir": "in",
+      "message": {
+        "type": "state",
+        "state": {
+          "turn": 8,
+          "activePlayer": "p2",
+          "p1": [
+            {
+              "id": "pitch-slinger",
+              "name": "Pitch-Slinger",
+              "star": 3,
+              "hp": 8,
+              "maxHp": 8,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/pitch-slinger.webp",
+              "col": 0,
+              "alive": true,
+              "exposed": false,
+              "winded": true,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "vael-ash-taxer",
+              "name": "Vael Ash-Taxer",
+              "star": 4,
+              "hp": 13,
+              "maxHp": 13,
+              "atk": 5,
+              "imagePath": "/assets/cards/4star/vael-ash-taxer.webp",
+              "col": 1,
+              "alive": true,
+              "exposed": true,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 1,
+              "ability": "Marks target to take 3 dmg before their next attack (CD 2)."
+            },
+            {
+              "id": "orin-salt-bearer",
+              "name": "Orin Salt-Bearer",
+              "star": 4,
+              "hp": 12,
+              "maxHp": 16,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/orin-salt-bearer.webp",
+              "col": 2,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Grants Guarded to lowest-HP other ally (CD 2)."
+            },
+            {
+              "id": "ossuary-hound",
+              "name": "Ossuary Hound",
+              "star": 3,
+              "hp": 9,
+              "maxHp": 9,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/ossuary-hound.webp",
+              "col": 3,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "salt-kings-effigy",
+              "name": "Salt-King's Effigy",
+              "star": 5,
+              "hp": 9,
+              "maxHp": 23,
+              "atk": 5,
+              "imagePath": "/assets/cards/5star/salt-kings-effigy.webp",
+              "col": 4,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Passive: +1 ATK per Grave on either side."
+            }
+          ],
+          "p2": [
+            {
+              "id": "ash-road-watchman",
+              "name": "Ash-Road Watchman",
+              "star": 3,
+              "hp": 14,
+              "maxHp": 14,
+              "atk": 3,
+              "imagePath": "/assets/cards/3star/ash-road-watchman.webp",
+              "col": 0,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "khorvath-chain-binder",
+              "name": "Khorvath, Chain-Binder",
+              "star": 4,
+              "hp": 8,
+              "maxHp": 17,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/khorvath-chain-binder.webp",
+              "col": 1,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Swaps target into Khorvath's column and exposes them (CD 2)."
+            },
+            {
+              "id": "sister-hollow-tooth",
+              "name": "Sister Hollow-Tooth",
+              "star": 4,
+              "hp": 11,
+              "maxHp": 15,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/sister-hollow-tooth.webp",
+              "col": 2,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Passive: whenever any unit dies, heal lowest-HP ally by 4 and pull an exposed ally back."
+            },
+            {
+              "id": "ossuary-hound",
+              "name": "Ossuary Hound",
+              "star": 3,
+              "hp": 9,
+              "maxHp": 9,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/ossuary-hound.webp",
+              "col": 3,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "solvane-eclipse-bell",
+              "name": "Solvane, Eclipse Bell",
+              "star": 5,
+              "hp": 13,
+              "maxHp": 21,
+              "atk": 6,
+              "imagePath": "/assets/cards/5star/solvane-eclipse-bell.webp",
+              "col": 4,
+              "alive": true,
+              "exposed": false,
+              "winded": true,
+              "guarded": false,
+              "cooldown": 1,
+              "ability": "Direct Clash deals +2 dmg and exposes both enemies adjacent to target (CD 2)."
+            }
+          ],
+          "graves": [],
+          "gameOver": false,
+          "winner": null,
+          "parleyAvailable": false,
+          "parleyUsed": true
+        },
+        "clock": {
+          "p1": 599995,
+          "p2": 599999
+        },
+        "event": {
+          "turn": 8,
+          "actor": "p1",
+          "type": "strike",
+          "text": "Vael Ash-Taxer strikes Sister Hollow-Tooth for 4 damage."
+        }
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.433Z",
+      "dir": "in",
+      "message": {
+        "type": "match-end",
+        "winner": "p2",
+        "reason": "concede"
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.433Z",
+      "dir": "in",
+      "message": {
+        "type": "history",
+        "events": [
+          {
+            "turn": 1,
+            "actor": "p1",
+            "type": "start",
+            "text": "The warbands deploy."
+          },
+          {
+            "turn": 2,
+            "actor": "p1",
+            "type": "strike",
+            "text": "Pitch-Slinger strikes Solvane, Eclipse Bell for 4 damage."
+          },
+          {
+            "turn": 3,
+            "actor": "p2",
+            "type": "strike",
+            "text": "Solvane, Eclipse Bell clashes with Salt-King's Effigy for 7 damage."
+          },
+          {
+            "turn": 4,
+            "actor": "p1",
+            "type": "strike",
+            "text": "Vael Ash-Taxer clashes with Khorvath, Chain-Binder for 9 damage."
+          },
+          {
+            "turn": 5,
+            "actor": "p2",
+            "type": "strike",
+            "text": "Ossuary Hound strikes Orin Salt-Bearer for 4 damage."
+          },
+          {
+            "turn": 6,
+            "actor": "p1",
+            "type": "strike",
+            "text": "Pitch-Slinger strikes Solvane, Eclipse Bell for 4 damage."
+          },
+          {
+            "turn": 7,
+            "actor": "p2",
+            "type": "strike",
+            "text": "Solvane, Eclipse Bell clashes with Salt-King's Effigy for 7 damage."
+          },
+          {
+            "turn": 8,
+            "actor": "p1",
+            "type": "strike",
+            "text": "Vael Ash-Taxer strikes Sister Hollow-Tooth for 4 damage."
+          },
+          {
+            "turn": 8,
+            "actor": "p1",
+            "type": "concede",
+            "text": "First seat concedes."
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.433Z",
+      "dir": "in",
+      "message": {
+        "type": "room",
+        "code": "5P4Y9",
+        "status": "ended",
+        "ranked": true,
+        "players": [
+          {
+            "name": "Muse Beta",
+            "side": "p1",
+            "connected": true,
+            "drafted": true
+          },
+          {
+            "name": "Muse Alpha",
+            "side": "p2",
+            "connected": true,
+            "drafted": true
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.438Z",
+      "dir": "in",
+      "message": {
+        "type": "rating-update",
+        "you": {
+          "rating": 1016,
+          "delta": 16,
+          "tier": "bronze",
+          "tierName": "Bronze",
+          "floor": 900
+        },
+        "opponent": {
+          "rating": 984,
+          "delta": -16,
+          "tier": "bronze",
+          "tierName": "Bronze",
+          "floor": 900
+        }
+      }
+    }
+  ],
+  "B": [
+    {
+      "at": "2026-12-21T14:07:57.432Z",
+      "dir": "out",
+      "message": {
+        "type": "hello",
+        "playerKey": "q24-beta-mxxcnt9h",
+        "name": "Muse Beta"
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.432Z",
+      "dir": "in",
+      "message": {
+        "type": "welcome",
+        "playerKey": "q24-beta-mxxcnt9h",
+        "name": "Muse Beta"
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.432Z",
+      "dir": "in",
+      "message": {
+        "type": "room",
+        "code": "5P4Y9",
+        "status": "battle",
+        "ranked": true,
+        "players": [
+          {
+            "name": "Muse Beta",
+            "side": "p1",
+            "connected": true,
+            "drafted": true
+          },
+          {
+            "name": "Muse Alpha",
+            "side": "p2",
+            "connected": true,
+            "drafted": true
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.432Z",
+      "dir": "in",
+      "message": {
+        "type": "match-start",
+        "state": {
+          "turn": 7,
+          "activePlayer": "p1",
+          "p1": [
+            {
+              "id": "pitch-slinger",
+              "name": "Pitch-Slinger",
+              "star": 3,
+              "hp": 8,
+              "maxHp": 8,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/pitch-slinger.webp",
+              "col": 0,
+              "alive": true,
+              "exposed": false,
+              "winded": true,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "vael-ash-taxer",
+              "name": "Vael Ash-Taxer",
+              "star": 4,
+              "hp": 13,
+              "maxHp": 13,
+              "atk": 5,
+              "imagePath": "/assets/cards/4star/vael-ash-taxer.webp",
+              "col": 1,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 2,
+              "ability": "Marks target to take 3 dmg before their next attack (CD 2)."
+            },
+            {
+              "id": "orin-salt-bearer",
+              "name": "Orin Salt-Bearer",
+              "star": 4,
+              "hp": 12,
+              "maxHp": 16,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/orin-salt-bearer.webp",
+              "col": 2,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Grants Guarded to lowest-HP other ally (CD 2)."
+            },
+            {
+              "id": "ossuary-hound",
+              "name": "Ossuary Hound",
+              "star": 3,
+              "hp": 9,
+              "maxHp": 9,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/ossuary-hound.webp",
+              "col": 3,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "salt-kings-effigy",
+              "name": "Salt-King's Effigy",
+              "star": 5,
+              "hp": 9,
+              "maxHp": 23,
+              "atk": 5,
+              "imagePath": "/assets/cards/5star/salt-kings-effigy.webp",
+              "col": 4,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Passive: +1 ATK per Grave on either side."
+            }
+          ],
+          "p2": [
+            {
+              "id": "ash-road-watchman",
+              "name": "Ash-Road Watchman",
+              "star": 3,
+              "hp": 14,
+              "maxHp": 14,
+              "atk": 3,
+              "imagePath": "/assets/cards/3star/ash-road-watchman.webp",
+              "col": 0,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "khorvath-chain-binder",
+              "name": "Khorvath, Chain-Binder",
+              "star": 4,
+              "hp": 8,
+              "maxHp": 17,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/khorvath-chain-binder.webp",
+              "col": 1,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Swaps target into Khorvath's column and exposes them (CD 2)."
+            },
+            {
+              "id": "sister-hollow-tooth",
+              "name": "Sister Hollow-Tooth",
+              "star": 4,
+              "hp": 15,
+              "maxHp": 15,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/sister-hollow-tooth.webp",
+              "col": 2,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Passive: whenever any unit dies, heal lowest-HP ally by 4 and pull an exposed ally back."
+            },
+            {
+              "id": "ossuary-hound",
+              "name": "Ossuary Hound",
+              "star": 3,
+              "hp": 9,
+              "maxHp": 9,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/ossuary-hound.webp",
+              "col": 3,
+              "alive": true,
+              "exposed": false,
+              "winded": true,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "solvane-eclipse-bell",
+              "name": "Solvane, Eclipse Bell",
+              "star": 5,
+              "hp": 13,
+              "maxHp": 21,
+              "atk": 6,
+              "imagePath": "/assets/cards/5star/solvane-eclipse-bell.webp",
+              "col": 4,
+              "alive": true,
+              "exposed": true,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 1,
+              "ability": "Direct Clash deals +2 dmg and exposes both enemies adjacent to target (CD 2)."
+            }
+          ],
+          "graves": [],
+          "gameOver": false,
+          "winner": null,
+          "parleyAvailable": false,
+          "parleyUsed": true
+        },
+        "you": "p1",
+        "clock": {
+          "p1": 599998,
+          "p2": 599999
+        },
+        "opponent": "Muse Alpha",
+        "opponentKey": "q24-alpha-mxxcnt9h",
+        "ranked": true,
+        "cosmetics": {
+          "you": {},
+          "opponent": {}
+        },
+        "rematch": false
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.432Z",
+      "dir": "out",
+      "message": {
+        "type": "strike",
+        "attackerCol": 1,
+        "targetCol": 2
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.432Z",
+      "dir": "in",
+      "message": {
+        "type": "state",
+        "state": {
+          "turn": 8,
+          "activePlayer": "p2",
+          "p1": [
+            {
+              "id": "pitch-slinger",
+              "name": "Pitch-Slinger",
+              "star": 3,
+              "hp": 8,
+              "maxHp": 8,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/pitch-slinger.webp",
+              "col": 0,
+              "alive": true,
+              "exposed": false,
+              "winded": true,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "vael-ash-taxer",
+              "name": "Vael Ash-Taxer",
+              "star": 4,
+              "hp": 13,
+              "maxHp": 13,
+              "atk": 5,
+              "imagePath": "/assets/cards/4star/vael-ash-taxer.webp",
+              "col": 1,
+              "alive": true,
+              "exposed": true,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 1,
+              "ability": "Marks target to take 3 dmg before their next attack (CD 2)."
+            },
+            {
+              "id": "orin-salt-bearer",
+              "name": "Orin Salt-Bearer",
+              "star": 4,
+              "hp": 12,
+              "maxHp": 16,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/orin-salt-bearer.webp",
+              "col": 2,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Grants Guarded to lowest-HP other ally (CD 2)."
+            },
+            {
+              "id": "ossuary-hound",
+              "name": "Ossuary Hound",
+              "star": 3,
+              "hp": 9,
+              "maxHp": 9,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/ossuary-hound.webp",
+              "col": 3,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "salt-kings-effigy",
+              "name": "Salt-King's Effigy",
+              "star": 5,
+              "hp": 9,
+              "maxHp": 23,
+              "atk": 5,
+              "imagePath": "/assets/cards/5star/salt-kings-effigy.webp",
+              "col": 4,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Passive: +1 ATK per Grave on either side."
+            }
+          ],
+          "p2": [
+            {
+              "id": "ash-road-watchman",
+              "name": "Ash-Road Watchman",
+              "star": 3,
+              "hp": 14,
+              "maxHp": 14,
+              "atk": 3,
+              "imagePath": "/assets/cards/3star/ash-road-watchman.webp",
+              "col": 0,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "khorvath-chain-binder",
+              "name": "Khorvath, Chain-Binder",
+              "star": 4,
+              "hp": 8,
+              "maxHp": 17,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/khorvath-chain-binder.webp",
+              "col": 1,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Swaps target into Khorvath's column and exposes them (CD 2)."
+            },
+            {
+              "id": "sister-hollow-tooth",
+              "name": "Sister Hollow-Tooth",
+              "star": 4,
+              "hp": 11,
+              "maxHp": 15,
+              "atk": 4,
+              "imagePath": "/assets/cards/4star/sister-hollow-tooth.webp",
+              "col": 2,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0,
+              "ability": "Passive: whenever any unit dies, heal lowest-HP ally by 4 and pull an exposed ally back."
+            },
+            {
+              "id": "ossuary-hound",
+              "name": "Ossuary Hound",
+              "star": 3,
+              "hp": 9,
+              "maxHp": 9,
+              "atk": 5,
+              "imagePath": "/assets/cards/3star/ossuary-hound.webp",
+              "col": 3,
+              "alive": true,
+              "exposed": false,
+              "winded": false,
+              "guarded": false,
+              "cooldown": 0
+            },
+            {
+              "id": "solvane-eclipse-bell",
+              "name": "Solvane, Eclipse Bell",
+              "star": 5,
+              "hp": 13,
+              "maxHp": 21,
+              "atk": 6,
+              "imagePath": "/assets/cards/5star/solvane-eclipse-bell.webp",
+              "col": 4,
+              "alive": true,
+              "exposed": false,
+              "winded": true,
+              "guarded": false,
+              "cooldown": 1,
+              "ability": "Direct Clash deals +2 dmg and exposes both enemies adjacent to target (CD 2)."
+            }
+          ],
+          "graves": [],
+          "gameOver": false,
+          "winner": null,
+          "parleyAvailable": false,
+          "parleyUsed": true
+        },
+        "clock": {
+          "p1": 599995,
+          "p2": 599999
+        },
+        "event": {
+          "turn": 8,
+          "actor": "p1",
+          "type": "strike",
+          "text": "Vael Ash-Taxer strikes Sister Hollow-Tooth for 4 damage."
+        }
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.433Z",
+      "dir": "out",
+      "message": {
+        "type": "concede"
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.433Z",
+      "dir": "in",
+      "message": {
+        "type": "match-end",
+        "winner": "p2",
+        "reason": "concede"
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.433Z",
+      "dir": "in",
+      "message": {
+        "type": "history",
+        "events": [
+          {
+            "turn": 1,
+            "actor": "p1",
+            "type": "start",
+            "text": "The warbands deploy."
+          },
+          {
+            "turn": 2,
+            "actor": "p1",
+            "type": "strike",
+            "text": "Pitch-Slinger strikes Solvane, Eclipse Bell for 4 damage."
+          },
+          {
+            "turn": 3,
+            "actor": "p2",
+            "type": "strike",
+            "text": "Solvane, Eclipse Bell clashes with Salt-King's Effigy for 7 damage."
+          },
+          {
+            "turn": 4,
+            "actor": "p1",
+            "type": "strike",
+            "text": "Vael Ash-Taxer clashes with Khorvath, Chain-Binder for 9 damage."
+          },
+          {
+            "turn": 5,
+            "actor": "p2",
+            "type": "strike",
+            "text": "Ossuary Hound strikes Orin Salt-Bearer for 4 damage."
+          },
+          {
+            "turn": 6,
+            "actor": "p1",
+            "type": "strike",
+            "text": "Pitch-Slinger strikes Solvane, Eclipse Bell for 4 damage."
+          },
+          {
+            "turn": 7,
+            "actor": "p2",
+            "type": "strike",
+            "text": "Solvane, Eclipse Bell clashes with Salt-King's Effigy for 7 damage."
+          },
+          {
+            "turn": 8,
+            "actor": "p1",
+            "type": "strike",
+            "text": "Vael Ash-Taxer strikes Sister Hollow-Tooth for 4 damage."
+          },
+          {
+            "turn": 8,
+            "actor": "p1",
+            "type": "concede",
+            "text": "First seat concedes."
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.433Z",
+      "dir": "in",
+      "message": {
+        "type": "room",
+        "code": "5P4Y9",
+        "status": "ended",
+        "ranked": true,
+        "players": [
+          {
+            "name": "Muse Beta",
+            "side": "p1",
+            "connected": true,
+            "drafted": true
+          },
+          {
+            "name": "Muse Alpha",
+            "side": "p2",
+            "connected": true,
+            "drafted": true
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-21T14:07:57.438Z",
+      "dir": "in",
+      "message": {
+        "type": "rating-update",
+        "you": {
+          "rating": 984,
+          "delta": -16,
+          "tier": "bronze",
+          "tierName": "Bronze",
+          "floor": 900
+        },
+        "opponent": {
+          "rating": 1016,
+          "delta": 16,
+          "tier": "bronze",
+          "tierName": "Bronze",
+          "floor": 900
+        }
+      }
+    }
+  ]
+}

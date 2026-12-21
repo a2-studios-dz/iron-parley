@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05070a" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="preload" as="image" href="/assets/backgrounds/main-menu.webp" />
+    <meta
+      name="description"
+      content="Iron Parley — a 5v5 tactical card war of matte slate, weathered iron and blood-gold. Draft a warband, clash in columns, and break the enemy line."
+    />
+    <title>Iron Parley — Tactical Card War</title>
+    <style>
+      html,
+      body,
+      #root {
+        height: 100%;
+        margin: 0;
+        background: #05070a;
+      }
+      #boot {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        background: radial-gradient(ellipse at 50% 38%, #151b23 0%, #05070a 68%);
+        color: #c9c2b0;
+        font-family: Georgia, 'Times New Roman', serif;
+        text-align: center;
+      }
+      #boot .seal {
+        position: relative;
+        width: 104px;
+        height: 104px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        filter: drop-shadow(0 0 18px rgba(201, 164, 90, 0.25));
+      }
+      #boot .seal svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #boot h1 {
+        margin: 0;
+        font-size: 21px;
+        font-weight: 700;
+        letter-spacing: 0.36em;
+        text-indent: 0.36em;
+        text-transform: uppercase;
+        color: #f0dca0;
+      }
+      #boot .sub {
+        margin: -8px 0 0;
+        font-size: 9px;
+        letter-spacing: 0.42em;
+        text-indent: 0.42em;
+        text-transform: uppercase;
+        color: #8f8a7a;
+      }
+      #boot .bar {
+        width: 220px;
+        height: 3px;
+        overflow: hidden;
+        border: 1px solid #000;
+        border-radius: 2px;
+        background: #1a1e26;
+      }
+      #boot .bar span {
+        display: block;
+        width: 42%;
+        height: 100%;
+        background: linear-gradient(90deg, #8a6a2c, #f0dca0, #8a6a2c);
+        animation: boot-sweep 1.6s ease-in-out infinite;
+      }
+      #boot .tip {
+        max-width: 430px;
+        padding: 0 22px;
+        font-size: 12.5px;
+        font-style: italic;
+        line-height: 1.5;
+        color: #9a97a6;
+      }
+      @keyframes boot-sweep {
+        0% {
+          transform: translateX(-110%);
+        }
+        100% {
+          transform: translateX(310%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot .bar span {
+          width: 100%;
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="boot">
+        <div class="seal">
+          <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <circle cx="50" cy="50" r="46" stroke="#c9a45a" stroke-opacity="0.3" stroke-dasharray="2 6" />
+            <circle cx="50" cy="50" r="36" stroke="#c9a45a" stroke-opacity="0.55" />
+            <circle cx="50" cy="50" r="24" fill="#05070a" stroke="#e6cf8b" stroke-width="2" />
+            <circle cx="50" cy="50" r="30" stroke="#c9822b" stroke-opacity="0.35" stroke-width="0.8" />
+            <path d="M50 4 v9 M50 87 v9 M4 50 h9 M87 50 h9" stroke="#c9a45a" stroke-width="1.2" />
+            <path d="M25 75 L50 50 M75 75 L50 50" stroke="#9a7d3a" stroke-width="1.6" stroke-opacity="0.7" />
+            <circle cx="50" cy="50" r="4" fill="none" stroke="#c9a45a" stroke-width="0.8" />
+          </svg>
+        </div>
+        <h1>Iron Parley</h1>
+        <p class="sub">Tactical Card Warfare</p>
+        <div class="bar"><span></span></div>
+        <p class="tip" id="boot-tip">The war-table is being lit.</p>
+      </div>
+    </div>
+    <script>
+      ;(() => {
+        const tips = [
+          'Direct Clash: the same column. +1 damage, and Flank Cover is ignored.',
+          'Cross-Strike: every living 3★ ally beside the target costs you 1 damage.',
+          'A striker steps out Exposed, then rests Winded. Choose the moment.',
+          'The side moving second gets one Opening Parley: swap two allies or grant Guarded.',
+          'The 19★ cap is the limit. Five starters are yours; the rest are earned.',
+          'Guarded halves the next blow. The preview shows the halved number.',
+          'Fallen champions leave Graves. The Salt-King\'s Effigy feeds on them.',
+          'The Salt Road runs five chapters and forty-five engagements.',
+          'Gems come from first clears and contracts. They unlock champions directly.',
+        ]
+        const el = document.getElementById('boot-tip')
+        if (el) el.textContent = tips[Math.floor(Math.random() * tips.length)]
+      })()
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

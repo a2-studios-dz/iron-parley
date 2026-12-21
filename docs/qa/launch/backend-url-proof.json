@@ -1,0 +1,23 @@
+{
+  "startedAt": "2026-12-21T15:52:20.420Z",
+  "typed": "https://parley-test.example.org",
+  "steps": [
+    "opened Settings with the placeholder default and nothing stored",
+    "saved https://parley-test.example.org -> localStorage iron-parley-backend-url",
+    "reopened Settings: the saved address is still there",
+    "pressed Default: localStorage override cleared"
+  ],
+  "defaultShown": "",
+  "defaultStored": null,
+  "save": {
+    "ok": true,
+    "stored": "https://parley-test.example.org"
+  },
+  "reopenedShown": "https://parley-test.example.org",
+  "reset": {
+    "ok": true,
+    "stored": null
+  },
+  "pass": true,
+  "finishedAt": "2026-12-21T15:52:23.853Z"
+}

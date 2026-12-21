@@ -1,0 +1,18 @@
+{
+  "name": "@iron-parley/engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic Iron Parley combat rules shared by client preview and server authority.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts",
+    "./attackMath": "./src/attackMath.ts",
+    "./combatEngine": "./src/combatEngine.ts",
+    "./aiOpponent": "./src/aiOpponent.ts",
+    "./progression": "./src/progression.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

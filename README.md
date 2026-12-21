@@ -1,0 +1,143 @@
+# Iron Parley
+
+A 5v5 tactical card war of matte slate, weathered iron and blood-gold. Draft a
+warband under a 19-star cap, clash in five columns, and break the enemy line.
+
+![Main menu](docs/launch/screenshots/1920-menu.png)
+
+## What it is
+
+- **5v5 tactical battles** on a five-column board. One attack per turn: the
+  striker steps forward and becomes *Exposed* (+2 incoming damage), then pulls
+  back *Winded* on its next turn. Direct Clash (same column) hits harder;
+  Cross-Strike is reduced by Flank Cover from living 3★ allies beside the
+  target. Whoever moves second gets a one-time Opening Parley.
+- **39 champions** across three ranks (3★ Levies, 4★ Sworn, 5★ Calamities),
+  each with its own sigil, art, ability and lore.
+- **The Salt Road campaign** - five chapters of nine stages, chapter bosses,
+  first-clear rewards and written lore.
+- **Salt Road Run** - a roguelike run with escalating depth.
+- **Private-room PvP** - five-letter room codes, server-validated drafts and
+  authoritative battles. No account needed.
+- **Offline-first** - campaign, skirmish, draft and the run never touch the
+  network. Cloud save and PvP are optional and fail silently.
+
+## Download
+
+Grab the latest files from the **Releases** page of this repository:
+
+| Platform | File | Notes |
+| --- | --- | --- |
+| Windows 10/11 x64 | `IronParley-1.0.9.exe` | Portable, no install, ~120.5 MiB |
+| Android 8.0+ | `IronParley-1.0.9.apk` | Sideload, landscape-locked, signed release build |
+| Any | `SHA256SUMS.txt` | Verify your download with `certutil -hashfile <file> SHA256` |
+
+### Windows
+
+1. Download `IronParley-1.0.9.exe`.
+2. SmartScreen may warn because the build is not code-signed with a paid
+   certificate: click **More info > Run anyway**.
+3. Double-click to play. Nothing is installed; delete the file to remove it.
+
+### Android (sideload)
+
+1. Download `IronParley-1.0.9.apk` on the phone (or copy it over).
+2. Allow installs from your browser/file manager:
+   **Settings > Apps > Special access > Install unknown apps**.
+3. Tap the APK > **Install**. Play Protect may say the developer is unknown:
+   choose **Install anyway**.
+4. Open **Iron Parley**. The app is landscape-locked and asks you to rotate if
+   you hold the phone upright.
+
+The APK is `com.ironparley.game`, versionName `1.0.9`, signed with the
+project's local release key (not a Play Store upload).
+
+## Playing online (private room code)
+
+Online play needs a running Iron Parley backend. See
+[docs/DEPLOY.md](docs/DEPLOY.md) to host one for free, then:
+
+1. On **both** devices open **Settings > Duelling Server**, paste the server
+   address (e.g. `https://iron-parley-server.onrender.com`), press **Save**.
+   The default is a placeholder until you deploy your own.
+2. Main menu > **Duel**.
+3. Pick a battlefield (the room host's choice is used).
+4. **Create Private Room** - a five-letter code appears, e.g. `Y4KPV`.
+5. Send that code to your opponent.
+6. They type it into **Room Code** and press **Join by Code**.
+7. Both players **draft** a warband (19★ cap, five champions).
+8. The server starts the battle; strikes are validated server-side.
+
+No account is needed. **Casual Match** pairs you with the next player, or with a
+clearly labelled AI if nobody is waiting. If the server cannot be reached, the
+lobby says so and every offline mode keeps working.
+
+## Controls
+
+| Input | Action |
+| --- | --- |
+| Click / tap a champion | Select it as the striker |
+| Hover an enemy | Preview the exact damage before committing |
+| Click / tap an enemy | Strike that column |
+| Tab / Shift+Tab | Move focus between controls |
+| Enter / Space | Activate the focused control |
+| Esc | Close a dialog or cancel a selection |
+| S | Skip the current battle animations |
+| Touch (Android) | Same taps; landscape only |
+
+## Screenshots
+
+| Menu | Campaign | Draft | Battle |
+| --- | --- | --- | --- |
+| ![Menu](docs/qa/q17/q17-menu.png) | ![Campaign](docs/qa/q17/q17-campaign.png) | ![Draft](docs/qa/q17/q17-draft.png) | ![Battle](docs/qa/q17/q17-battle.png) |
+
+More captures (desktop, 800px, Arabic RTL, portrait prompt) live in
+[docs/qa](docs/qa) and [docs/launch/screenshots](docs/launch/screenshots).
+
+## Development
+
+Requirements: Node 20+, npm. For the Android build: JDK 21 and the Android SDK
+(platform 37, build-tools 37) with `ANDROID_HOME` set.
+
+```powershell
+npm install
+npm run dev          # Vite dev server
+npm test             # web/engine tests
+npm run server:test  # backend tests
+npm run build        # type-check and build the web game into dist/
+npm run dist:win     # portable Windows exe into release/
+npm run android:apk  # release APK into android/app/build/outputs/apk/release/
+```
+
+The backend runs embedded PGlite when `DATABASE_URL` is unset:
+
+```powershell
+$env:PORT="8791"; npm run server:dev
+```
+
+### Backend address
+
+Resolution order (see `src/api/base.ts`): the address saved in Settings, then
+the build-time `VITE_BACKEND_URL`, then the dev-server default
+`http://<host>:8791`, then the placeholder `https://YOUR-BACKEND.onrender.com`.
+
+## Layout
+
+```
+electron/              Electron main process (window + static server)
+electron-builder.yml   Windows packaging config
+android/               Capacitor Android project (landscape, signed locally)
+capacitor.config.ts    Capacitor shell config
+apps/server/           Fastify API + PvP hub (Postgres or embedded PGlite)
+packages/engine/       Pure TypeScript combat rules and math
+packages/content/      Champion roster and content data
+packages/protocol/     Shared client/server message types
+src/                   React client (screens, store, audio, i18n)
+docs/                  Deploy guide, QA evidence, launch copy
+```
+
+## Documents
+
+- [Deploying for free](docs/DEPLOY.md)
+- [Privacy](docs/PRIVACY.md) and [Terms](docs/TERMS.md)
+- [Changelog](CHANGELOG.md)

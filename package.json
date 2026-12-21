@@ -1,0 +1,62 @@
+{
+  "name": "iron-parley",
+  "private": true,
+  "version": "1.0.9",
+  "description": "Iron Parley — a 5v5 tactical card war of matte slate, weathered iron and blood-gold.",
+  "author": "Iron Parley",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && node scripts/build-sw-manifest.mjs",
+    "lint": "oxlint",
+    "test": "vitest",
+    "preview": "vite preview",
+    "make:icon": "node scripts/make-icon.mjs",
+    "desktop": "npm run build && electron .",
+    "dist:win": "npm run build && npm run make:icon && electron-builder --win portable",
+    "android:sync": "npm run build && npx cap sync android",
+    "android:assets": "node scripts/make-android-assets.mjs",
+    "android:apk": "npm run android:sync && npm run android:assets && android\\gradlew.bat -p android assembleRelease",
+    "android:apk:debug": "npm run android:sync && android\\gradlew.bat -p android assembleDebug",
+    "server:dev": "npm --workspace @iron-parley/server run dev",
+    "server:start": "npm --workspace @iron-parley/server run start",
+    "server:test": "npm --workspace @iron-parley/server run test",
+    "server:typecheck": "npm --workspace @iron-parley/server run typecheck",
+    "db:migrate": "npm --workspace @iron-parley/server run db:migrate",
+    "verify:backend": "npm --workspace @iron-parley/server run verify"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "autoprefixer": "^10.7.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "framer-motion": "^15.0.3",
+    "jsdom": "^31.3.0",
+    "oxlint": "^1.97.0",
+    "png-to-ico": "^3.0.2",
+    "postcss": "^8.5.35",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^3.4.19",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2",
+    "zustand": "^5.1.0"
+  }
+}

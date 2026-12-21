@@ -1,0 +1,45 @@
+# Iron Parley 1.0.9 - release notes
+
+The first packaged release of the full game for Windows and Android.
+
+## Downloads
+- `IronParley-1.0.9.exe` - Windows 10/11 x64, portable (no installer).
+- `IronParley-1.0.9.apk` - Android 8.0+, landscape, sideload.
+- `SHA256SUMS.txt` - checksums for both.
+
+## In this release
+- **Full 5v5 tactical combat** - 39 champions, Direct Clash, Cross-Strike with
+  Flank Cover, Exposed/Winded, Opening Parley, graves.
+- **The Salt Road campaign** - 5 chapters × 9 stages with lore, bosses and
+  first-clear rewards, plus **Salt Road Run**.
+- **Private-room PvP by code** - create a room, share the five-letter code,
+  join, draft, battle on an authoritative server. Casual queue and ranked
+  ladder included; no account required.
+- **Configurable backend address** - set at build time with
+  `VITE_BACKEND_URL` or at runtime in **Settings > Duelling Server**. The
+  shipped default is the placeholder `https://YOUR-BACKEND.onrender.com`;
+  offline PvE ignores it entirely.
+- **Offline-first** - every PvE mode works with no server; cloud save and PvP
+  degrade silently with a short timeout.
+- **Android app** - Capacitor shell, landscape-locked, `com.ironparley.game`,
+  versionName `1.0.9`, versionCode `10009`, signed with the project's local
+  release key.
+- **Polish from the QA rounds** - portrait rotate prompt, RTL Arabic interface,
+  text scaling, reduced motion, battle speed, sound mixer, save export/import.
+
+## Known limitations
+- The Windows exe is not code-signed with a commercial certificate, so
+  SmartScreen shows "unknown publisher". Choose **More info > Run anyway**.
+- The APK is signed for sideloading, not uploaded to Google Play. Android may
+  ask to allow installs from unknown apps, and Play Protect may ask for
+  confirmation.
+- Online play needs a backend. The default address is a placeholder until you
+  deploy one (see `docs/DEPLOY.md`); free hosts sleep and cold-start in
+  30-60 s.
+- Match state lives in server memory: a server restart ends a match in progress
+  (history already written stays in the database).
+
+## Verification
+`npx tsc --noEmit` clean, 12 web test files / 94 tests, 8 server test files /
+52 tests, production build, Windows packaging and Android release APK all
+passed. Details and checksums: `docs/qa/launch/README.md`.

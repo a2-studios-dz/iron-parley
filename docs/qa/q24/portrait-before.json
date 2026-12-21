@@ -1,0 +1,46 @@
+{
+  "label": "before",
+  "viewport": {
+    "width": 360,
+    "height": 800
+  },
+  "dsf": 2,
+  "measuredAt": "2026-12-21T14:08:49.597Z",
+  "en": {
+    "found": true,
+    "text": "Continue Anyway",
+    "rect": {
+      "x": 82.5,
+      "y": 502.1,
+      "w": 195,
+      "h": 35.3
+    },
+    "pass44": false,
+    "computed": {
+      "minHeight": "auto",
+      "paddingTop": "8px",
+      "paddingBottom": "8px",
+      "paddingLeft": "20px",
+      "paddingRight": "20px",
+      "display": "block",
+      "alignItems": "normal",
+      "justifyContent": "normal",
+      "fontSize": "11.5008px",
+      "direction": "ltr"
+    },
+    "promptText": "Turn the DeviceIron Parley is played on a wide war-table. Rotate to landscape for the full board.Continue Anyway",
+    "viewport": {
+      "w": 360,
+      "h": 800,
+      "dpr": 2
+    },
+    "htmlDir": "ltr",
+    "htmlLang": "en",
+    "overflowX": false
+  },
+  "enShot": "docs/qa/q24/portrait-before-360x800-en.png",
+  "rtl": {
+    "found": false
+  },
+  "rtlShot": "docs/qa/q24/portrait-before-360x800-rtl.png"
+}

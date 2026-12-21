@@ -1,0 +1,470 @@
+{
+  "startedAt": "2026-12-21T14:07:57.413Z",
+  "backend": "ws://127.0.0.1:8791/ws",
+  "players": {
+    "A": {
+      "key": "q24-alpha-mxxcnt9h",
+      "name": "Muse Alpha"
+    },
+    "B": {
+      "key": "q24-beta-mxxcnt9h",
+      "name": "Muse Beta"
+    }
+  },
+  "draft": {
+    "teamA": [
+      {
+        "defId": "ash-road-watchman",
+        "col": 0
+      },
+      {
+        "defId": "khorvath-chain-binder",
+        "col": 1
+      },
+      {
+        "defId": "sister-hollow-tooth",
+        "col": 2
+      },
+      {
+        "defId": "ossuary-hound",
+        "col": 3
+      },
+      {
+        "defId": "solvane-eclipse-bell",
+        "col": 4
+      }
+    ],
+    "teamB": [
+      {
+        "defId": "pitch-slinger",
+        "col": 0
+      },
+      {
+        "defId": "vael-ash-taxer",
+        "col": 1
+      },
+      {
+        "defId": "orin-salt-bearer",
+        "col": 2
+      },
+      {
+        "defId": "ossuary-hound",
+        "col": 3
+      },
+      {
+        "defId": "salt-kings-effigy",
+        "col": 4
+      }
+    ],
+    "starsA": 19,
+    "starsB": 19
+  },
+  "matchmaking": {
+    "roomCode": "5P4Y9",
+    "ranked": true,
+    "seats": [
+      {
+        "name": "Muse Beta",
+        "side": "p1",
+        "connected": true,
+        "drafted": false
+      },
+      {
+        "name": "Muse Alpha",
+        "side": "p2",
+        "connected": true,
+        "drafted": false
+      }
+    ],
+    "botPresent": false
+  },
+  "match": {
+    "roomCode": "5P4Y9",
+    "youA": "p2",
+    "youB": "p1",
+    "opponentA": "Muse Beta",
+    "opponentB": "Muse Alpha",
+    "opponentKeyA": "q24-beta-mxxcnt9h",
+    "opponentKeyB": "q24-alpha-mxxcnt9h",
+    "ranked": true,
+    "startHp": "p1[Pitch-Slinger:8/8 Vael Ash-Taxer:13/13 Orin Salt-Bearer:16/16 Ossuary Hound:9/9 Salt-King's Effigy:23/23] | p2[Ash-Road Watchman:14/14 Khorvath:17/17 Sister Hollow-Tooth:15/15 Ossuary Hound:9/9 Solvane:21/21]"
+  },
+  "strikesBeforeReconnect": [
+    {
+      "strike": 1,
+      "actor": "Muse Beta",
+      "actorSide": "p1",
+      "turn": 1,
+      "attacker": "Pitch-Slinger",
+      "attackerCol": 0,
+      "target": "Solvane, Eclipse Bell",
+      "targetCol": 4,
+      "targetIndex": 4,
+      "hpBefore": 21,
+      "previewDamage": 4,
+      "hpAfter": 17,
+      "appliedDamage": 4,
+      "previewMatchesApplied": true,
+      "targetDied": false,
+      "eventText": "",
+      "opponentSawSameState": true
+    },
+    {
+      "strike": 2,
+      "actor": "Muse Alpha",
+      "actorSide": "p2",
+      "turn": 2,
+      "attacker": "Solvane, Eclipse Bell",
+      "attackerCol": 4,
+      "target": "Salt-King's Effigy",
+      "targetCol": 4,
+      "targetIndex": 4,
+      "hpBefore": 23,
+      "previewDamage": 7,
+      "hpAfter": 16,
+      "appliedDamage": 7,
+      "previewMatchesApplied": true,
+      "targetDied": false,
+      "eventText": "",
+      "opponentSawSameState": true
+    },
+    {
+      "strike": 3,
+      "actor": "Muse Beta",
+      "actorSide": "p1",
+      "turn": 3,
+      "attacker": "Vael Ash-Taxer",
+      "attackerCol": 1,
+      "target": "Khorvath, Chain-Binder",
+      "targetCol": 1,
+      "targetIndex": 1,
+      "hpBefore": 17,
+      "previewDamage": 9,
+      "hpAfter": 8,
+      "appliedDamage": 9,
+      "previewMatchesApplied": true,
+      "targetDied": false,
+      "eventText": "",
+      "opponentSawSameState": true
+    },
+    {
+      "strike": 4,
+      "actor": "Muse Alpha",
+      "actorSide": "p2",
+      "turn": 4,
+      "attacker": "Ossuary Hound",
+      "attackerCol": 3,
+      "target": "Orin Salt-Bearer",
+      "targetCol": 2,
+      "targetIndex": 2,
+      "hpBefore": 16,
+      "previewDamage": 4,
+      "hpAfter": 12,
+      "appliedDamage": 4,
+      "previewMatchesApplied": true,
+      "targetDied": false,
+      "eventText": "",
+      "opponentSawSameState": true
+    },
+    {
+      "strike": 5,
+      "actor": "Muse Beta",
+      "actorSide": "p1",
+      "turn": 5,
+      "attacker": "Pitch-Slinger",
+      "attackerCol": 0,
+      "target": "Solvane, Eclipse Bell",
+      "targetCol": 4,
+      "targetIndex": 4,
+      "hpBefore": 17,
+      "previewDamage": 4,
+      "hpAfter": 13,
+      "appliedDamage": 4,
+      "previewMatchesApplied": true,
+      "targetDied": false,
+      "eventText": "",
+      "opponentSawSameState": true
+    },
+    {
+      "strike": 6,
+      "actor": "Muse Alpha",
+      "actorSide": "p2",
+      "turn": 6,
+      "attacker": "Solvane, Eclipse Bell",
+      "attackerCol": 4,
+      "target": "Salt-King's Effigy",
+      "targetCol": 4,
+      "targetIndex": 4,
+      "hpBefore": 16,
+      "previewDamage": 7,
+      "hpAfter": 9,
+      "appliedDamage": 7,
+      "previewMatchesApplied": true,
+      "targetDied": false,
+      "eventText": "",
+      "opponentSawSameState": true
+    }
+  ],
+  "hpAfterSixStrikes": "p1[Pitch-Slinger:8/8 Vael Ash-Taxer:13/13 Orin Salt-Bearer:12/16 Ossuary Hound:9/9 Salt-King's Effigy:9/23] | p2[Ash-Road Watchman:14/14 Khorvath:8/17 Sister Hollow-Tooth:15/15 Ossuary Hound:9/9 Solvane:13/21]",
+  "result": {
+    "winner": "p2",
+    "reason": "concede",
+    "historyEventsA": 9,
+    "historyEventsB": 9,
+    "ratingA": {
+      "you": {
+        "rating": 1016,
+        "delta": 16,
+        "tier": "bronze",
+        "tierName": "Bronze",
+        "floor": 900
+      },
+      "opponent": {
+        "rating": 984,
+        "delta": -16,
+        "tier": "bronze",
+        "tierName": "Bronze",
+        "floor": 900
+      }
+    },
+    "ratingB": {
+      "you": {
+        "rating": 984,
+        "delta": -16,
+        "tier": "bronze",
+        "tierName": "Bronze",
+        "floor": 900
+      },
+      "opponent": {
+        "rating": 1016,
+        "delta": 16,
+        "tier": "bronze",
+        "tierName": "Bronze",
+        "floor": 900
+      }
+    }
+  },
+  "persisted": {
+    "profileA": {
+      "profile": {
+        "playerKey": "q24-alpha-mxxcnt9h",
+        "name": "Muse Alpha",
+        "rating": 1016,
+        "tier": "bronze",
+        "tierName": "Bronze",
+        "floor": 900,
+        "peak": 1016,
+        "wins": 1,
+        "losses": 0,
+        "streak": 1,
+        "season": 1
+      }
+    },
+    "profileB": {
+      "profile": {
+        "playerKey": "q24-beta-mxxcnt9h",
+        "name": "Muse Beta",
+        "rating": 984,
+        "tier": "bronze",
+        "tierName": "Bronze",
+        "floor": 900,
+        "peak": 1000,
+        "wins": 0,
+        "losses": 1,
+        "streak": 0,
+        "season": 1
+      }
+    },
+    "matchHistoryA": {
+      "id": "e95a1c11-e5b2-45da-b4d0-61d45abb1162",
+      "room_code": "5P4Y9",
+      "p1_key": "q24-beta-mxxcnt9h",
+      "p2_key": "q24-alpha-mxxcnt9h",
+      "p1_name": "Muse Beta",
+      "p2_name": "Muse Alpha",
+      "winner": "p2",
+      "reason": "concede",
+      "ranked": true,
+      "created_at": "2026-12-21T14:07:57.430Z",
+      "event_count": 9
+    },
+    "matchHistoryB": {
+      "id": "e95a1c11-e5b2-45da-b4d0-61d45abb1162",
+      "room_code": "5P4Y9",
+      "p1_key": "q24-beta-mxxcnt9h",
+      "p2_key": "q24-alpha-mxxcnt9h",
+      "p1_name": "Muse Beta",
+      "p2_name": "Muse Alpha",
+      "winner": "p2",
+      "reason": "concede",
+      "ranked": true,
+      "created_at": "2026-12-21T14:07:57.430Z",
+      "event_count": 9
+    },
+    "matchDetailEventCount": 9
+  },
+  "strikes": [
+    {
+      "strike": 1,
+      "actor": "Muse Beta",
+      "actorSide": "p1",
+      "turn": 1,
+      "attacker": "Pitch-Slinger",
+      "attackerCol": 0,
+      "target": "Solvane, Eclipse Bell",
+      "targetCol": 4,
+      "targetIndex": 4,
+      "hpBefore": 21,
+      "previewDamage": 4,
+      "hpAfter": 17,
+      "appliedDamage": 4,
+      "previewMatchesApplied": true,
+      "targetDied": false,
+      "eventText": "",
+      "opponentSawSameState": true
+    },
+    {
+      "strike": 2,
+      "actor": "Muse Alpha",
+      "actorSide": "p2",
+      "turn": 2,
+      "attacker": "Solvane, Eclipse Bell",
+      "attackerCol": 4,
+      "target": "Salt-King's Effigy",
+      "targetCol": 4,
+      "targetIndex": 4,
+      "hpBefore": 23,
+      "previewDamage": 7,
+      "hpAfter": 16,
+      "appliedDamage": 7,
+      "previewMatchesApplied": true,
+      "targetDied": false,
+      "eventText": "",
+      "opponentSawSameState": true
+    },
+    {
+      "strike": 3,
+      "actor": "Muse Beta",
+      "actorSide": "p1",
+      "turn": 3,
+      "attacker": "Vael Ash-Taxer",
+      "attackerCol": 1,
+      "target": "Khorvath, Chain-Binder",
+      "targetCol": 1,
+      "targetIndex": 1,
+      "hpBefore": 17,
+      "previewDamage": 9,
+      "hpAfter": 8,
+      "appliedDamage": 9,
+      "previewMatchesApplied": true,
+      "targetDied": false,
+      "eventText": "",
+      "opponentSawSameState": true
+    },
+    {
+      "strike": 4,
+      "actor": "Muse Alpha",
+      "actorSide": "p2",
+      "turn": 4,
+      "attacker": "Ossuary Hound",
+      "attackerCol": 3,
+      "target": "Orin Salt-Bearer",
+      "targetCol": 2,
+      "targetIndex": 2,
+      "hpBefore": 16,
+      "previewDamage": 4,
+      "hpAfter": 12,
+      "appliedDamage": 4,
+      "previewMatchesApplied": true,
+      "targetDied": false,
+      "eventText": "",
+      "opponentSawSameState": true
+    },
+    {
+      "strike": 5,
+      "actor": "Muse Beta",
+      "actorSide": "p1",
+      "turn": 5,
+      "attacker": "Pitch-Slinger",
+      "attackerCol": 0,
+      "target": "Solvane, Eclipse Bell",
+      "targetCol": 4,
+      "targetIndex": 4,
+      "hpBefore": 17,
+      "previewDamage": 4,
+      "hpAfter": 13,
+      "appliedDamage": 4,
+      "previewMatchesApplied": true,
+      "targetDied": false,
+      "eventText": "",
+      "opponentSawSameState": true
+    },
+    {
+      "strike": 6,
+      "actor": "Muse Alpha",
+      "actorSide": "p2",
+      "turn": 6,
+      "attacker": "Solvane, Eclipse Bell",
+      "attackerCol": 4,
+      "target": "Salt-King's Effigy",
+      "targetCol": 4,
+      "targetIndex": 4,
+      "hpBefore": 16,
+      "previewDamage": 7,
+      "hpAfter": 9,
+      "appliedDamage": 7,
+      "previewMatchesApplied": true,
+      "targetDied": false,
+      "eventText": "",
+      "opponentSawSameState": true
+    },
+    {
+      "strike": 7,
+      "actor": "Muse Beta",
+      "actorSide": "p1",
+      "turn": 7,
+      "attacker": "Vael Ash-Taxer",
+      "attackerCol": 1,
+      "target": "Sister Hollow-Tooth",
+      "targetCol": 2,
+      "targetIndex": 2,
+      "hpBefore": 15,
+      "previewDamage": 4,
+      "hpAfter": 11,
+      "appliedDamage": 4,
+      "previewMatchesApplied": true,
+      "targetDied": false,
+      "eventText": "",
+      "opponentSawSameState": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "step": "opponent-left",
+      "seenBy": "Muse Alpha",
+      "graceMs": 60000,
+      "turn": 7
+    },
+    {
+      "step": "reconnected",
+      "seenBy": "Muse Beta",
+      "turn": 7,
+      "sameState": true,
+      "hp": "p1[Pitch-Slinger:8/8 Vael Ash-Taxer:13/13 Orin Salt-Bearer:12/16 Ossuary Hound:9/9 Salt-King's Effigy:9/23] | p2[Ash-Road Watchman:14/14 Khorvath:8/17 Sister Hollow-Tooth:15/15 Ossuary Hound:9/9 Solvane:13/21]"
+    }
+  ],
+  "finalHp": "p1[Pitch-Slinger:8/8 Vael Ash-Taxer:13/13 Orin Salt-Bearer:12/16 Ossuary Hound:9/9 Salt-King's Effigy:9/23] | p2[Ash-Road Watchman:14/14 Khorvath:8/17 Sister Hollow-Tooth:11/15 Ossuary Hound:9/9 Solvane:13/21]",
+  "clients": {
+    "A": {
+      "key": "q24-alpha-mxxcnt9h",
+      "you": "p2",
+      "messages": 28
+    },
+    "B": {
+      "key": "q24-beta-mxxcnt9h",
+      "you": "p1",
+      "messages": 11
+    }
+  },
+  "finishedAt": "2026-12-21T14:07:58.077Z"
+}

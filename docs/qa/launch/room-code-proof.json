@@ -1,0 +1,93 @@
+{
+  "startedAt": "2026-12-21T15:41:01.596Z",
+  "backend": "ws://127.0.0.1:8791/ws",
+  "players": {
+    "A": {
+      "key": "launch-host-mxxfzi1o",
+      "name": "Host Human"
+    },
+    "B": {
+      "key": "launch-guest-mxxfzi1o",
+      "name": "Guest Human"
+    }
+  },
+  "steps": [
+    "two humans connected to the PvP hub",
+    "host created private room Y4KPV (status waiting)",
+    "guest joined with code Y4KPV; 2 human seats",
+    "both received draft-start",
+    "battle started: p1 vs Guest Human",
+    "match ended: winner=p2 reason=concede; history events=6"
+  ],
+  "roomCode": "Y4KPV",
+  "strikes": [
+    {
+      "strike": 1,
+      "actor": "Host Human",
+      "turn": 1,
+      "attacker": "Solvane, Eclipse Bell",
+      "attackerCol": 4,
+      "target": "Salt-King's Effigy",
+      "targetCol": 4,
+      "hpBefore": 23,
+      "preview": 7,
+      "hpAfter": 16,
+      "applied": 7,
+      "previewMatchesApplied": true,
+      "bothClientsAgree": true
+    },
+    {
+      "strike": 2,
+      "actor": "Guest Human",
+      "turn": 2,
+      "attacker": "Pitch-Slinger",
+      "attackerCol": 0,
+      "target": "Solvane, Eclipse Bell",
+      "targetCol": 4,
+      "hpBefore": 21,
+      "preview": 6,
+      "hpAfter": 15,
+      "applied": 6,
+      "previewMatchesApplied": true,
+      "bothClientsAgree": true
+    },
+    {
+      "strike": 3,
+      "actor": "Host Human",
+      "turn": 3,
+      "attacker": "Ossuary Hound",
+      "attackerCol": 3,
+      "target": "Orin Salt-Bearer",
+      "targetCol": 2,
+      "hpBefore": 16,
+      "preview": 4,
+      "hpAfter": 12,
+      "applied": 4,
+      "previewMatchesApplied": true,
+      "bothClientsAgree": true
+    },
+    {
+      "strike": 4,
+      "actor": "Guest Human",
+      "turn": 4,
+      "attacker": "Vael Ash-Taxer",
+      "attackerCol": 1,
+      "target": "Khorvath, Chain-Binder",
+      "targetCol": 1,
+      "hpBefore": 17,
+      "preview": 9,
+      "hpAfter": 8,
+      "applied": 9,
+      "previewMatchesApplied": true,
+      "bothClientsAgree": true
+    }
+  ],
+  "result": {
+    "winner": "p2",
+    "reason": "concede",
+    "historyEvents": 6,
+    "ranked": false
+  },
+  "finishedAt": "2026-12-21T15:41:01.611Z",
+  "pass": true
+}
