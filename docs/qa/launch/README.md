@@ -132,7 +132,7 @@ in the tree.
 **The one-tap step for Aymen:**
 1. Install GitHub CLI: `winget install GitHub.cli`, then open a new terminal.
 2. `gh auth login` -> choose GitHub.com -> HTTPS -> **Login with a web browser** (one tap in his browser).
-3. From the repo: `gh repo create iron-parley --private --source . --push` (or create the repo on github.com and `git remote add origin <url>; git push -u origin main`).
+3. From the repo: `gh repo create iron-parley --public --source . --push` (or create the repo on github.com and `git remote add origin <url>; git push -u origin main`).
 
 ## 5. Backend deploy prep (not deployed)
 
@@ -178,7 +178,7 @@ match state is in memory, so a server restart ends a match in progress.
 
 1. Install GitHub CLI and log in: `winget install GitHub.cli`, new terminal,
    `gh auth login` (browser).
-2. Publish the local repo: `gh repo create iron-parley --private --source . --push`.
+2. Publish the local repo: `gh repo create iron-parley --public --source . --push`.
 3. Create a free Neon Postgres project at neon.com; copy the pooled
    `postgres://...sslmode=require` string.
 4. Sign up at render.com, **New > Blueprint**, choose the repo (reads `render.yaml`),
@@ -200,3 +200,21 @@ match state is in memory, so a server restart ends a match in progress.
   server code was proven locally (`room-code-proof.ts`).
 - The exe is unsigned (no code-signing certificate), so SmartScreen warns.
 - The GitHub repo has no remote and is not pushed - no account access here.
+
+---
+
+## Publishing v1.0.9 (public downloads)
+
+The repository must be **public** so friends can download the installers from Releases. The secrets scan is clean; no keystore, `.env`, database or token is tracked.
+
+```powershell
+# one-time, after `gh auth login`
+gh repo create iron-parley --public --source . --push
+
+# tag and publish both installers plus checksums
+git tag v1.0.9
+git push origin v1.0.9
+gh release create v1.0.9 release/IronParley-1.0.9.exe release/IronParley-1.0.9.apk SHA256SUMS.txt --title "Iron Parley 1.0.9" --notes-file docs/launch/release-notes-1.0.9.md
+```
+
+Players then download `IronParley-1.0.9.exe` (desktop) or `IronParley-1.0.9.apk` (Android sideload) from the Releases page.

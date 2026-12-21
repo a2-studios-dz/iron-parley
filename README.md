@@ -141,3 +141,21 @@ docs/                  Deploy guide, QA evidence, launch copy
 - [Deploying for free](docs/DEPLOY.md)
 - [Privacy](docs/PRIVACY.md) and [Terms](docs/TERMS.md)
 - [Changelog](CHANGELOG.md)
+
+---
+
+## Publishing v1.0.9 (public downloads)
+
+The repository must be **public** so friends can download the installers from Releases. The secrets scan is clean; no keystore, `.env`, database or token is tracked.
+
+```powershell
+# one-time, after `gh auth login`
+gh repo create iron-parley --public --source . --push
+
+# tag and publish both installers plus checksums
+git tag v1.0.9
+git push origin v1.0.9
+gh release create v1.0.9 release/IronParley-1.0.9.exe release/IronParley-1.0.9.apk SHA256SUMS.txt --title "Iron Parley 1.0.9" --notes-file docs/launch/release-notes-1.0.9.md
+```
+
+Players then download `IronParley-1.0.9.exe` (desktop) or `IronParley-1.0.9.apk` (Android sideload) from the Releases page.
