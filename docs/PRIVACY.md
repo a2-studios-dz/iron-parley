@@ -13,8 +13,10 @@ Iron Parley is local-first. Playing alone never requires an account.
 - An optional cloud session (access and refresh tokens).
 
 **On the server, only if you use online features**
-- Account: a guest id and display name, or your email and a bcrypt password
-  hash if you register.
+- Account: a guest id and display name, or your username, a public
+  `name#1234` ID and a scrypt password hash if you register. No email, phone
+  number or social account is collected.
+- Friends: the accounts you added, pending requests and duel invitations.
 - Cloud save: the same progress fields as the local save.
 - Matches: room code, player keys and names, result, rating changes, and the
   War Dispatch event log used for replays.

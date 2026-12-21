@@ -51,7 +51,7 @@ interface ProfileState {
   autoMuteEmotes: boolean
   tutorialSeen: boolean
   botDifficulty: AIDifficulty
-  language: 'en' | 'fr' | 'ar'
+  language: 'en' | 'fr'
   /** Premium currency; brass is the earned "Gold". */
   gems: number
   unlockedChampions: string[]
@@ -62,7 +62,7 @@ interface ProfileState {
   setTextSize: (value: 'standard' | 'large') => void
   setAutoMuteEmotes: (value: boolean) => void
   setBotDifficulty: (value: AIDifficulty) => void
-  setLanguage: (value: 'en' | 'fr' | 'ar') => void
+  setLanguage: (value: 'en' | 'fr') => void
   addGems: (amount: number, reason?: string) => void
   spendGems: (amount: number) => boolean
   grantChampions: (ids: string[]) => void
@@ -93,7 +93,7 @@ const INITIAL = {
   autoMuteEmotes: true,
   tutorialSeen: false,
   botDifficulty: 'sworn' as AIDifficulty,
-  language: 'en' as 'en' | 'fr' | 'ar',
+  language: 'en' as 'en' | 'fr',
   gems: 0,
   unlockedChampions: [...STARTER_CHAMPION_IDS] as string[],
 }
@@ -237,7 +237,7 @@ export const useProfileStore = create<ProfileState>()(
     }),
     {
       name: 'iron-parley-profile-v1',
-      version: 2,
+      version: 3,
       migrate: (persisted, version) => migrateProfileState(persisted, version) as never,
       partialize: (s) => ({
         totalXp: s.totalXp,
@@ -358,7 +358,7 @@ export function importProfile(json: string): boolean {
         data.botDifficulty === 'levy' || data.botDifficulty === 'calamity'
           ? data.botDifficulty
           : 'sworn',
-      language: data.language === 'fr' ? 'fr' : data.language === 'ar' ? 'ar' : 'en',
+      language: data.language === 'fr' ? 'fr' : 'en',
       gems: Math.max(useProfileStore.getState().gems, num(data.gems)),
       unlockedChampions: [
         ...new Set([

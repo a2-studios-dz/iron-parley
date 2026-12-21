@@ -10,8 +10,8 @@ const env = loadEnv()
 const app = await buildApp({
   corsOrigin: env.CORS_ORIGIN,
   logger: env.NODE_ENV !== 'test',
-  // Production without DATABASE_URL: no PGlite (its WASM needs ~500 MiB and
-  // does not fit a free 512 MiB instance). Routes that need persistence 503.
+  // lazyDb picks the engine: DATABASE_URL -> Postgres, otherwise SQLite in
+  // production (fits 512 MiB) or PGlite for local dev/tests.
   db: dbAvailable() ? undefined : unavailableDb(),
 })
 

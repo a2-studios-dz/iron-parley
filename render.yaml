@@ -1,9 +1,15 @@
 # Render Blueprint for the Iron Parley API + PvP server (free plan).
-# The database is NOT provisioned here: use free Neon Postgres and paste its
-# connection string into DATABASE_URL (see docs/DEPLOY.md). Without it the
-# server runs database-less: private-room PvP works in memory, while accounts,
-# cloud saves and ranked history answer 503. Embedded PGlite is local-only,
-# because its WASM needs ~500 MiB and cannot fit a free 512 MiB instance.
+#
+# Accounts/friends work out of the box on SQLite (file-backed, node:sqlite):
+# PGlite's WASM Postgres measures ~650 MiB RSS and does not fit the free
+# 512 MiB instance. Render's free filesystem is EPHEMERAL: a restart or a
+# deploy can wipe the SQLite file, and with it accounts, cloud saves and
+# friends. For durable accounts set DATABASE_URL to a Postgres (Neon free works)
+# and the same code uses it instead - nothing else changes.
+#
+# OWNER_USERNAME grants that account all 39 champions on register and login.
+# It is a name, not a secret. Whoever registers that exact username first gets
+# it, so register promptly.
 #
 # Free web services sleep after ~15 minutes idle and cold-start in 30-60 s on
 # the next request; the game stays playable offline meanwhile.
@@ -30,8 +36,15 @@ services:
       - key: ELECTRON_SKIP_BINARY_DOWNLOAD
         value: "1"
       # Render injects PORT; the server reads it from the environment.
+      # Optional durable Postgres. When set it is used instead of SQLite.
       - key: DATABASE_URL
         sync: false # Neon pooled connection string, set in the dashboard
+      # SQLite file used when DATABASE_URL is absent (ephemeral on free Render).
+      - key: SQLITE_PATH
+        value: .data/iron-parley.sqlite
+      # Owner account name only - never a secret value. Set in the dashboard.
+      - key: OWNER_USERNAME
+        sync: false
       - key: JWT_SECRET
         generateValue: true
       - key: CORS_ORIGIN
@@ -40,7 +53,5 @@ services:
         value: 15m
       - key: REFRESH_TTL_DAYS
         value: "30"
-      - key: BCRYPT_ROUNDS
-        value: "10"
       - key: ADMIN_TOKEN
         sync: false # optional, only for support grants

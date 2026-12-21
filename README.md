@@ -28,20 +28,20 @@ Grab the latest files from the **Releases** page of this repository:
 
 | Platform | File | Notes |
 | --- | --- | --- |
-| Windows 10/11 x64 | `IronParley-1.2.0.exe` | Portable, no install, ~120.5 MiB |
-| Android 8.0+ | `IronParley-1.2.0.apk` | Sideload, landscape-locked, signed release build |
+| Windows 10/11 x64 | `IronParley-1.3.0.exe` | Portable, no install, ~120.5 MiB |
+| Android 8.0+ | `IronParley-1.3.0.apk` | Sideload, landscape-locked, signed release build |
 | Any | `SHA256SUMS.txt` | Verify your download with `certutil -hashfile <file> SHA256` |
 
 ### Windows
 
-1. Download `IronParley-1.2.0.exe`.
+1. Download `IronParley-1.3.0.exe`.
 2. SmartScreen may warn because the build is not code-signed with a paid
    certificate: click **More info > Run anyway**.
 3. Double-click to play. Nothing is installed; delete the file to remove it.
 
 ### Android (sideload)
 
-1. Download `IronParley-1.2.0.apk` on the phone (or copy it over).
+1. Download `IronParley-1.3.0.apk` on the phone (or copy it over).
 2. Allow installs from your browser/file manager:
    **Settings > Apps > Special access > Install unknown apps**.
 3. Tap the APK > **Install**. Play Protect may say the developer is unknown:
@@ -49,7 +49,7 @@ Grab the latest files from the **Releases** page of this repository:
 4. Open **Iron Parley**. The app is landscape-locked and asks you to rotate if
    you hold the phone upright.
 
-The APK is `com.ironparley.game`, versionName `1.2.0`, signed with the
+The APK is `com.ironparley.game`, versionName `1.3.0`, signed with the
 project's local release key (not a Play Store upload).
 
 ## Playing online (private room code)
@@ -94,8 +94,10 @@ lobby says so and every offline mode keeps working.
 | --- | --- | --- | --- |
 | ![Menu](docs/qa/q17/q17-menu.png) | ![Campaign](docs/qa/q17/q17-campaign.png) | ![Draft](docs/qa/q17/q17-draft.png) | ![Battle](docs/qa/q17/q17-battle.png) |
 
-More captures (desktop, 800px, Arabic RTL, portrait prompt) live in
+More captures (desktop, 800px, portrait prompt) live in
 [docs/qa](docs/qa) and [docs/launch/screenshots](docs/launch/screenshots).
+The v1.3.0 UI proof (menu, compendium, battle, duelling table, friends, private
+room) is in [docs/qa/v1.3.0](docs/qa/v1.3.0).
 
 ## Development
 
@@ -112,10 +114,13 @@ npm run dist:win     # portable Windows exe into release/
 npm run android:apk  # release APK into android/app/build/outputs/apk/release/
 ```
 
-The backend runs embedded PGlite when `DATABASE_URL` is unset:
+The backend uses `DATABASE_URL` when set; otherwise it runs embedded PGlite in
+development/tests and file-backed SQLite in production:
 
 ```powershell
 $env:PORT="8791"; npm run server:dev
+npm run server:test          # Postgres/PGlite dialect
+npm run server:test:sqlite   # the SQLite adapter used on free Render
 ```
 
 ### Backend address
@@ -125,10 +130,10 @@ the build-time `VITE_BACKEND_URL`, then the dev-server default
 `http://<host>:8791`, then the public default
 `https://iron-parley-server.onrender.com`.
 
-> **Note:** the free backend runs without a managed database for now. Online
-> accounts, cloud saves and ranked history answer "database not configured"
-> until `DATABASE_URL` is set (see [docs/DEPLOY.md](docs/DEPLOY.md)). Private
-> room-code PvP and every offline mode work regardless.
+> **Note:** without `DATABASE_URL` the free backend stores data in SQLite on
+> Render's ephemeral filesystem: accounts, friends and saves work, but a
+> restart or deploy can wipe them. Set `DATABASE_URL` for durable data (see
+> [docs/DEPLOY.md](docs/DEPLOY.md)). Every offline mode works regardless.
 
 ## Layout
 
@@ -137,7 +142,7 @@ electron/              Electron main process (window + static server)
 electron-builder.yml   Windows packaging config
 android/               Capacitor Android project (landscape, signed locally)
 capacitor.config.ts    Capacitor shell config
-apps/server/           Fastify API + PvP hub (Postgres or embedded PGlite)
+apps/server/           Fastify API + PvP hub (Postgres, SQLite or PGlite)
 packages/engine/       Pure TypeScript combat rules and math
 packages/content/      Champion roster and content data
 packages/protocol/     Shared client/server message types
@@ -153,7 +158,7 @@ docs/                  Deploy guide, QA evidence, launch copy
 
 ---
 
-## Publishing v1.2.0 (public downloads)
+## Publishing v1.3.0 (public downloads)
 
 The repository must be **public** so friends can download the installers from Releases. The secrets scan is clean; no keystore, `.env`, database or token is tracked.
 
@@ -162,9 +167,9 @@ The repository must be **public** so friends can download the installers from Re
 gh repo create iron-parley --public --source . --push
 
 # tag and publish both installers plus checksums
-git tag v1.2.0
-git push origin v1.2.0
-gh release create v1.2.0 release/IronParley-1.2.0.exe release/IronParley-1.2.0.apk SHA256SUMS.txt --title "Iron Parley 1.2.0" --notes-file docs/launch/release-notes-1.2.0.md
+git tag v1.3.0
+git push origin v1.3.0
+gh release create v1.3.0 release/IronParley-1.3.0.exe release/IronParley-1.3.0.apk SHA256SUMS.txt --title "Iron Parley 1.3.0" --notes-file docs/launch/release-notes-1.3.0.md
 ```
 
-Players then download `IronParley-1.2.0.exe` (desktop) or `IronParley-1.2.0.apk` (Android sideload) from the Releases page.
+Players then download `IronParley-1.3.0.exe` (desktop) or `IronParley-1.3.0.apk` (Android sideload) from the Releases page.

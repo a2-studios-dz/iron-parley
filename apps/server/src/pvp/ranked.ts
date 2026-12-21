@@ -335,5 +335,11 @@ export async function matchForPlayer(
       WHERE id = $1::uuid AND (p1_key = $2 OR p2_key = $2)`,
     [id, playerKey],
   )
-  return rows[0] ?? null
+  const row = rows[0]
+  if (!row) return null
+  // SQLite stores JSONB as text.
+  return {
+    ...row,
+    events: (typeof row.events === 'string' ? JSON.parse(row.events) : row.events) as MatchRow['events'],
+  }
 }

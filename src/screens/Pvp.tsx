@@ -14,9 +14,11 @@ import { useGameStore } from '../store/gameStore'
 import { useCloudStore } from '../store/cloudStore'
 import { usePvpStore } from '../store/pvpStore'
 import { useProfileStore } from '../store/profileStore'
+import { useFriendsStore } from '../store/friendsStore'
 import { championUnlock } from '../data/unlocks'
 import { ARENA_ORDER, ARENA_STYLES, ArenaBackdrop, arenaName } from '../components/ArenaBackdrop'
 import { useIsMobile } from '../hooks/useIsMobile'
+import { shareRoomCode } from '../lib/roomShare'
 import { soundEngine } from '../audio/soundEngine'
 import { CardArt } from '../components/CardArt'
 import { ChampionCard } from '../components/ChampionCard'
@@ -155,12 +157,19 @@ export function PvpScreen() {
 /* Lobby                                                               */
 /* ------------------------------------------------------------------ */
 
+type LobbyView = 'home' | 'online' | 'private' | 'friends'
+
+const BIG_CHOICE =
+  'group relative flex min-h-[148px] flex-col justify-between gap-3 overflow-hidden rounded-sm border border-[#9a7d3a]/35 bg-[linear-gradient(160deg,#12151c_0%,#080b10_70%)] p-5 text-left transition-colors hover:border-[#c9a45a]/75'
+
 function Lobby() {
   const status = usePvpStore((s) => s.status)
   const roomCode = usePvpStore((s) => s.roomCode)
   const players = usePvpStore((s) => s.players)
   const queued = usePvpStore((s) => s.queued)
   const rank = usePvpStore((s) => s.rank)
+  const connected = usePvpStore((s) => s.connected)
+  const message = usePvpStore((s) => s.message)
   const createRoom = usePvpStore((s) => s.createRoom)
   const joinRoom = usePvpStore((s) => s.joinRoom)
   const queue = usePvpStore((s) => s.queue)
@@ -168,8 +177,26 @@ function Lobby() {
   const arena = usePvpStore((s) => s.arena)
   const setArena = usePvpStore((s) => s.setArena)
   const leave = usePvpStore((s) => s.leave)
+  const account = useCloudStore((s) => s.account)
+  const signedIn = account?.kind === 'registered'
+
+  const [view, setView] = useState<LobbyView>('home')
   const [code, setCode] = useState('')
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'shared' | 'failed'>('idle')
   const [mutator, setMutator] = useState<{ name: string; text: string } | null>(null)
+
+  const friends = useFriendsStore((s) => s.friends)
+  const incoming = useFriendsStore((s) => s.incoming)
+  const outgoing = useFriendsStore((s) => s.outgoing)
+  const invites = useFriendsStore((s) => s.invites)
+  const friendsMessage = useFriendsStore((s) => s.message)
+  const refreshFriends = useFriendsStore((s) => s.refresh)
+  const addFriend = useFriendsStore((s) => s.add)
+  const respondFriend = useFriendsStore((s) => s.respond)
+  const removeFriend = useFriendsStore((s) => s.remove)
+  const inviteFriend = useFriendsStore((s) => s.invite)
+  const answerInvite = useFriendsStore((s) => s.answerInvite)
+  const [handle, setHandle] = useState('')
 
   useEffect(() => {
     let alive = true
@@ -186,136 +213,331 @@ function Lobby() {
     }
   }, [])
 
+  // Presence is polled while the friends panel is open; invites are stored on
+  // the server, so they are still there after a background/reconnect.
+  useEffect(() => {
+    if (view !== 'friends' || !signedIn) return
+    void refreshFriends()
+    const timer = setInterval(() => void refreshFriends(), 15000)
+    return () => clearInterval(timer)
+  }, [view, signedIn, refreshFriends])
+
+  const copyCode = async () => {
+    if (!roomCode) return
+    const outcome = await shareRoomCode(roomCode)
+    setCopyState(outcome === 'shared' ? 'shared' : outcome === 'copied' ? 'copied' : 'failed')
+    setTimeout(() => setCopyState('idle'), 2400)
+  }
+
+  const joinInvite = async (inviteId: string) => {
+    const room = await answerInvite(inviteId, true)
+    if (room) {
+      setView('private')
+      joinRoom(room)
+    }
+  }
+
+  /* Waiting room: the code stays valid while the host is away. */
+  if (status === 'waiting' && roomCode) {
+    const joined = players.length > 1
+    const away = players.some((p) => !p.connected)
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}
+        className={`${PANEL} mx-auto mt-4 w-full max-w-[760px] p-6 text-center`}
+      >
+        <p className="font-display text-[11px] font-bold uppercase tracking-[0.3em] text-[#8f8a7a]">
+          Private Room
+        </p>
+        <p className="mt-1 font-decor text-[clamp(40px,5vw,64px)] font-bold leading-none tracking-[0.22em] text-[#f0dca0] drop-shadow-[0_0_20px_rgba(201,164,90,0.28)]">
+          {roomCode}
+        </p>
+        <p className="mt-2 font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#8f8a7a]">
+          Battlefield · {arenaName(arena)}
+        </p>
+
+        <button
+          type="button"
+          onClick={() => void copyCode()}
+          className="mt-4 flex h-[56px] w-full max-w-[420px] mx-auto items-center justify-center gap-3 rounded-sm bg-gradient-to-b from-[#f0d38c] via-[#bf9646] to-[#6e5423] font-display text-[15px] font-bold uppercase tracking-[0.2em] text-[#1b1407] shadow-[inset_0_1px_0_rgba(255,244,210,0.55),0_0_22px_rgba(201,164,90,0.32)] transition-[filter] hover:brightness-110"
+        >
+          {copyState === 'copied' ? <CheckIcon size={18} /> : <SparkIcon size={18} />}
+          {copyState === 'copied'
+            ? 'Copied'
+            : copyState === 'shared'
+              ? 'Shared'
+              : copyState === 'failed'
+                ? 'Copy failed'
+                : 'Copy Code'}
+        </button>
+
+        <div className="mt-4 grid gap-1.5 sm:grid-cols-2">
+          {players.map((p, i) => (
+            <div
+              key={`${p.name}-${i}`}
+              className="flex min-h-[48px] items-center justify-between gap-2 rounded-sm border border-[#333a46]/60 bg-[#0b0e14]/70 px-3 text-left"
+            >
+              <span className="truncate font-display text-[12px] font-bold uppercase tracking-[0.1em] text-[#e9e2cf]">
+                {p.name}
+              </span>
+              <span
+                className={`shrink-0 font-mono text-[10px] uppercase ${p.connected ? 'text-[#9fd0a8]' : 'text-[#e0a292]'}`}
+              >
+                {p.side} · {p.connected ? 'here' : 'reconnecting'}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-4 flex min-h-[22px] items-center justify-center gap-2 text-[13px] text-[#b6b2c0]">
+          {!joined ? (
+            <>
+              <span className="h-[12px] w-[12px] animate-spin rounded-full border-[1.5px] border-[#c9a45a]/25 border-t-[#c9a45a]" />
+              Waiting for an opponent…
+            </>
+          ) : away ? (
+            <span className="text-[#e0a292]">
+              A player dropped · the room is kept for five minutes while they reconnect
+            </span>
+          ) : (
+            <span className="text-[#9fd0a8]">Opponent joined · mustering…</span>
+          )}
+        </div>
+
+        {signedIn && friends.length > 0 && (
+          <div className="mt-4 text-left">
+            <p className="mb-1 font-display text-[9px] font-bold uppercase tracking-[0.22em] text-[#8f8a7a]">
+              Invite a friend to this room
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {friends.map((friend) => (
+                <button
+                  key={friend.accountId}
+                  type="button"
+                  onClick={() => void inviteFriend(friend.accountId, roomCode)}
+                  className={`flex h-[40px] items-center gap-2 rounded-sm border px-3 font-display text-[10px] font-bold uppercase tracking-[0.1em] ${
+                    friend.online
+                      ? 'border-[#9a7d3a]/45 text-[#d4c49a] hover:border-[#c9a45a]/80'
+                      : 'border-[#333a46]/50 text-[#6f7280]'
+                  }`}
+                >
+                  <span
+                    className={`h-[6px] w-[6px] rounded-full ${friend.online ? 'bg-[#7fc18b]' : 'bg-[#5f6470]'}`}
+                  />
+                  {friend.displayName}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={() => {
+            soundEngine.play('uiBack')
+            leave()
+          }}
+          className="mt-4 h-[44px] rounded-sm border border-[#333a46]/60 px-5 font-display text-[10px] font-bold uppercase tracking-[0.16em] text-[#8f8d9c] hover:text-[#e6d9b0]"
+        >
+          Cancel Room
+        </button>
+      </motion.div>
+    )
+  }
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2 }}
-      className={`${PANEL} mx-auto mt-6 w-full max-w-[560px] p-6`}
+      className="mx-auto mt-3 w-full max-w-[1040px]"
     >
-      <h2 className="font-decor text-[24px] font-bold uppercase tracking-[0.06em] text-[#f4ead0]">
-        Muster a Duel
-      </h2>
-      <p className="mt-1 text-[13px] leading-relaxed text-[#b6b2c0]">
-        No account needed. Private rooms use a five-letter code; casual matches pair
-        you with the next player, or a clearly labeled AI if the table is empty.
-      </p>
-
-      {mutator && (
-        <div className="mt-2.5 flex items-start gap-2 rounded-sm border border-[#9a7d3a]/30 bg-[#14110a]/70 px-2.5 py-1.5">
-          <SparkIcon size={11} className="mt-[2px] shrink-0 text-[#c9a45a]" />
-          <p className="m-micro text-left text-[#c9a45a]">
-            <span className="text-[#e6cf8b]">Weekly mutator · {mutator.name}</span> · {mutator.text}
-          </p>
-        </div>
-      )}
-
-      {rank && (
-        <div className="mt-3 flex items-center gap-2 rounded-sm border border-[#9a7d3a]/30 bg-[#0a0d13]/80 px-3 py-2">
-          <CrownIcon size={15} className="text-[#e6cf8b]" />
-          <span className="font-display text-[11px] font-bold uppercase tracking-[0.16em] text-[#f0dca0]">
-            {rank.tierName}
+      {/* Always-visible connection / queue / room status. */}
+      <div className="flex flex-wrap items-center gap-2 rounded-sm border border-[#333a46]/50 bg-[#080b10]/80 px-3 py-2">
+        <span
+          className={`flex items-center gap-2 font-display text-[10px] font-bold uppercase tracking-[0.16em] ${connected ? 'text-[#9fd0a8]' : 'text-[#ffb59e]'}`}
+        >
+          <span className={`h-[7px] w-[7px] rounded-full ${connected ? 'bg-[#7fc18b]' : 'bg-[#c94a32]'}`} />
+          {connected ? 'Connected' : 'Offline'}
+        </span>
+        <span className="h-3 w-px bg-[#333a46]" />
+        <span className="font-mono text-[11px] text-[#b6b2c0]">
+          {queued ? 'In queue' : status === 'idle' || status === 'offline' ? 'No room' : status}
+          {roomCode ? ` · ${roomCode}` : ''}
+        </span>
+        {rank && (
+          <span className="ml-auto flex items-center gap-2 font-mono text-[11px] text-[#e6cf8b]">
+            <CrownIcon size={12} /> {rank.tierName} · {rank.rating}
           </span>
-          <span className="font-mono text-[13px] font-bold text-[#e6cf8b]">{rank.rating}</span>
-          <span className="ml-auto font-mono text-[9.5px] text-[#8f8a7a]">
-            Peak {rank.peak} · {rank.wins}W {rank.losses}L
-          </span>
-        </div>
-      )}
+        )}
+      </div>
 
-      {status === 'waiting' && roomCode ? (
-        <div className="mt-5 text-center">
-          <p className="font-display text-[10px] font-bold uppercase tracking-[0.3em] text-[#8f8a7a]">
-            Room Code
-          </p>
-          <p className="mt-1 font-decor text-[42px] font-bold tracking-[0.24em] text-[#f0dca0] drop-shadow-[0_0_18px_rgba(201,164,90,0.25)]">
-            {roomCode}
-          </p>
-          <p className="mt-1 font-display text-[9px] font-bold uppercase tracking-[0.22em] text-[#8f8a7a]">
-            Battlefield · {arenaName(arena)}
-          </p>
-          <div className="mt-3 space-y-1.5">
-            {players.map((p, i) => (
-              <div
-                key={`${p.name}-${i}`}
-                className="flex items-center justify-between rounded-sm border border-[#333a46]/60 bg-[#0b0e14]/70 px-3 py-2 text-left"
+      {invites.length > 0 && (
+        <div className="mt-2 rounded-sm border border-[#c9a45a]/55 bg-[#1a1408]/90 px-3 py-2">
+          {invites.map((invite) => (
+            <div key={invite.id} className="flex flex-wrap items-center gap-2 py-1">
+              <SwordsIcon size={14} className="text-[#e6cf8b]" />
+              <span className="min-w-0 flex-1 text-[12.5px] text-[#f0dca0]">
+                <b>{invite.fromName}</b> invites you to duel · room {invite.roomCode}
+              </span>
+              <button
+                type="button"
+                onClick={() => void joinInvite(invite.id)}
+                className="h-[36px] rounded-sm bg-gradient-to-b from-[#f0d38c] to-[#8a6a2c] px-4 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[#1b1407]"
               >
-                <span className="font-display text-[11px] font-bold uppercase tracking-[0.1em] text-[#e9e2cf]">
-                  {p.name}
+                Accept
+              </button>
+              <button
+                type="button"
+                onClick={() => void answerInvite(invite.id, false)}
+                className="h-[36px] rounded-sm border border-[#333a46]/60 px-3 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[#8f8d9c] hover:text-[#e6d9b0]"
+              >
+                Decline
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {view === 'home' && (
+        <>
+          <div className="mt-3 grid gap-2.5 md:grid-cols-3">
+            <button type="button" onClick={() => setView('online')} className={BIG_CHOICE}>
+              <SwordsIcon size={30} className="text-[#e6cf8b]" />
+              <span>
+                <span className="block font-decor text-[24px] font-bold uppercase tracking-[0.05em] text-[#f4ead0]">
+                  Play Online
                 </span>
-                <span className="font-mono text-[10px] text-[#8f8d9c]">
-                  {p.side} · {p.connected ? 'ready' : 'away'}
+                <span className="mt-1 block text-[13px] leading-snug text-[#b6b2c0]">
+                  Quick casual or ranked duel against the next challenger.
                 </span>
-              </div>
-            ))}
+              </span>
+            </button>
+            <button type="button" onClick={() => setView('private')} className={BIG_CHOICE}>
+              <DoorIcon size={30} className="text-[#e6cf8b]" />
+              <span>
+                <span className="block font-decor text-[24px] font-bold uppercase tracking-[0.05em] text-[#f4ead0]">
+                  Private Room
+                </span>
+                <span className="mt-1 block text-[13px] leading-snug text-[#b6b2c0]">
+                  Open a room, copy the code and duel a friend or anyone you send it to.
+                </span>
+              </span>
+            </button>
+            <button type="button" onClick={() => setView('friends')} className={BIG_CHOICE}>
+              <CrownIcon size={30} className="text-[#e6cf8b]" />
+              <span>
+                <span className="block font-decor text-[24px] font-bold uppercase tracking-[0.05em] text-[#f4ead0]">
+                  Friends
+                </span>
+                <span className="mt-1 block text-[13px] leading-snug text-[#b6b2c0]">
+                  Add friends by name or ID, see who is online and invite them to a room.
+                </span>
+              </span>
+            </button>
           </div>
-          <div className="mt-3 flex items-center justify-center gap-2 text-[12px] text-[#8f8d9c]">
-            <span className="h-[10px] w-[10px] animate-spin rounded-full border-[1.5px] border-[#c9a45a]/25 border-t-[#c9a45a]" />
-            Waiting for an opponent…
-          </div>
+
+          {mutator && (
+            <div className="mt-3 flex items-start gap-2 rounded-sm border border-[#9a7d3a]/30 bg-[#14110a]/70 px-3 py-2">
+              <SparkIcon size={12} className="mt-[2px] shrink-0 text-[#c9a45a]" />
+              <p className="m-micro text-left text-[#c9a45a]">
+                <span className="text-[#e6cf8b]">Weekly mutator · {mutator.name}</span> ·{' '}
+                {mutator.text}
+              </p>
+            </div>
+          )}
+        </>
+      )}
+
+      {(view === 'online' || view === 'private') && (
+        <div className="mt-3 flex items-center gap-2">
           <button
             type="button"
-            onClick={() => {
-              soundEngine.play('uiBack')
-              leave()
-            }}
-            className="mt-3 h-[34px] rounded-sm border border-[#333a46]/60 px-4 font-display text-[10px] font-bold uppercase tracking-[0.16em] text-[#8f8d9c] hover:text-[#e6d9b0]"
+            onClick={() => setView('home')}
+            className="flex h-[40px] items-center gap-1.5 rounded-sm border border-[#9a7d3a]/30 bg-[#0c0f14]/75 px-3 font-display text-[10px] font-bold uppercase tracking-[0.16em] text-[#c9c2b0] hover:border-[#c9a45a]/70 hover:text-[#f6e3a8]"
           >
-            Cancel Room
+            <ArrowLeftIcon size={11} /> All choices
           </button>
+          <span className="font-decor text-[18px] font-bold uppercase tracking-[0.06em] text-[#f4ead0]">
+            {view === 'online' ? 'Play Online' : 'Private Room'}
+          </span>
         </div>
-      ) : (
-        <div className="mt-5 space-y-2.5">
-          {/* Shared battlefield. The host (private room) or first queued player sets it. */}
-          <div>
-            <div className="mb-1 flex items-baseline justify-between">
-              <span className="font-display text-[9px] font-bold uppercase tracking-[0.24em] text-[#8f8a7a]">
-                Battlefield
-              </span>
-              <span className="font-serif text-[10px] italic text-[#8f8d9c]">
-                Set by the room host · first in queue for matchmaking
-              </span>
-            </div>
-            <div className="grid grid-cols-6 gap-1.5">
-              {ARENA_ORDER.map((id) => (
-                <button
-                  key={id}
-                  type="button"
-                  title={ARENA_STYLES[id].name}
-                  onClick={() => {
-                    setArena(id)
-                    soundEngine.play('cardHover')
-                  }}
-                  className={`h-[30px] truncate rounded-sm border px-1 font-display text-[8.5px] font-bold uppercase tracking-[0.06em] transition-colors ${
-                    arena === id
-                      ? 'border-[#e6cf8b]/70 bg-[#1a150a] text-[#f6e3a8]'
-                      : 'border-[#4b525d]/45 bg-[#0a0c10]/70 text-[#8f8d9c] hover:border-[#9a7d3a]/60 hover:text-[#d4c49a]'
-                  }`}
-                >
-                  {ARENA_STYLES[id].name.split(' ')[0]}
-                </button>
-              ))}
-            </div>
-          </div>
+      )}
 
+      {view === 'online' && (
+        <div className="mt-2 rounded-sm border border-[#333a46]/50 bg-[#070a0f]/85 p-4">
+          <BattlefieldPicker arena={arena} setArena={setArena} />
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.play('skirmishHorn')
+                queue()
+              }}
+              className="flex h-[64px] items-center justify-center gap-2 rounded-sm border border-[#9a7d3a]/45 bg-[#0c0f14]/90 font-display text-[14px] font-bold uppercase tracking-[0.16em] text-[#d4c49a] hover:border-[#c9a45a]/80 hover:text-[#f6e3a8]"
+            >
+              <CrossStrikeIcon size={16} />
+              {queued ? 'In Queue…' : 'Casual Duel'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.play('skirmishHorn')
+                queueRanked()
+              }}
+              className="flex h-[64px] items-center justify-center gap-2 rounded-sm border border-[#c9a45a]/55 bg-[#14110a]/90 font-display text-[14px] font-bold uppercase tracking-[0.16em] text-[#e6cf8b] hover:border-[#e6cf8b]/80 hover:text-[#fff2cc]"
+            >
+              <CrownIcon size={16} /> Ranked Duel
+            </button>
+          </div>
+          <div className="mt-3 flex min-h-[42px] items-center justify-center gap-2 rounded-sm border border-[#333a46]/40 bg-[#0a0d12]/70 px-3 text-center text-[12.5px] text-[#b6b2c0]">
+            {queued ? (
+              <>
+                <span className="h-[12px] w-[12px] animate-spin rounded-full border-[1.5px] border-[#c9a45a]/25 border-t-[#c9a45a]" />
+                Seeking an opponent… a clearly labeled AI joins if the table is empty.
+              </>
+            ) : (
+              'Pick a battlefield, then choose casual or ranked.'
+            )}
+          </div>
+          {queued && (
+            <button
+              type="button"
+              onClick={() => leave()}
+              className="mt-2 h-[40px] w-full rounded-sm border border-[#333a46]/60 font-display text-[10px] font-bold uppercase tracking-[0.16em] text-[#8f8d9c] hover:text-[#e6d9b0]"
+            >
+              Leave Queue
+            </button>
+          )}
+        </div>
+      )}
+
+      {view === 'private' && (
+        <div className="mt-2 rounded-sm border border-[#333a46]/50 bg-[#070a0f]/85 p-4">
+          <BattlefieldPicker arena={arena} setArena={setArena} />
           <button
             type="button"
             onClick={() => {
               soundEngine.play('uiConfirm')
               createRoom()
             }}
-            className="h-[48px] w-full rounded-sm bg-gradient-to-b from-[#f0d38c] via-[#bf9646] to-[#6e5423] font-display text-[12.5px] font-bold uppercase tracking-[0.2em] text-[#1b1407] shadow-[inset_0_1px_0_rgba(255,244,210,0.55),0_0_20px_rgba(201,164,90,0.3)] transition-[filter] hover:brightness-110"
+            className="mt-3 h-[60px] w-full rounded-sm bg-gradient-to-b from-[#f0d38c] via-[#bf9646] to-[#6e5423] font-display text-[14px] font-bold uppercase tracking-[0.2em] text-[#1b1407] shadow-[inset_0_1px_0_rgba(255,244,210,0.55),0_0_20px_rgba(201,164,90,0.3)] transition-[filter] hover:brightness-110"
           >
-            Create Private Room
+            Open a Private Room
           </button>
-
+          <div className="my-3 flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-[#6f7280]">
+            <span className="h-px flex-1 bg-[#333a46]/60" /> or join with a code{' '}
+            <span className="h-px flex-1 bg-[#333a46]/60" />
+          </div>
           <div className="flex gap-2">
             <input
               value={code}
               onChange={(e) => setCode(e.target.value.toUpperCase().slice(0, 5))}
               placeholder="ROOM CODE"
               aria-label="Room code"
-              className="h-[42px] min-w-0 flex-1 rounded-sm border border-[#333a46]/70 bg-[#080a0f] px-3 font-mono text-[14px] tracking-[0.24em] text-[#f0dca0] placeholder:text-[#5f6470]"
+              className="h-[52px] min-w-0 flex-1 rounded-sm border border-[#333a46]/70 bg-[#080a0f] px-3 font-mono text-[18px] tracking-[0.24em] text-[#f0dca0] placeholder:text-[#5f6470]"
             />
             <button
               type="button"
@@ -324,46 +546,179 @@ function Lobby() {
                 soundEngine.play('cardSelect')
                 joinRoom(code)
               }}
-              className="h-[42px] w-[150px] rounded-sm border border-[#9a7d3a]/45 bg-[#0e1015] font-display text-[11px] font-bold uppercase tracking-[0.16em] text-[#e2d2a8] transition-colors hover:border-[#c9a45a]/80 hover:text-[#f6e3a8] disabled:opacity-40"
+              className="h-[52px] w-[170px] rounded-sm border border-[#9a7d3a]/45 bg-[#0e1015] font-display text-[12px] font-bold uppercase tracking-[0.16em] text-[#e2d2a8] transition-colors hover:border-[#c9a45a]/80 hover:text-[#f6e3a8] disabled:opacity-40"
             >
-              Join by Code
+              Join Room
             </button>
           </div>
+        </div>
+      )}
 
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                soundEngine.play('skirmishHorn')
-                queue()
-              }}
-              className="flex h-[44px] items-center justify-center gap-2 rounded-sm border border-[#9a7d3a]/35 bg-[#0c0f14]/80 font-display text-[11px] font-bold uppercase tracking-[0.16em] text-[#d4c49a] transition-colors hover:border-[#c9a45a]/70 hover:text-[#f6e3a8]"
-            >
-              <CrossStrikeIcon size={13} />
-              {queued ? 'In Queue' : 'Casual Match'}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                soundEngine.play('skirmishHorn')
-                queueRanked()
-              }}
-              className="flex h-[44px] items-center justify-center gap-2 rounded-sm border border-[#c9a45a]/45 bg-[#14110a]/85 font-display text-[11px] font-bold uppercase tracking-[0.16em] text-[#e6cf8b] transition-colors hover:border-[#e6cf8b]/75 hover:text-[#fff2cc]"
-            >
-              <CrownIcon size={13} />
-              Ranked Duel
-            </button>
-          </div>
-          {queued && (
-            <p className="text-center font-serif text-[12px] italic text-[#8f8d9c]">
-              A labeled AI joins after a few seconds if no human arrives.
+      {view === 'friends' && (
+        <div className="mt-2 rounded-sm border border-[#333a46]/50 bg-[#070a0f]/85 p-4">
+          {!signedIn ? (
+            <p className="py-8 text-center text-[13px] text-[#b6b2c0]">
+              Sign in with a username from Settings to add friends.
             </p>
+          ) : (
+            <>
+              <div className="flex gap-2">
+                <input
+                  value={handle}
+                  onChange={(e) => setHandle(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && handle.trim()) {
+                      void addFriend(handle).then((ok) => ok && setHandle(''))
+                    }
+                  }}
+                  placeholder="username or name#1234"
+                  aria-label="Friend username or ID"
+                  className="h-[48px] min-w-0 flex-1 rounded-sm border border-[#333a46]/70 bg-[#080a0f] px-3 text-[14px] text-[#e9e2cf] placeholder:text-[#5f6470]"
+                />
+                <button
+                  type="button"
+                  disabled={!handle.trim()}
+                  onClick={() => void addFriend(handle).then((ok) => ok && setHandle(''))}
+                  className="h-[48px] w-[130px] rounded-sm border border-[#9a7d3a]/45 bg-[#0e1015] font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#e2d2a8] hover:border-[#c9a45a]/80 disabled:opacity-40"
+                >
+                  Add Friend
+                </button>
+              </div>
+              <p className="mt-1 text-[11px] text-[#8f8d9c]">{friendsMessage}</p>
+
+              {incoming.length > 0 && (
+                <div className="mt-3">
+                  <p className="mb-1 font-display text-[9px] font-bold uppercase tracking-[0.22em] text-[#c9a45a]">
+                    Requests
+                  </p>
+                  {incoming.map((friend) => (
+                    <div
+                      key={friend.accountId}
+                      className="mb-1 flex min-h-[48px] items-center gap-2 rounded-sm border border-[#9a7d3a]/30 bg-[#12100a]/60 px-3"
+                    >
+                      <span className="min-w-0 flex-1 truncate text-[13px] text-[#e9e2cf]">
+                        {friend.displayName}{' '}
+                        <span className="font-mono text-[10px] text-[#8f8d9c]">{friend.publicId}</span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => void respondFriend(friend.accountId, true)}
+                        className="h-[36px] rounded-sm bg-gradient-to-b from-[#f0d38c] to-[#8a6a2c] px-3 font-display text-[10px] font-bold uppercase tracking-[0.1em] text-[#1b1407]"
+                      >
+                        Accept
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void respondFriend(friend.accountId, false)}
+                        className="h-[36px] rounded-sm border border-[#333a46]/60 px-3 font-display text-[10px] font-bold uppercase tracking-[0.1em] text-[#8f8d9c]"
+                      >
+                        Decline
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div className="mt-3">
+                <p className="mb-1 font-display text-[9px] font-bold uppercase tracking-[0.22em] text-[#c9a45a]">
+                  Friends · {friends.length}
+                </p>
+                {friends.length === 0 && (
+                  <p className="py-3 text-[12.5px] text-[#8f8d9c]">No friends yet.</p>
+                )}
+                {friends.map((friend) => (
+                  <div
+                    key={friend.accountId}
+                    className="mb-1 flex min-h-[52px] items-center gap-2 rounded-sm border border-[#333a46]/50 bg-[#0b0e14]/70 px-3"
+                  >
+                    <span
+                      className={`h-[8px] w-[8px] shrink-0 rounded-full ${friend.online ? 'bg-[#7fc18b] shadow-[0_0_6px_rgba(127,193,139,0.8)]' : 'bg-[#5f6470]'}`}
+                    />
+                    <span className="min-w-0 flex-1 truncate text-[13px] text-[#e9e2cf]">
+                      {friend.displayName}{' '}
+                      <span className="font-mono text-[10px] text-[#8f8d9c]">{friend.publicId}</span>
+                      <span className="ml-2 text-[10px] uppercase tracking-[0.1em] text-[#6f7280]">
+                        {friend.online ? 'online' : 'offline'}
+                      </span>
+                    </span>
+                    <button
+                      type="button"
+                      disabled={!roomCode || status !== 'waiting'}
+                      title={roomCode ? 'Invite to your room' : 'Open a private room first'}
+                      onClick={() => roomCode && void inviteFriend(friend.accountId, roomCode)}
+                      className="h-[36px] rounded-sm border border-[#9a7d3a]/40 px-3 font-display text-[10px] font-bold uppercase tracking-[0.1em] text-[#d4c49a] hover:border-[#c9a45a]/80 disabled:opacity-35"
+                    >
+                      Invite
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void removeFriend(friend.accountId)}
+                      className="h-[36px] rounded-sm border border-[#333a46]/60 px-2 font-display text-[10px] uppercase tracking-[0.08em] text-[#8f8d9c] hover:text-[#e0a292]"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                ))}
+              </div>
+
+              {outgoing.length > 0 && (
+                <p className="mt-2 text-[11px] text-[#8f8d9c]">
+                  Sent · {outgoing.map((f) => f.displayName).join(', ')}
+                </p>
+              )}
+            </>
           )}
         </div>
+      )}
+
+      {message && !message.startsWith('Connected') && (
+        <p className="mt-3 text-center font-serif text-[12px] italic text-[#8f8d9c]">{message}</p>
       )}
     </motion.div>
   )
 }
+
+function BattlefieldPicker({
+  arena,
+  setArena,
+}: {
+  arena: string
+  setArena: (arena: string) => void
+}) {
+  return (
+    <div>
+      <div className="mb-1 flex items-baseline justify-between">
+        <span className="font-display text-[9px] font-bold uppercase tracking-[0.24em] text-[#8f8a7a]">
+          Battlefield
+        </span>
+        <span className="font-serif text-[10px] italic text-[#8f8d9c]">
+          Aesthetic only · shared by both players
+        </span>
+      </div>
+      <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6">
+        {ARENA_ORDER.map((id) => (
+          <button
+            key={id}
+            type="button"
+            title={ARENA_STYLES[id].name}
+            onClick={() => {
+              setArena(id)
+              soundEngine.play('cardHover')
+            }}
+            className={`flex h-[44px] items-center justify-center truncate rounded-sm border px-1 font-display text-[9px] font-bold uppercase tracking-[0.05em] transition-colors ${
+              arena === id
+                ? 'border-[#e6cf8b]/70 bg-[#1a150a] text-[#f6e3a8]'
+                : 'border-[#4b525d]/45 bg-[#0a0c10]/70 text-[#8f8d9c] hover:border-[#9a7d3a]/60 hover:text-[#d4c49a]'
+            }`}
+          >
+            {ARENA_STYLES[id].name.split(' ')[0]}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 
 /* ------------------------------------------------------------------ */
 /* Draft                                                               */

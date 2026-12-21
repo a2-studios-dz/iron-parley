@@ -5,7 +5,8 @@ Authoritative API and match server for Iron Parley. TypeScript end to end.
 ## Stack
 
 - **Fastify** HTTP API
-- **Postgres** in production (Neon/Supabase free tier) via `pg`
+- **Postgres** when `DATABASE_URL` is set (Neon/Supabase free tier) via `pg`
+- **SQLite** (`node:sqlite`) for production without `DATABASE_URL` - it fits the 512 MiB free Render instance
 - **PGlite** (embedded WASM Postgres) for local dev and tests when no Postgres is installed
 - Shared rules from `packages/engine` (`@iron-parley/engine`) — the same deterministic
   combat math the client uses for previews
@@ -17,7 +18,7 @@ apps/server/
   migrations/        forward-only SQL, tracked in schema_migrations
   scripts/migrate.ts  applies pending migrations
   src/env.ts          environment loading + defaults
-  src/db.ts           Postgres pool or PGlite fallback
+  src/db.ts           Postgres, SQLite or PGlite, behind one Queryable
   src/app.ts          Fastify app + routes
   src/index.ts        process entry
   test/               API/database tests
@@ -30,7 +31,7 @@ npm install
 npm run server:dev          # http://127.0.0.1:8787
 ```
 
-Without `DATABASE_URL` the server uses in-memory PGlite. To keep data:
+Without `DATABASE_URL` dev/tests use in-memory PGlite (production uses SQLite). To keep PGlite data:
 
 ```bash
 $env:PGLITE_DIR=".data/pglite"
@@ -71,7 +72,8 @@ npm run server:dev
 
 ```bash
 npm run server:typecheck
-npm run server:test
+npm run server:test          # Postgres/PGlite dialect
+npm run server:test:sqlite   # the SQLite adapter
 npm run verify:backend
 ```
 
@@ -85,6 +87,6 @@ Multiplayer is live in B3. To play two humans:
 4. Client A: Salt Road → Duel → **Create Private Room**. Copy the five-letter code.
 5. Client B: Duel → paste the code → **Join by Code**.
 6. Both draft five champions under the 19★ cap and submit. The match starts with a 10-minute chess clock each.
-7. Reconnect: close one tab mid-match and reopen it in the same profile within 60 seconds.
+7. Reconnect: close one tab mid-match and reopen it in the same profile within 60 seconds. A waiting room keeps its code and seat for five minutes, so leaving the app to send the code does not close it.
 
 Automated two-client coverage (room, draft, strikes, illegal rejection, reconnect, concede, rematch) lives in `test/pvp.test.ts` and runs with `npm run server:test`.

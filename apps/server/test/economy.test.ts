@@ -55,11 +55,11 @@ const intent = (
   })
 
 async function profileOf(accountId: string) {
-  const { rows } = await app.db.query<{ version: number; data: ReturnType<typeof emptyProfile> }>(
+  const { rows } = await app.db.query<{ version: number; data: unknown }>(
     'SELECT version, data FROM player_profiles WHERE account_id = $1',
     [accountId],
   )
-  return rows[0]
+  return { version: rows[0].version, data: normalizeProfile(rows[0].data) }
 }
 
 async function ledgerOf(accountId: string) {
@@ -93,11 +93,11 @@ describe('authoritative gem spends', () => {
     expect(res.statusCode).toBe(409)
     expect(res.json()).toMatchObject({ error: 'insufficient-gems', price: 450 })
 
-    const { rows } = await app.db.query<{ data: { gems: number } }>(
+    const { rows } = await app.db.query<{ data: unknown }>(
       'SELECT data FROM player_profiles WHERE account_id = $1',
       [session.account.id],
     )
-    expect(rows[0].data.gems).toBe(100)
+    expect(normalizeProfile(rows[0].data).gems).toBe(100)
   })
 
   test('unknown champions and missing auth are rejected', async () => {

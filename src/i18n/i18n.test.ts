@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { translate, translateDispatch } from './index'
+import { LANGUAGES, translate, translateDispatch } from './index'
 
 // Vite inlines source files as raw strings, so this test needs no Node types.
 const sources = import.meta.glob('/src/**/*.{ts,tsx}', {
@@ -29,16 +29,22 @@ function usedKeys(): Set<string> {
 }
 
 describe('localization integrity', () => {
-  test('every key used by the UI exists in English, French and Arabic', () => {
+  test('every key used by the UI exists in English and French', () => {
     const keys = usedKeys()
     expect(keys.size).toBeGreaterThan(30)
     const missing: string[] = []
     for (const key of keys) {
-      for (const language of ['en', 'fr', 'ar'] as const) {
+      for (const language of ['en', 'fr'] as const) {
         if (translate(language, key) === key) missing.push(`${language}:${key}`)
       }
     }
     expect(missing).toEqual([])
+  })
+
+  test('only English and French locales are offered', () => {
+    expect(LANGUAGES.map((l) => l.id)).toEqual(['en', 'fr'])
+    // The Arabic locale is gone: an 'ar' request falls back to English.
+    expect(translate('ar' as never, 'common.back')).toBe('Back')
   })
 
   test('interpolation fills placeholders', () => {

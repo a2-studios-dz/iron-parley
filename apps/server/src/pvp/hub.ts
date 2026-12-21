@@ -12,6 +12,7 @@ import { validateDraft, validateUnlocks } from './draft'
 import { PvpMatch } from './match'
 import { isBlocked, recordRankedResult, saveMatchSummary } from './ranked'
 import { verifyAccessToken } from '../auth/tokens'
+import { heartbeat, markOffline, markOnline } from '../presence'
 import { normalizeProfile } from '../profile'
 import { LEDGER_XP_PER_MATCH, mutatorFor } from '../liveops/content'
 import { addLedgerXp, applyMutator, equippedCosmetics, progressContract } from '../liveops/service'
@@ -27,7 +28,13 @@ import type {
 } from '@iron-parley/protocol/pvp'
 
 const BOT_WAIT_MS = 6000
+/** Grace for a disconnected battle seat before it concedes. */
 const RECONNECT_GRACE_MS = 60000
+/**
+ * Grace for a waiting/drafting seat. The host leaves the app to send the room
+ * code; the room, code and seat must survive at least five minutes.
+ */
+export const WAITING_GRACE_MS = 5 * 60 * 1000
 
 interface Seat {
   key: string
@@ -39,6 +46,10 @@ interface Seat {
   lastEmoteAt?: number
   emoteCount?: number
   cosmetics?: Record<string, string>
+  /** Private token that lets this seat resume the same room after a drop. */
+  reconnectToken: string
+  reconnectTimer?: NodeJS.Timeout
+  disconnectedAt?: number
 }
 
 interface Room {
@@ -55,7 +66,6 @@ interface Room {
   history: ReplayEvent[]
   clockTimer?: NodeJS.Timeout
   botTimer?: NodeJS.Timeout
-  reconnectTimer?: NodeJS.Timeout
 }
 
 interface Client {
@@ -66,6 +76,8 @@ interface Client {
   botTimer?: NodeJS.Timeout
   botDifficulty?: AIDifficulty
   recent?: number[]
+  /** Resolved from the access token for presence. */
+  accountId?: string
 }
 
 const cleanName = (name?: string, fallback = 'Wanderer'): string =>
@@ -127,19 +139,26 @@ export class PvpHub {
   }
 
   private broadcastRoom(room: Room): void {
-    this.broadcast(room, {
-      type: 'room',
-      code: room.code,
-      status: room.status,
-      ranked: room.ranked,
-      arena: room.arena,
-      players: room.seats.map((seat) => ({
-        name: seat.name,
-        side: seat.side,
-        connected: seat.isBot || Boolean(seat.socket),
-        drafted: room.drafts.has(seat.key),
-      })),
-    })
+    const players = room.seats.map((seat) => ({
+      name: seat.name,
+      side: seat.side,
+      connected: seat.isBot || Boolean(seat.socket),
+      drafted: room.drafts.has(seat.key),
+    }))
+    // Sent per seat so each player gets their own private resume token.
+    for (const seat of room.seats) {
+      this.sendSeat(seat, {
+        type: 'room',
+        code: room.code,
+        status: room.status,
+        ranked: room.ranked,
+        arena: room.arena,
+        players,
+        you: seat.side,
+        reconnectToken: seat.isBot ? undefined : seat.reconnectToken,
+        graceMs: room.status === 'waiting' || room.status === 'drafting' ? WAITING_GRACE_MS : undefined,
+      })
+    }
   }
 
   private broadcastState(room: Room, event?: ReplayEvent): void {
@@ -178,9 +197,18 @@ export class PvpHub {
     }
 
     if (message.type === 'hello') {
-      this.hello(socket, client, message.playerKey, message.name, message.botDifficulty)
+      void this.hello(
+        socket,
+        client,
+        message.playerKey,
+        message.name,
+        message.botDifficulty,
+        message.token,
+        message.resume,
+      )
       return
     }
+    if (client.accountId) heartbeat(client.accountId)
     if (!client.key) {
       this.send(socket, { type: 'error', message: 'Send hello first' })
       return
@@ -224,13 +252,22 @@ export class PvpHub {
     }
   }
 
-  private hello(
+  private roomByResume(code: string, token: string): { room: Room; seat: Seat } | null {
+    const room = this.rooms.get((code ?? '').trim().toUpperCase())
+    if (!room) return null
+    const seat = room.seats.find((s) => !s.isBot && s.reconnectToken === token)
+    return seat ? { room, seat } : null
+  }
+
+  private async hello(
     socket: WebSocket,
     client: Client,
     playerKey: string,
     name?: string,
     botDifficulty?: AIDifficulty,
-  ): void {
+    token?: string,
+    resume?: { code: string; token: string },
+  ): Promise<void> {
     if (!playerKey || typeof playerKey !== 'string' || playerKey.length > 80) {
       this.send(socket, { type: 'error', message: 'A player key is required' })
       return
@@ -238,38 +275,55 @@ export class PvpHub {
     client.key = playerKey
     client.name = cleanName(name)
     client.botDifficulty = botDifficulty ?? 'sworn'
+
+    if (token) {
+      try {
+        const claims = await verifyAccessToken(token)
+        client.accountId = claims.sub
+        markOnline(claims.sub)
+      } catch {
+        // An expired token only means no presence; duelling still works.
+      }
+    }
+
     this.send(socket, { type: 'welcome', playerKey, name: client.name })
 
-    const existing = this.roomBySeatKey(playerKey)
-    if (existing) {
-      existing.seat.socket = socket
-      client.room = existing.room
-      client.seat = existing.seat
-      if (existing.room.reconnectTimer) {
-        clearTimeout(existing.room.reconnectTimer)
-        existing.room.reconnectTimer = undefined
-      }
-      const opponent = this.opponentOf(existing.room, existing.seat)
-      if (opponent) this.sendSeat(opponent, { type: 'opponent-back' })
-      this.broadcastRoom(existing.room)
-      if (existing.room.match) {
-        this.send(socket, {
-          type: 'match-start',
-          state: existing.room.match.state,
-          you: existing.seat.side,
-          clock: existing.room.match.clock,
-          opponent: opponent?.name ?? 'Opponent',
-          opponentKey: opponent?.key ?? '',
-          ranked: existing.room.ranked,
-          cosmetics: {
-            you: existing.seat.cosmetics ?? {},
-            opponent: opponent?.cosmetics ?? {},
-          },
-          rematch: existing.room.status === 'battle' && existing.room.rematch.size > 0,
-        })
-      } else if (existing.room.status === 'drafting') {
-        this.send(socket, { type: 'draft-start' })
-      }
+    // A private resume token beats the per-install key: the same room, code,
+    // seat and draft are restored even if the app generated a new key.
+    const existing =
+      (resume ? this.roomByResume(resume.code, resume.token) : null) ??
+      this.roomBySeatKey(playerKey)
+    if (!existing) return
+    const { room, seat } = existing
+    if (seat.reconnectTimer) {
+      clearTimeout(seat.reconnectTimer)
+      seat.reconnectTimer = undefined
+    }
+    seat.disconnectedAt = undefined
+    seat.socket = socket
+    client.room = room
+    client.seat = seat
+    const opponent = this.opponentOf(room, seat)
+    if (opponent) this.sendSeat(opponent, { type: 'opponent-back' })
+    this.broadcastRoom(room)
+    if (room.match) {
+      this.send(socket, {
+        type: 'match-start',
+        state: room.match.state,
+        you: seat.side,
+        clock: room.match.clock,
+        opponent: opponent?.name ?? 'Opponent',
+        opponentKey: opponent?.key ?? '',
+        ranked: room.ranked,
+        arena: room.arena,
+        cosmetics: {
+          you: seat.cosmetics ?? {},
+          opponent: opponent?.cosmetics ?? {},
+        },
+        rematch: room.status === 'battle' && room.rematch.size > 0,
+      })
+    } else if (room.status === 'drafting') {
+      this.send(socket, { type: 'draft-start' })
     }
   }
 
@@ -311,6 +365,7 @@ export class PvpHub {
       side,
       socket,
       isBot,
+      reconnectToken: isBot ? '' : randomUUID(),
     }
     room.seats.push(seat)
     return seat
@@ -415,6 +470,7 @@ export class PvpHub {
       this.concede(client)
       return
     }
+    if (seat.reconnectTimer) clearTimeout(seat.reconnectTimer)
     room.seats = room.seats.filter((s) => s.key !== seat.key)
     client.room = undefined
     client.seat = undefined
@@ -813,6 +869,7 @@ export class PvpHub {
     const client = this.clients.get(socket)
     this.clients.delete(socket)
     if (!client) return
+    if (client.accountId) markOffline(client.accountId)
 
     const queueIdx = this.queue.findIndex((q) => q.key === client.key)
     if (queueIdx >= 0) this.queue.splice(queueIdx, 1)
@@ -821,13 +878,17 @@ export class PvpHub {
     const room = client.room
     const seat = client.seat
     if (!room || !seat) return
+    // The seat may already have been resumed by a newer socket; the old
+    // socket's close must not tear that fresh connection down.
+    if (seat.socket && seat.socket !== socket) return
     seat.socket = undefined
+    seat.disconnectedAt = Date.now()
 
     if (room.status === 'battle' && room.match && !room.match.ended) {
       const opponent = this.opponentOf(room, seat)
       if (opponent) this.sendSeat(opponent, { type: 'opponent-left', graceMs: RECONNECT_GRACE_MS })
-      if (room.reconnectTimer) clearTimeout(room.reconnectTimer)
-      room.reconnectTimer = setTimeout(() => {
+      if (seat.reconnectTimer) clearTimeout(seat.reconnectTimer)
+      seat.reconnectTimer = setTimeout(() => {
         if (room.match && !room.match.ended) {
           room.match.concede(seat.side)
           this.endMatch(room, 'concede', room.match.winner)
@@ -837,11 +898,17 @@ export class PvpHub {
     }
 
     if (room.status === 'waiting' || room.status === 'drafting') {
-      room.seats = room.seats.filter((s) => s.key !== seat.key)
-      client.room = undefined
-      client.seat = undefined
-      if (room.seats.length === 0) this.rooms.delete(room.code)
-      else this.broadcastRoom(room)
+      // Keep the room, code and seat: the host may be backgrounding the app to
+      // send the code. Only the grace timer (five minutes) may remove them.
+      if (seat.reconnectTimer) clearTimeout(seat.reconnectTimer)
+      seat.reconnectTimer = setTimeout(() => {
+        seat.reconnectTimer = undefined
+        if (seat.socket) return
+        room.seats = room.seats.filter((s) => s.key !== seat.key)
+        if (room.seats.every((s) => s.isBot)) this.rooms.delete(room.code)
+        else this.broadcastRoom(room)
+      }, WAITING_GRACE_MS)
+      this.broadcastRoom(room)
     }
   }
 }

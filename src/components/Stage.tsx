@@ -25,14 +25,15 @@ export const STAGE_H = 756
  * carved slate outlines of the war-table art; VFX anchors use the same
  * column/row centers so strokes, rings and damage numbers land on the cards.
  *
- * 120×160 cards on 180px column centres leave a 60px aisle between neighbours
- * and a 106px aisle across the central brass band, so every champion reads as
- * its own piece on the table rather than a wall of cards.
+ * 150×200 cards on 200px column centres leave a 50px aisle between neighbours
+ * and a 100px aisle across the central brass band. The rows use the full height
+ * between the top HUD and the bottom command bar, so the board reads as five
+ * large pieces per side instead of a strip of small cards.
  */
-export const CARD_W = 120
-export const CARD_H = 160
-export const COL_CENTER = [312, 492, 672, 852, 1032] as const
-export const ROW_CENTER = { p1: 518, p2: 250 } as const
+export const CARD_W = 150
+export const CARD_H = 200
+export const COL_CENTER = [272, 472, 672, 872, 1072] as const
+export const ROW_CENTER = { p1: 528, p2: 228 } as const
 
 /** Draft squad slots share the card size: 168×224 with the top bar at y=84. */
 export const DRAFT_SLOT_W = 168

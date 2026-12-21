@@ -654,38 +654,38 @@ export function MainMenu() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.42, duration: 0.6, ease: [0.22, 0.61, 0.36, 1] }}
-        className="warband-fan absolute right-[76px] top-[552px] z-20 h-[190px] w-[430px]"
+        className="warband-fan absolute right-[44px] top-[392px] z-20 h-[338px] w-[880px]"
       >
-        <div className="flex items-end justify-between px-1">
-          <div className="rounded-sm border border-[#9a7d3a]/30 bg-[#070a0f]/90 px-2 py-1 text-left shadow-[0_4px_12px_rgba(0,0,0,0.5)] backdrop-blur-[2px]">
-            <p className="font-display text-[calc(0.5938rem*var(--text-scale))] font-bold uppercase tracking-[0.22em] text-[#d4b46a]">
+        <div className="flex items-end justify-between px-2">
+          <div className="rounded-sm border border-[#9a7d3a]/30 bg-[#070a0f]/90 px-3 py-1.5 text-left shadow-[0_4px_12px_rgba(0,0,0,0.5)] backdrop-blur-[2px]">
+            <p className="font-display text-[calc(0.8125rem*var(--text-scale))] font-bold uppercase tracking-[0.22em] text-[#d4b46a]">
               Your Warband
             </p>
-            <p className="mt-0.5 font-serif text-[calc(0.6563rem*var(--text-scale))] italic text-[#b0acba]">
+            <p className="mt-0.5 font-serif text-[calc(0.8125rem*var(--text-scale))] italic text-[#b0acba]">
               Five champions · {draftStars}
-              <StarIcon size={7} className="inline-block align-[-1px]" /> mustered
+              <StarIcon size={8} className="inline-block align-[-1px]" /> mustered
             </p>
           </div>
           <button
             type="button"
             onClick={() => handleAction('draft')}
             onMouseEnter={() => soundEngine.play('uiHover')}
-            className="group/edit flex h-[24px] items-center gap-1.5 rounded-sm border border-[#9a7d3a]/40 bg-[#0c0f14]/80 px-2.5 font-display text-[calc(0.5938rem*var(--text-scale))] font-bold uppercase tracking-[0.16em] text-[#c9c2b0] transition-colors hover:border-[#c9a45a]/75 hover:text-[#f6e3a8]"
+            className="group/edit flex h-[40px] items-center gap-2 rounded-sm border border-[#9a7d3a]/40 bg-[#0c0f14]/80 px-4 font-display text-[calc(0.8125rem*var(--text-scale))] font-bold uppercase tracking-[0.16em] text-[#c9c2b0] transition-colors hover:border-[#c9a45a]/75 hover:text-[#f6e3a8]"
           >
             {t('menu.edit')}
             <ArrowRightIcon
-              size={9}
+              size={11}
               className="transition-transform duration-300 group-hover/edit:translate-x-[2px]"
             />
           </button>
         </div>
 
-        <div className="relative mt-1 h-[142px]">
+        <div className="relative mt-2 h-[270px]">
           {[0, 1, 2, 3, 4].map((i) => {
             const c = draft.find((d) => d.col === i)
-            const rot = (i - 2) * 5.5
-            const x = 22 + i * 78
-            const y = Math.abs(i - 2) * 6
+            const rot = (i - 2) * 4.5
+            const x = 12 + i * 170
+            const y = Math.abs(i - 2) * 5
             return (
               <motion.button
                 key={i}
@@ -693,27 +693,27 @@ export function MainMenu() {
                 onClick={() => handleAction('draft')}
                 initial={{ opacity: 0, y: 18, rotate: rot }}
                 animate={{ opacity: 1, y: 0, rotate: rot }}
-                whileHover={{ y: -12, rotate: 0, scale: 1.05 }}
+                whileHover={{ y: -16, rotate: 0, scale: 1.04 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 22, delay: 0.5 + i * 0.05 }}
                 onMouseEnter={() => soundEngine.play('uiHover')}
                 className="absolute origin-bottom"
-                style={{ left: x, top: 16 + y, zIndex: 10 + (2 - Math.abs(i - 2)) }}
+                style={{ left: x, top: 18 + y, zIndex: 10 + (2 - Math.abs(i - 2)) }}
               >
                 {c ? (
-                  <div className={`w-[74px] rounded-[3px] p-[1.5px] ${tierFrame(c.star)}`}>
-                    <div className="relative overflow-hidden rounded-[2px] bg-[#0a0c10]">
+                  <div className={`w-[150px] rounded-[4px] p-[2px] ${tierFrame(c.star)}`}>
+                    <div className="relative overflow-hidden rounded-[3px] bg-[#0a0c10]">
                       <CardArt src={c.imagePath} alt={c.name} />
-                      <span className="absolute inset-x-0 bottom-0 bg-[#04060a]/90 py-[1px] text-center font-mono text-[calc(0.5rem*var(--text-scale))] font-bold text-[#f0dca0]">
-                        <span className="flex items-center justify-center gap-[1px]">
+                      <span className="absolute inset-x-0 bottom-0 bg-[#04060a]/90 py-[3px] text-center font-mono text-[calc(0.6875rem*var(--text-scale))] font-bold text-[#f0dca0]">
+                        <span className="flex items-center justify-center gap-[2px]">
                           {c.star}
-                          <StarIcon size={6} />
+                          <StarIcon size={9} />
                         </span>
                       </span>
                     </div>
                   </div>
                 ) : (
-                  <div className="flex h-[98px] w-[74px] items-center justify-center rounded-[3px] border border-dashed border-[#4b525d]/50 bg-[#080a0f]/70 text-[#4c515c]">
-                    <SparkIcon size={16} />
+                  <div className="flex h-[200px] w-[150px] items-center justify-center rounded-[4px] border border-dashed border-[#4b525d]/50 bg-[#080a0f]/70 text-[#4c515c]">
+                    <SparkIcon size={24} />
                   </div>
                 )}
               </motion.button>
@@ -1078,7 +1078,7 @@ function CompendiumModal({ onClose }: { onClose: () => void }) {
       </ModalHeader>
 
       {tab === 'champions' ? (
-        <div className="iron-scroll relative z-10 flex-1 overflow-y-auto px-7 pb-6 pt-5">
+        <div className="iron-scroll relative z-10 flex-1 scroll-smooth overflow-y-auto px-7 pb-6 pt-5">
           {/* Roster filters */}
           <div className="mb-3 flex items-center justify-center gap-2">
             {([0, 3, 4, 5] as const).map((f) => {
@@ -1119,8 +1119,8 @@ function CompendiumModal({ onClose }: { onClose: () => void }) {
             </span>
           </div>
 
-          {/* Mini roster */}
-          <div className="flex flex-wrap justify-center gap-[11px]">
+          {/* Roster grid: 7 across on desktop, breathing gaps, readable stats */}
+          <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-7">
             {roster.map((def) => {
               const active = def.id === selectedId
               const locked = !unlockedChampions.includes(def.id)
@@ -1136,26 +1136,35 @@ function CompendiumModal({ onClose }: { onClose: () => void }) {
                     setSelectedId(def.id)
                     soundEngine.play('cardHover')
                   }}
-                  className={`group relative shrink-0 overflow-hidden rounded-[4px] transition-all duration-200 ${
+                  className={`group relative w-full overflow-hidden rounded-[5px] transition-all duration-200 ${
                     active
                       ? 'z-10 -translate-y-1 ring-2 ring-[#e6cf8b] ring-offset-2 ring-offset-[#0b0d11]'
-                      : 'opacity-80 ring-1 ring-[#4b525d]/60 hover:-translate-y-0.5 hover:opacity-100'
+                      : 'opacity-85 ring-1 ring-[#4b525d]/60 hover:-translate-y-0.5 hover:opacity-100'
                   }`}
-                  style={{ width: 101 }}
                 >
                   <CardArt src={def.imagePath} alt={def.name} />
-                  <span className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#05070a]/95 via-[#05070a]/60 to-transparent px-1 pb-1 pt-5 text-center text-[calc(0.625rem*var(--text-scale))] font-semibold leading-tight text-[#e9e2cf]">
-                    {def.name}
-                  </span>
-                  <span className="pointer-events-none absolute right-1 top-1 flex items-center gap-[2px] rounded-sm bg-[#080a0e]/80 px-[3px] py-[1px] text-[calc(0.625rem*var(--text-scale))] font-bold text-[#e6cf8b]">
+                  <span className="pointer-events-none absolute right-1.5 top-1.5 flex items-center gap-[2px] rounded-sm bg-[#080a0e]/85 px-1 py-[1px] text-[calc(0.6875rem*var(--text-scale))] font-bold text-[#e6cf8b]">
                     {def.star}
-                    <StarIcon size={7} />
+                    <StarIcon size={8} />
+                  </span>
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#05070a]/97 via-[#05070a]/72 to-transparent px-1.5 pb-1.5 pt-7">
+                    <span className="block truncate text-center text-[calc(0.75rem*var(--text-scale))] font-semibold leading-tight text-[#f0ead9]">
+                      {def.name}
+                    </span>
+                    <span className="mt-[3px] flex items-center justify-center gap-2 font-mono text-[calc(0.6875rem*var(--text-scale))] font-bold">
+                      <span className="flex items-center gap-[2px] text-[#9fd0a8]">
+                        <ShieldIcon size={8} /> {def.hp}
+                      </span>
+                      <span className="flex items-center gap-[2px] text-[#e0a292]">
+                        <SwordIcon size={8} /> {def.atk}
+                      </span>
+                    </span>
                   </span>
                   {locked && (
                     <span className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1 bg-[#04060a]/68 text-[#d4c49a]">
-                      <LockIcon size={16} />
-                      <span className="flex items-center gap-0.5 font-mono text-[calc(0.5625rem*var(--text-scale))] font-bold text-[#f0dca0]">
-                        <GemIcon size={8} /> {championUnlock(def.id).gems}
+                      <LockIcon size={18} />
+                      <span className="flex items-center gap-0.5 font-mono text-[calc(0.6875rem*var(--text-scale))] font-bold text-[#f0dca0]">
+                        <GemIcon size={9} /> {championUnlock(def.id).gems}
                       </span>
                     </span>
                   )}

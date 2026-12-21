@@ -10,7 +10,8 @@ export interface CloudAccount {
   id: string
   kind: 'guest' | 'registered'
   displayName: string
-  email: string | null
+  username: string | null
+  publicId: string | null
 }
 
 export interface CloudSession {
@@ -195,7 +196,7 @@ export async function fetchEconomyProfile(
 
 export async function registerCloud(
   session: CloudSession,
-  input: { email: string; password: string; displayName?: string },
+  input: { username: string; password: string },
 ): Promise<CloudSession> {
   const res = await fetchJson<SessionResponse>('/auth/register', {
     method: 'POST',
@@ -209,14 +210,108 @@ export async function registerCloud(
   return next
 }
 
-export async function loginCloud(email: string, password: string): Promise<CloudSession> {
+export async function loginCloud(username: string, password: string): Promise<CloudSession> {
   const res = await fetchJson<SessionResponse>('/auth/login', {
     method: 'POST',
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify({ username, password }),
   })
   const next = { accessToken: res.accessToken, refreshToken: res.refreshToken, account: res.account }
   saveSession(next)
   return next
+}
+
+/* ------------------------------------------------------------------ */
+/* Friends and duel invitations                                        */
+/* ------------------------------------------------------------------ */
+
+export interface FriendEntry {
+  accountId: string
+  displayName: string
+  username: string | null
+  publicId: string | null
+  online: boolean
+  lastSeenAt: string | null
+}
+
+export interface FriendLists {
+  friends: FriendEntry[]
+  incoming: FriendEntry[]
+  outgoing: FriendEntry[]
+}
+
+export interface FriendInvite {
+  id: string
+  fromAccountId: string
+  fromName: string
+  roomCode: string
+  createdAt: string
+  expiresAt: string
+  expiresInMs: number
+}
+
+const requireSession = (): CloudSession => {
+  const session = loadSession()
+  if (!session) throw new CloudError(401, { error: 'signed-out' })
+  return session
+}
+
+export async function fetchFriends(): Promise<FriendLists> {
+  return authFetch('/friends', { method: 'GET' }, requireSession())
+}
+
+export async function addFriend(query: string): Promise<FriendEntry> {
+  const res = await authFetch<{ friend: FriendEntry }>(
+    '/friends/request',
+    { method: 'POST', body: JSON.stringify({ query }) },
+    requireSession(),
+  )
+  return res.friend
+}
+
+export async function respondFriend(accountId: string, accept: boolean): Promise<FriendEntry> {
+  const res = await authFetch<{ friend: FriendEntry }>(
+    '/friends/respond',
+    { method: 'POST', body: JSON.stringify({ accountId, accept }) },
+    requireSession(),
+  )
+  return res.friend
+}
+
+export async function removeFriend(accountId: string): Promise<void> {
+  await authFetch(
+    `/friends/${encodeURIComponent(accountId)}`,
+    { method: 'DELETE' },
+    requireSession(),
+  )
+}
+
+export async function fetchInvites(): Promise<FriendInvite[]> {
+  const res = await authFetch<{ invites: FriendInvite[] }>(
+    '/friends/invites',
+    { method: 'GET' },
+    requireSession(),
+  )
+  return res.invites
+}
+
+export async function sendInvite(friendId: string, roomCode: string): Promise<FriendInvite> {
+  const res = await authFetch<{ invite: FriendInvite }>(
+    '/friends/invite',
+    { method: 'POST', body: JSON.stringify({ friendId, roomCode }) },
+    requireSession(),
+  )
+  return res.invite
+}
+
+export async function respondInvite(
+  inviteId: string,
+  accept: boolean,
+): Promise<{ status: 'accepted' | 'declined'; roomCode: string | null }> {
+  return authFetch(
+    `/friends/invites/${encodeURIComponent(inviteId)}/respond`,
+    { method: 'POST', body: JSON.stringify({ accept }) },
+    requireSession(),
+  )
 }
 
 export async function logoutCloud(session: CloudSession | null): Promise<void> {

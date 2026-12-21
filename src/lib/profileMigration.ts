@@ -13,6 +13,7 @@ interface LegacyProfile {
   oathRank?: number
   gems?: number
   unlockedChampions?: string[]
+  language?: string
 }
 
 export const MIGRATION_GEM_GRANT = 300
@@ -21,7 +22,10 @@ export function migrateProfileState(
   persisted: unknown,
   version: number,
 ): Record<string, unknown> {
-  const save = (persisted && typeof persisted === 'object' ? persisted : {}) as LegacyProfile
+  const raw = (persisted && typeof persisted === 'object' ? persisted : {}) as LegacyProfile
+  // v3 removed the Arabic locale. A saved 'ar' setting falls back to English;
+  // English and French are kept untouched.
+  const save: LegacyProfile = raw.language === 'ar' ? { ...raw, language: 'en' } : raw
 
   if (version >= 2 && Array.isArray(save.unlockedChampions)) {
     return save as Record<string, unknown>

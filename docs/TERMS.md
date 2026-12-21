@@ -15,8 +15,9 @@ You may play the game for personal, non-commercial entertainment. Do not
 redistribute the build or its assets without permission.
 
 ## Accounts
-Online play creates a guest account automatically. Registering an email is
-optional. You are responsible for your password and your device.
+Online play creates a guest account automatically. Registering a username and
+password is optional; no email is required. You are responsible for your
+password and your device. Usernames are unique ignoring case and extra spaces.
 
 ## Conduct
 No harassment, hate, threats, cheating, stalling or exploiting. Emotes are

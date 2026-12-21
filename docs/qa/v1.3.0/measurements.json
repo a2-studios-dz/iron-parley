@@ -1,0 +1,389 @@
+{
+  "generatedAt": "2026-12-21T19:55:32.187Z",
+  "base": "http://127.0.0.1:4173",
+  "viewports": [
+    {
+      "w": 2400,
+      "h": 1080,
+      "label": "2400x1080",
+      "screens": [
+        {
+          "id": "menu",
+          "file": "docs/qa/v1.3.0/menu-2400x1080.png",
+          "viewport": {
+            "w": 2400,
+            "h": 1080
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 2400,
+            "h": 1080
+          },
+          "scale": 1.4286,
+          "design": {
+            "w": 1680,
+            "h": 756
+          },
+          "stageFillsViewport": true,
+          "measure": {
+            "name": "warband card",
+            "w": 256,
+            "h": 313.8,
+            "pctViewportHeight": 29.1
+          },
+          "edges": {
+            "left": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "right": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "top": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "bottom": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "compendium",
+          "file": "docs/qa/v1.3.0/compendium-2400x1080.png",
+          "viewport": {
+            "w": 2400,
+            "h": 1080
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 2400,
+            "h": 1080
+          },
+          "scale": 1.4286,
+          "design": {
+            "w": 1680,
+            "h": 756
+          },
+          "stageFillsViewport": true,
+          "measure": {
+            "name": "compendium card",
+            "w": 214.3,
+            "h": 285.7,
+            "perRow": 7,
+            "count": 39
+          },
+          "edges": {
+            "left": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "right": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "top": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "bottom": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "battle",
+          "file": "docs/qa/v1.3.0/battle-2400x1080.png",
+          "viewport": {
+            "w": 2400,
+            "h": 1080
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 2400,
+            "h": 1080
+          },
+          "scale": 1.4286,
+          "design": {
+            "w": 1680,
+            "h": 756
+          },
+          "stageFillsViewport": true,
+          "measure": {
+            "name": "battle card cell",
+            "w": 214.3,
+            "h": 285.7,
+            "pctViewportHeight": 26.5,
+            "lowestCardBottom": 897.1,
+            "hudTop": 917.1,
+            "overlapsHud": false
+          },
+          "edges": {
+            "left": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "right": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "top": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "bottom": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "friends",
+          "file": "docs/qa/v1.3.0/friends-2400x1080.png",
+          "viewport": {
+            "w": 2400,
+            "h": 1080
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 2400,
+            "h": 1080
+          },
+          "scale": 1.4286,
+          "design": {
+            "w": 1680,
+            "h": 756
+          },
+          "stageFillsViewport": true,
+          "measure": {
+            "friendsRows": 1,
+            "inviteBanner": true,
+            "signedIn": false
+          },
+          "edges": {
+            "left": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "right": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "top": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "bottom": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "duelling",
+          "file": "docs/qa/v1.3.0/duelling-2400x1080.png",
+          "viewport": {
+            "w": 2400,
+            "h": 1080
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 2400,
+            "h": 1080
+          },
+          "scale": 1.4286,
+          "design": {
+            "w": 1680,
+            "h": 756
+          },
+          "stageFillsViewport": true,
+          "measure": {
+            "name": "duelling choice",
+            "choices": 3,
+            "w": 485.7,
+            "h": 228.2
+          },
+          "edges": {
+            "left": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "right": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "top": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "bottom": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "private-room",
+          "file": "docs/qa/v1.3.0/private-room-2400x1080.png",
+          "viewport": {
+            "w": 2400,
+            "h": 1080
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 2400,
+            "h": 1080
+          },
+          "scale": 1.4286,
+          "design": {
+            "w": 1680,
+            "h": 756
+          },
+          "stageFillsViewport": true,
+          "measure": {
+            "copyButton": {
+              "w": 600,
+              "h": 80
+            },
+            "codeFontSize": "64px",
+            "hasReconnectToken": true
+          },
+          "edges": {
+            "left": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "right": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "top": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "bottom": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "w": 915,
+      "h": 412,
+      "label": "915x412",
+      "screens": [
+        {
+          "id": "menu",
+          "file": "docs/qa/v1.3.0/menu-915x412.png",
+          "viewport": {
+            "w": 915,
+            "h": 412
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 914.99,
+            "h": 412
+          },
+          "scale": 0.545,
+          "design": {
+            "w": 1678.98,
+            "h": 756
+          },
+          "stageFillsViewport": true,
+          "measure": {
+            "name": "warband card",
+            "w": 97.7,
+            "h": 119.7,
+            "pctViewportHeight": 29.1
+          },
+          "edges": {
+            "left": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "right": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "top": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "bottom": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "battle",
+          "file": "docs/qa/v1.3.0/battle-915x412.png",
+          "viewport": {
+            "w": 915,
+            "h": 412
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 914.99,
+            "h": 412
+          },
+          "scale": 0.545,
+          "design": {
+            "w": 1678.98,
+            "h": 756
+          },
+          "stageFillsViewport": true,
+          "measure": {
+            "name": "battle card cell",
+            "w": 81.7,
+            "h": 109,
+            "pctViewportHeight": 26.5,
+            "lowestCardBottom": 342.2,
+            "hudTop": 349.9,
+            "overlapsHud": false
+          },
+          "edges": {
+            "left": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "right": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "top": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            },
+            "bottom": {
+              "exactBlackShare": 0,
+              "nonBlack": true
+            }
+          },
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "allPassed": true
+}

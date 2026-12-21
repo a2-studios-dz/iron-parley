@@ -67,10 +67,9 @@ export default function App() {
     document.documentElement.dataset.textSize = textSize
   }, [textSize])
 
-  // RTL for Arabic. Battle grids opt back into LTR locally.
   useEffect(() => {
     document.documentElement.lang = language
-    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
+    document.documentElement.dir = 'ltr'
   }, [language])
 
   useEffect(() => {

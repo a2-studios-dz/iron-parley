@@ -20,6 +20,32 @@ import { loadSession } from '../api/cloud'
 import { apiBase, wsUrl } from '../api/base'
 
 const KEY_STORAGE = 'iron-parley-player-key'
+const RESUME_STORAGE = 'iron-parley-room-resume-v1'
+
+export interface RoomResume {
+  code: string
+  token: string
+}
+
+export function loadRoomResume(): RoomResume | null {
+  try {
+    const raw = localStorage.getItem(RESUME_STORAGE)
+    if (!raw) return null
+    const parsed = JSON.parse(raw) as RoomResume
+    return parsed?.code && parsed?.token ? parsed : null
+  } catch {
+    return null
+  }
+}
+
+export function saveRoomResume(resume: RoomResume | null): void {
+  try {
+    if (resume) localStorage.setItem(RESUME_STORAGE, JSON.stringify(resume))
+    else localStorage.removeItem(RESUME_STORAGE)
+  } catch {
+    // storage unavailable
+  }
+}
 
 function playerKey(): string {
   try {
@@ -146,12 +172,15 @@ export const usePvpStore = create<PvpState>((set, get) => ({
     socket = new WebSocket(wsUrl())
     socket.onopen = () => {
       set({ connected: true, status: 'idle', message: 'Connected · choose a room' })
+      const resume = loadRoomResume()
       socket?.send(
         JSON.stringify({
           type: 'hello',
           playerKey: playerKey(),
           name: displayName,
           botDifficulty: useProfileStore.getState().botDifficulty,
+          token: loadSession()?.accessToken,
+          resume: resume ?? undefined,
         }),
       )
     }
@@ -193,6 +222,7 @@ export const usePvpStore = create<PvpState>((set, get) => ({
   queueRanked: () => get().send({ type: 'queue', ranked: true, arena: get().arena }),
   leave: () => {
     get().send({ type: 'leave' })
+    saveRoomResume(null)
     set({ status: 'idle', roomCode: null, players: [], you: null, state: null })
   },
   submitDraft: (entries) =>
@@ -264,16 +294,31 @@ function handle(
     case 'welcome':
       set({ name: message.name })
       break
-    case 'room':
+    case 'room': {
+      if (message.reconnectToken && message.status !== 'ended') {
+        saveRoomResume({ code: message.code, token: message.reconnectToken })
+      }
+      const away = message.players.filter((p) => !p.connected).length
       set({
         roomCode: message.code,
         status: message.status,
         ranked: message.ranked,
         arena: message.arena ?? get().arena,
         players: message.players,
-        message: message.status === 'waiting' ? 'Room open · share the code' : 'Room engaged',
+        you: message.you ?? get().you,
+        message:
+          message.status === 'waiting'
+            ? away > 0
+              ? 'Reconnecting… the room is kept for five minutes'
+              : 'Waiting room · share the code'
+            : message.status === 'drafting'
+              ? 'Both warbands mustered · draft'
+              : message.status === 'battle'
+                ? 'Battle in progress'
+                : 'Room engaged',
       })
       break
+    }
     case 'draft-start':
       set({ status: 'drafting', message: 'Draft your warband · 19-star cap', submitted: [] })
       break

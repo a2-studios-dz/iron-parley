@@ -47,7 +47,16 @@ const count = (value: unknown): number => {
 }
 
 export function normalizeProfile(input: unknown): ProfileData {
-  const raw = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>
+  // SQLite stores JSONB as text; Postgres/PGlite return an object.
+  let value = input
+  if (typeof value === 'string') {
+    try {
+      value = JSON.parse(value) as unknown
+    } catch {
+      value = {}
+    }
+  }
+  const raw = (value && typeof value === 'object' ? value : {}) as Record<string, unknown>
   const cleared = Array.isArray(raw.cleared)
     ? [...new Set(raw.cleared.filter((v): v is string => typeof v === 'string').map((v) => v.slice(0, 64)))].slice(0, 500)
     : []

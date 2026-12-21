@@ -7,11 +7,13 @@ import { ZodError } from 'zod'
 import { closeDb, DbUnavailableError, lazyDb, type Queryable } from './db'
 import { AuthError } from './auth/service'
 import { authRoutes } from './routes/auth'
+import { friendRoutes } from './routes/friends'
 import { profileRoutes } from './routes/profile'
 import { pvpRoutes } from './routes/pvp'
 import { rankedRoutes } from './routes/ranked'
 import { liveOpsRoutes } from './routes/liveops'
 import { LiveOpsError } from './liveops/service'
+import { FriendError } from './friends/service'
 
 export interface BuildAppOptions {
   db?: Queryable
@@ -85,6 +87,10 @@ export async function buildApp(opts: BuildAppOptions = {}): Promise<FastifyInsta
       reply.code(err.statusCode).send({ error: err.code })
       return
     }
+    if (err instanceof FriendError) {
+      reply.code(err.statusCode).send({ error: err.code })
+      return
+    }
     if (err instanceof DbUnavailableError) {
       reply.code(503).send({ error: err.code, message: err.message })
       return
@@ -99,6 +105,7 @@ export async function buildApp(opts: BuildAppOptions = {}): Promise<FastifyInsta
   })
 
   await app.register(authRoutes)
+  await app.register(friendRoutes)
   await app.register(profileRoutes)
   await app.register(pvpRoutes)
   await app.register(rankedRoutes)

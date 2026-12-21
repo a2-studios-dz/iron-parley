@@ -2,6 +2,19 @@
 
 ## 2026-12-21
 
+### 1.3.0 - Accounts, friends and a bigger table
+- **Accounts by username and password only.** No email, phone or social login. Usernames are trimmed, inner whitespace collapsed and unique case-insensitively; each account also has a public `name#1234` ID. Passwords are hashed with Node scrypt (per-user salt, timing-safe compare), sessions stay hashed at rest with an expiry, and logout revokes them. Auth and friend endpoints are rate limited.
+- **Friends.** Add by username or full ID, accept/decline incoming requests, remove friends, online presence from the WebSocket heartbeat, and duel invites that are stored server-side with a five-minute TTL so they survive backgrounding.
+- **Owner account.** `OWNER_USERNAME` grants that account all 39 champions on register and login, idempotently. Whoever registers the exact normalized username first gets it.
+- **Private rooms survive the app going away.** A waiting room keeps its code and seat for at least five minutes; the host resumes the same room with a reconnect token even after leaving the app to send the code.
+- **Arabic removed.** The locale, dictionary, RTL styles and language option are gone; a saved `ar` setting migrates to English. English and French remain.
+- **Bigger cards and touch targets.** Menu warband cards roughly double, the compendium is a 7-across grid with name/HP/ATK/lock price, and the battle board uses 150x200 cards spread across the full table.
+- **Duelling Table redesign.** Three large choices (Play Online, Private Room, Friends), a simple battlefield picker, always-visible connection/queue/room status, and a big Copy Code button with native share and clipboard fallback.
+- **SQLite on the free Render instance.** Without `DATABASE_URL`, production now runs on file-backed `node:sqlite` instead of PGlite's ~650 MiB WASM Postgres. The Postgres path is unchanged when `DATABASE_URL` is set. Render's free filesystem is ephemeral: a restart or deploy can wipe accounts, so set `DATABASE_URL` for durable data.
+- Version 1.3.0 everywhere (`package.json` is the single source); Android `versionName 1.3.0`, `versionCode 13000`.
+
+## 2026-12-21
+
 ### 1.2.0 — True fullscreen stage and background audio pause
 - **No more letterbox on phones.** The fixed 16:9 contained stage is gone. The stage is now the viewport itself (`100vw × 100dvh`), the art is painted cover to all four edges at any aspect ratio, and the design plane stretches horizontally (or vertically on screens narrower than 16:9) while UI sizing follows `min(vw, vh)`. Edge panels sit inside `env(safe-area-inset-*)`.
 - **Fullscreen toast removed on Android.** The APK is already immersive, so the Fullscreen API button and the "Fullscreen is not available in this browser" toast only exist on the web when the browser supports it.

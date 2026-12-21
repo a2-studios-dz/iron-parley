@@ -65,12 +65,12 @@ class TestClient {
     })
   }
 
-  async open(): Promise<void> {
+  async open(options: { token?: string; resume?: { code: string; token: string } } = {}): Promise<void> {
     await new Promise<void>((resolve, reject) => {
       this.ws.once('open', () => resolve())
       this.ws.once('error', reject)
     })
-    this.send({ type: 'hello', playerKey: this.key, name: this.name })
+    this.send({ type: 'hello', playerKey: this.key, name: this.name, ...options })
     await this.waitFor('welcome')
   }
 
@@ -228,6 +228,58 @@ describe('B3 authoritative PvP over WebSocket', () => {
 
     a2.close()
     b.close()
+  })
+
+  test('host leaves the app, resumes the same room/seat within 5 minutes, guest joins and match starts', async () => {
+    const host = new TestClient('resume-host', 'Resume Host')
+    await host.open()
+    host.send({ type: 'create-room' })
+    const room = await host.waitFor('room')
+    expect(room.code).toHaveLength(5)
+    expect(room.reconnectToken).toBeTruthy()
+    expect(room.you).toBe('p1')
+    // The waiting room survives at least five minutes without the host.
+    expect(room.graceMs).toBeGreaterThanOrEqual(5 * 60 * 1000)
+
+    // Backgrounding the app closes the socket; the room must not close.
+    host.close()
+    await new Promise((resolve) => setTimeout(resolve, 120))
+
+    const resumedHost = new TestClient('resume-host', 'Resume Host')
+    await resumedHost.open({ resume: { code: room.code, token: room.reconnectToken! } })
+    const resumed = await resumedHost.waitFor('room')
+    expect(resumed.code).toBe(room.code)
+    expect(resumed.you).toBe('p1')
+    expect(resumed.players[0].connected).toBe(true)
+
+    // The guest joins the same code and the draft begins.
+    const guest = new TestClient('resume-guest', 'Resume Guest')
+    await guest.open()
+    guest.send({ type: 'join-room', code: room.code })
+    await resumedHost.waitFor('draft-start')
+    await guest.waitFor('draft-start')
+
+    resumedHost.send({ type: 'draft', champions: TEAM_A })
+    guest.send({ type: 'draft', champions: TEAM_B })
+    const startHost = await resumedHost.waitFor('match-start')
+    const startGuest = await guest.waitFor('match-start')
+    expect(startHost.you).toBe('p1')
+    expect(startGuest.you).toBe('p2')
+
+    // Exact-damage preview equals what the engine applies.
+    const state = startHost.state
+    const attacker = state.p1.find((c) => c.alive && !c.winded)!
+    const target = state.p2.find((c) => c.alive)!
+    const preview = computeAttackPreview(state, attacker.col, target.col)
+    resumedHost.send({ type: 'strike', attackerCol: attacker.col, targetCol: target.col })
+    const applied = await resumedHost.waitFor('state')
+    expect(applied.event?.text).toContain(`for ${preview.damage} damage`)
+    const before = target.hp
+    const afterState = applied.state.p2.find((c) => c.col === target.col)
+    expect((afterState?.hp ?? before - preview.damage)).toBe(before - preview.damage)
+
+    resumedHost.close()
+    guest.close()
   })
 
   test('host picks the shared arena and unlisted champions are refused', async () => {

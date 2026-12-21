@@ -20,17 +20,17 @@ export function CloudSavePanel() {
   const signOut = useCloudStore((s) => s.signOut)
 
   const [mode, setMode] = useState<'register' | 'login'>('register')
-  const [email, setEmail] = useState('')
+  const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
 
   const submit = async () => {
-    if (busy || !email || password.length < 8) return
+    if (busy || !username.trim() || password.length < 8) return
     setBusy(true)
-    const ok = await signIn(mode, email, password)
+    const ok = await signIn(mode, username, password)
     setBusy(false)
     if (ok) {
-      setEmail('')
+      setUsername('')
       setPassword('')
     }
   }
@@ -81,7 +81,7 @@ export function CloudSavePanel() {
           <div className="mt-1.5 flex items-center justify-between gap-2">
             <span className={`min-w-0 truncate font-mono text-[#d4c49a] ${micro}`}>
               {account.displayName}
-              {account.email ? ` · ${account.email}` : ''}
+              {account.publicId ? ` · ${account.publicId}` : ''}
             </span>
             <div className="flex shrink-0 gap-1.5">
               {status === 'online' && (
@@ -123,10 +123,11 @@ export function CloudSavePanel() {
               </div>
               <div className="mt-1.5 flex gap-1.5">
                 <input
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="email"
-                  autoComplete="email"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="username"
+                  autoComplete="username"
+                  maxLength={24}
                   className={`h-[26px] min-w-0 flex-1 rounded-sm border border-[#333a46]/70 bg-[#080a0f] px-2 text-[#e9e2cf] placeholder:text-[#5f6470] ${micro}`}
                 />
                 <input
@@ -142,7 +143,7 @@ export function CloudSavePanel() {
                 />
                 <button
                   type="button"
-                  disabled={busy || !email || password.length < 8}
+                  disabled={busy || !username.trim() || password.length < 8}
                   onClick={() => void submit()}
                   className={`h-[26px] shrink-0 rounded-sm border px-2 font-display font-bold uppercase tracking-[0.08em] disabled:opacity-45 ${tiny} ${
                     mode === 'register'

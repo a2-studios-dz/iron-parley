@@ -22,7 +22,16 @@ export interface ReplayEvent {
 }
 
 export type ClientMessage =
-  | { type: 'hello'; name?: string; playerKey: string; botDifficulty?: 'levy' | 'sworn' | 'calamity' }
+  | {
+      type: 'hello'
+      name?: string
+      playerKey: string
+      botDifficulty?: 'levy' | 'sworn' | 'calamity'
+      /** Account access token, used for online presence and friend lists. */
+      token?: string
+      /** Resume the same waiting room/seat after the app was backgrounded. */
+      resume?: { code: string; token: string }
+    }
   | { type: 'create-room'; arena?: string }
   | { type: 'join-room'; code: string }
   | { type: 'queue'; ranked?: boolean; arena?: string }
@@ -54,6 +63,11 @@ export type ServerMessage =
       ranked: boolean
       arena?: string
       players: Array<{ name: string; side: Side | null; connected: boolean; drafted: boolean }>
+      /** This seat's side and private resume token (sent only to that seat). */
+      you?: Side
+      reconnectToken?: string
+      /** How long a disconnected waiting seat is kept, in ms. */
+      graceMs?: number
     }
   | { type: 'draft-start' }
   | { type: 'draft-state'; submitted: string[] }

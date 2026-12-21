@@ -28,7 +28,7 @@ interface CloudState {
   init: () => Promise<void>
   retry: () => Promise<void>
   sync: () => Promise<void>
-  signIn: (mode: 'register' | 'login', email: string, password: string) => Promise<boolean>
+  signIn: (mode: 'register' | 'login', username: string, password: string) => Promise<boolean>
   signOut: () => Promise<void>
 }
 
@@ -92,13 +92,13 @@ export const useCloudStore = create<CloudState>((set, get) => ({
     }
   },
 
-  signIn: async (mode, email, password) => {
+  signIn: async (mode, username, password) => {
     try {
       const guest = await ensureGuestSession()
       const session =
         mode === 'register'
-          ? await registerCloud(guest, { email, password })
-          : await loginCloud(email, password)
+          ? await registerCloud(guest, { username, password })
+          : await loginCloud(username, password)
       set({
         account: session.account,
         status: 'online',
@@ -113,11 +113,13 @@ export const useCloudStore = create<CloudState>((set, get) => ({
           : undefined
       set({
         message:
-          code === 'email-taken'
-            ? 'That email is already registered'
+          code === 'username-taken'
+            ? 'That username is taken'
             : code === 'invalid-credentials'
-              ? 'Email or password is wrong'
-              : 'Could not reach the account service',
+              ? 'Username or password is wrong'
+              : code === 'username-invalid'
+                ? 'Use 2-24 letters, numbers, spaces, dots, dashes or underscores'
+                : 'Could not reach the account service',
       })
       return false
     }

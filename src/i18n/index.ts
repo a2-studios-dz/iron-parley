@@ -5,7 +5,7 @@
  * their original voice.
  */
 
-export type Language = 'en' | 'fr' | 'ar'
+export type Language = 'en' | 'fr'
 
 type Dict = Record<string, string>
 
@@ -308,165 +308,7 @@ const fr: Dict = {
   'mutator.eclipse-oath.text': 'Le soleil est avalé : tous les champions gagnent +1 ATQ, et l’ennemi +2 PV.',
 }
 
-const ar: Dict = {
-  'common.back': 'رجوع',
-  'common.close': 'إغلاق',
-  'common.next': 'التالي',
-  'common.prev': 'السابق',
-  'common.finish': 'إنهاء',
-  'common.skip': 'تخطي',
-  'common.strike': 'اضرب',
-  'common.claim': 'استلام',
-  'common.equip': 'تجهيز',
-  'common.equipped': 'مجهّز',
-  'common.owned': 'مملوك',
-  'common.notOwned': 'غير مملوك',
-  'common.export': 'تصدير',
-  'common.import': 'استيراد',
-  'common.reset': 'إعادة تعيين',
-  'common.confirm': 'تأكيد',
-  'common.off': 'إيقاف',
-  'common.language': 'اللغة',
-  'common.standard': 'قياسي',
-  'common.large': 'كبير',
-
-  'menu.vanguard': 'طليعة Salt-Reach',
-  'menu.commandLedger': 'سجل القيادة',
-  'menu.play': 'العب',
-  'menu.campaign': 'The Salt Road · الفصل {n}',
-  'menu.draft': 'التجنيد',
-  'menu.draftNote': 'خمسة أبطال',
-  'menu.compendium': 'الموسوعة',
-  'menu.compendiumNote': 'القصص والتشكيلة',
-  'menu.duel': 'مبارزة',
-  'menu.duelNote': 'طاولة اللاعبين',
-  'menu.settings': 'الإعدادات',
-  'menu.settingsNote': 'الصوت · العرض',
-  'menu.credits': 'الشكر والتقدير',
-  'menu.creditsNote': 'الصنّاع',
-  'menu.manual': 'دليل الميدان',
-  'menu.warLedger': 'سجل الحرب',
-  'menu.fullscreen': 'ملء الشاشة',
-  'menu.windowed': 'نافذة',
-  'menu.mustered': 'خمسة أبطال · {n}★ مُجمّعة',
-  'menu.edit': 'تعديل',
-  'menu.yourWarband': 'فرقتك',
-  'menu.chapter': 'الفصل {n}',
-  'menu.continueRun': 'متابعة الجولة · العمق {n}/7',
-  'menu.footer': '39 بطلًا · بلا حزم · الطريق يتذكر',
-
-  'settings.title': 'الإعدادات',
-  'settings.subtitle': 'الصوت والقواعد والوصول والتقدم المحفوظ',
-  'settings.soundMix': 'مزج الصوت',
-  'settings.quickRules': 'قواعد سريعة',
-  'settings.accessibility': 'إمكانية الوصول',
-  'settings.reduceMotion': 'تقليل الحركة',
-  'settings.reduceMotionNote': 'يوقف الجمر واللمعان والحركات النابضة.',
-  'settings.battleSpeed': 'سرعة القتال',
-  'settings.battleSpeedNote': 'الضربات والدروع والغنائم.',
-  'settings.textSize': 'حجم النص',
-  'settings.textSizeNote': 'يضبط العناوين والقصص.',
-  'settings.autoMute': 'كتم التعبيرات تلقائيًا',
-  'settings.autoMuteNote': 'يخفي تعبيرات الخصم بالكامل.',
-  'settings.difficulty': 'صعوبة الخصم',
-  'settings.language': 'اللغة',
-  'settings.languageNote': 'الواجهة فقط · تبقى القصص بلغتها الأصلية.',
-  'settings.progressSave': 'التقدم والحفظ',
-  'settings.server': 'خادم المبارزة',
-  'settings.serverNote': 'خادم اللعب الجماعي والحفظ السحابي. يبقى الطور الفردي دون اتصال.',
-  'settings.serverSave': 'حفظ',
-  'settings.serverReset': 'الافتراضي',
-  'settings.serverSaved': 'تم الحفظ. سيتصل الاتصال القادم بهذا العنوان.',
-  'settings.serverInvalid': 'هذا ليس عنوان http(s) صالحًا.',
-  'settings.serverResetNote': 'العودة إلى العنوان الافتراضي.',
-  'settings.done': 'تم',
-
-  'tutorial.title': 'دليل الميدان',
-  'tutorial.step': 'الدليل · {a} من {b}',
-  'tutorial.kicker1': 'الضربة الأولى',
-  'tutorial.title1': 'المواجهة المباشرة',
-  'tutorial.body1':
-    'الضرب على العمود نفسه يمنح +1 ضرر ويتجاهل الغطاء الجانبي. الرقم على بطاقة العدو ليس تقديرًا: إنه الضرر الذي سيطبقه المحرك بالضبط.',
-  'tutorial.kicker2': 'الضربة الثانية',
-  'tutorial.title2': 'الضربة المتقاطعة والغطاء الجانبي',
-  'tutorial.body2':
-    'الضرب على عمود آخر ينقص بمقدار 1 لكل حليف 3★ حي بجوار الهدف، حتى −2. هناك مجندتان تحميان الجانب هنا، لذا يعرض المعاينة الرقم المخفّض بالفعل.',
-  'tutorial.kicker3': 'الدرس الثالث',
-  'tutorial.title3': 'مكشوف ثم منهك',
-  'tutorial.body3':
-    'يتقدم الضارب مكشوفًا ويتلقى +2 ضرر حتى دوره التالي. ثم يتراجع منهكًا وعليه أن يرتاح. هذا الإيقاع يمنع بطلًا واحدًا من الضرب كل دور.',
-  'tutorial.detail3': 'هجوم واحد كل دور · مكشوف +2 ضرر · منهك يرتاح',
-  'tutorial.afterStrike': 'بعد الضرب',
-  'tutorial.nextTurn': 'الدور التالي',
-  'tutorial.notStruck': 'بطل لم يضرب بعد.',
-  'tutorial.exposed': 'مكشوف · يتلقى +2 ضرر حتى يتراجع.',
-  'tutorial.winded': 'منهك · يرتاح هذا الدور ولا يمكنه الهجوم.',
-
-  'liveops.title': 'سجل الحرب',
-  'liveops.subtitle': 'العقود · المظاهر · المتجر · مسار دائم',
-  'liveops.tab.contracts': 'العقود',
-  'liveops.tab.cosmetics': 'المظاهر',
-  'liveops.tab.shop': 'المتجر',
-  'liveops.tab.ledger': 'السجل',
-  'liveops.tab.record': 'السجلات',
-  'liveops.inProgress': 'قيد التنفيذ',
-  'liveops.claimed': 'تم الاستلام',
-  'liveops.claimBrass': 'استلام +{n}',
-  'liveops.neverExpires': 'لا ينتهي أبدًا',
-  'liveops.noMatches': 'لا مبارزات مسجلة بعد. يحتفظ War Dispatch بآخر مبارياتك بعد كل مواجهة.',
-  'liveops.warDispatch': 'إرساليات الحرب · {n} أحداث',
-  'liveops.paymentsUnavailable': 'غير متاح',
-  'liveops.paymentsNote': 'المدفوعات غير مهيأة في هذه النسخة. لم يتم أي شراء.',
-  'liveops.noPower': 'لا شيء هنا يبيع أبطالًا أو حزمًا أو قوة.',
-  'liveops.rule': 'مظاهر فقط. لا تُباع الأبطال أو الحزم أو النجوم أو القوة أبدًا.',
-  'liveops.offline': 'خادم السجل غير متاح.',
-  'liveops.offlineNote': 'لا يتأثر اللعب الفردي أو حفظك المحلي.',
-  'liveops.retry': 'إعادة المحاولة',
-  'liveops.loading': 'جارٍ مراجعة السجل…',
-
-  'contract.play-3.name': 'خذ الميدان',
-  'contract.play-3.text': 'خض ثلاثة مواجهات.',
-  'contract.win-1.name': 'اكسر خطًا',
-  'contract.win-1.text': 'اربح مواجهة واحدة.',
-  'contract.emote-2.name': 'آداب المائدة',
-  'contract.emote-2.text': 'قدّم تعبيرين.',
-
-  'shop.sku-frame-eclipse': 'إطار الكسوف',
-  'shop.sku-back-candle': 'ظهر بطاقة الشمعة',
-  'shop.sku-banner-throne': 'راية عرش الملح',
-
-  'emote.bow': 'انحناء',
-  'emote.taunt': 'استفزاز',
-  'emote.well-fought': 'أحسنت',
-  'emote.guard': 'حماية',
-
-  'bot.levy': 'بوت المجندة',
-  'bot.sworn': 'بوت القسم',
-  'bot.calamity': 'بوت الكارثة',
-
-  'rotate.title': 'أدر الجهاز',
-  'rotate.body': 'تُلعب Iron Parley على طاولة حرب عريضة. أدر الجهاز إلى الوضع الأفقي لرؤية اللوح كاملًا.',
-  'rotate.continue': 'المتابعة على أي حال',
-
-  'mutator.salt-wind.name': 'ريح الملح',
-  'mutator.salt-wind.text': 'ريح مالحة تجرف الصف: أبطال 3★ يكتسبون +1 هجوم.',
-  'mutator.lean-year.name': 'العام العجاف',
-  'mutator.lean-year.text': 'المؤن شحيحة: كل بطل يدخل بـ1 نقطة صحة أقل.',
-  'mutator.bell-tithe.name': 'عشر الجرس',
-  'mutator.bell-tithe.text': 'الجرس يأخذ عشره: أبطال 4★ يكتسبون +2 صحة.',
-  'mutator.blood-moon.name': 'قمر الدم',
-  'mutator.blood-moon.text': 'القمر مرتفع والسيوف كذلك: كل الأبطال يكتسبون +1 هجوم.',
-  'mutator.iron-tax.name': 'ضريبة الحديد',
-  'mutator.iron-tax.text': 'التاج يجهّز صفه: أبطال العدو يكتسبون +2 صحة.',
-  'mutator.grave-fog.name': 'ضباب القبور',
-  'mutator.grave-fog.text': 'الضباب يثقل: أبطال العدو يضربون بـ+1 هجوم.',
-  'mutator.crown-of-ash.name': 'تاج الرماد',
-  'mutator.crown-of-ash.text': 'تاج الفصل حاضر: أبطال العدو يكتسبون +3 صحة و+1 هجوم.',
-  'mutator.eclipse-oath.name': 'قسم الكسوف',
-  'mutator.eclipse-oath.text': 'الشمس ابتُلعت: كل الأبطال يكتسبون +1 هجوم، والعدو +2 صحة.',
-}
-
-const DICTS: Record<Language, Dict> = { en, fr, ar }
+const DICTS: Record<Language, Dict> = { en, fr }
 
 export function translate(
   language: Language,
@@ -481,7 +323,6 @@ export function translate(
 export const LANGUAGES: Array<{ id: Language; label: string }> = [
   { id: 'en', label: 'English' },
   { id: 'fr', label: 'Français' },
-  { id: 'ar', label: 'العربية' },
 ]
 
 /**

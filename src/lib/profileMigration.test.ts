@@ -22,4 +22,18 @@ describe('profile migration for the progression overhaul', () => {
     const save = { unlockedChampions: ['ash-road-watchman'], gems: 55 }
     expect(migrateProfileState(save, 2)).toMatchObject(save)
   })
+
+  test('a saved Arabic language setting migrates to English', () => {
+    const migrated = migrateProfileState(
+      { unlockedChampions: ['ash-road-watchman'], gems: 55, language: 'ar' },
+      2,
+    )
+    expect(migrated.language).toBe('en')
+    expect(migrated.gems).toBe(55)
+  })
+
+  test('English and French settings survive the migration', () => {
+    expect(migrateProfileState({ language: 'fr' }, 3).language).toBe('fr')
+    expect(migrateProfileState({ language: 'en' }, 3).language).toBe('en')
+  })
 })

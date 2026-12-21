@@ -236,37 +236,6 @@
   }
 }
 
-/* RTL: mirror the chrome, keep the battle grid LTR. */
-html[dir='rtl'] .ledger-plate,
-html[dir='rtl'] .chapter-standard {
-  left: auto;
-  right: 1.5rem;
-}
-
-html[dir='rtl'] .warband-fan {
-  left: auto;
-  right: 4.75rem;
-}
-
-html[dir='rtl'] .edge-inscription {
-  right: auto;
-  left: 1.25rem;
-}
-
-html[dir='rtl'] .ledger-plate .text-left,
-html[dir='rtl'] [role='dialog'] .text-left {
-  text-align: right;
-}
-
-html[dir='rtl'] .ledger-plate .text-right,
-html[dir='rtl'] [role='dialog'] .text-right {
-  text-align: left;
-}
-
-html[dir='rtl'] .iron-scroll {
-  direction: rtl;
-}
-
 /* The war-table grid always reads left-to-right. */
 .battle-ltr,
 .battle-ltr * {

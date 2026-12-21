@@ -9,10 +9,11 @@
     "start": "tsx src/index.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:sqlite": "vitest run --config vitest.sqlite.config.ts",
     "build": "tsc --noEmit && node ../../scripts/build-server.mjs",
     "db:migrate": "tsx scripts/migrate.ts",
     "loadtest": "tsx scripts/loadtest.ts",
-    "verify": "npm run typecheck && npm run test && npm run build"
+    "verify": "npm run typecheck && npm run test && npm run test:sqlite && npm run build"
   },
   "dependencies": {
     "@fastify/cors": "^11.4.3",

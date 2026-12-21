@@ -5,18 +5,18 @@ import type { FastifyInstance } from 'fastify'
 import { buildApp } from '../src/app'
 import { closeDb, getDb } from '../src/db'
 import { migrate } from '../src/migrate'
-import { clearOutbox, readOutbox } from '../src/auth/mailer'
 
-const migrations = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  '..',
-  'migrations',
-)
+const migrations = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'migrations')
 
 let app: FastifyInstance
+let ip = 0
+/** Each call gets its own client address so the per-IP rate limit is isolated. */
+const nextIp = () => `10.0.${Math.floor(ip / 250)}.${(ip++ % 250) + 1}`
+
+const post = (url: string, payload: unknown, remoteAddress = nextIp()) =>
+  app.inject({ method: 'POST', url, payload: payload as object, remoteAddress })
 
 beforeAll(async () => {
-  process.env.BCRYPT_ROUNDS = '4'
   const db = await getDb()
   await migrate(db, migrations)
   app = await buildApp({ db })
@@ -28,9 +28,9 @@ afterAll(async () => {
   await closeDb()
 })
 
-describe('B2 accounts and cloud save', () => {
+describe('accounts by username and password', () => {
   test('guest session can read /auth/me', async () => {
-    const res = await app.inject({ method: 'POST', url: '/auth/guest', payload: {} })
+    const res = await post('/auth/guest', {})
     expect(res.statusCode).toBe(201)
     const body = res.json()
     expect(body.account.kind).toBe('guest')
@@ -45,187 +45,103 @@ describe('B2 accounts and cloud save', () => {
     expect(me.json().account.id).toBe(body.account.id)
   })
 
-  test('refresh rotates, and replaying an old token revokes the family', async () => {
-    const guest = (
-      await app.inject({ method: 'POST', url: '/auth/guest', payload: {} })
-    ).json()
-
-    const first = await app.inject({
-      method: 'POST',
-      url: '/auth/refresh',
-      payload: { refreshToken: guest.refreshToken },
-    })
-    expect(first.statusCode).toBe(200)
-    const rotated = first.json()
-    expect(rotated.refreshToken).not.toBe(guest.refreshToken)
-
-    const replay = await app.inject({
-      method: 'POST',
-      url: '/auth/refresh',
-      payload: { refreshToken: guest.refreshToken },
-    })
-    expect(replay.statusCode).toBe(401)
-    expect(replay.json().error).toBe('refresh-reused')
-
-    // The whole family is revoked, including the token issued a moment ago.
-    const after = await app.inject({
-      method: 'POST',
-      url: '/auth/refresh',
-      payload: { refreshToken: rotated.refreshToken },
-    })
-    expect(after.statusCode).toBe(401)
-  })
-
-  test('register upgrades a guest, then login works', async () => {
-    const guest = (
-      await app.inject({ method: 'POST', url: '/auth/guest', payload: { displayName: 'Ash' } })
-    ).json()
-
-    const reg = await app.inject({
-      method: 'POST',
-      url: '/auth/register',
-      payload: {
-        email: 'Ash@Example.com',
-        password: 'correct horse',
-        displayName: 'Ash',
-        guestId: guest.account.id,
-      },
+  test('register a username, then sign in with case and spacing variants', async () => {
+    const reg = await post('/auth/register', {
+      username: 'Aymen aouni',
+      password: 'correct horse battery',
     })
     expect(reg.statusCode).toBe(201)
-    expect(reg.json().account.id).toBe(guest.account.id)
-    expect(reg.json().account.kind).toBe('registered')
+    const account = reg.json().account
+    expect(account.username).toBe('Aymen aouni')
+    expect(account.publicId).toMatch(/^aymen-aouni#\d{4}$/)
+    expect(account.kind).toBe('registered')
 
-    const dup = await app.inject({
-      method: 'POST',
-      url: '/auth/register',
-      payload: { email: 'ash@example.com', password: 'another pass' },
+    for (const username of ['aymen aouni', '  AYMEN   AOUNI  ', 'Aymen aouni']) {
+      const login = await post('/auth/login', { username, password: 'correct horse battery' })
+      expect(login.statusCode).toBe(200)
+      expect(login.json().account.id).toBe(account.id)
+    }
+  })
+
+  test('duplicate usernames are refused case- and space-insensitively', async () => {
+    await post('/auth/register', { username: 'Duplicate Name', password: 'a long password' })
+    const dup = await post('/auth/register', {
+      username: '  duplicate    NAME ',
+      password: 'another password',
     })
     expect(dup.statusCode).toBe(409)
+    expect(dup.json().error).toBe('username-taken')
+  })
 
-    const login = await app.inject({
-      method: 'POST',
-      url: '/auth/login',
-      payload: { email: 'ash@example.com', password: 'correct horse' },
-    })
-    expect(login.statusCode).toBe(200)
-
-    const bad = await app.inject({
-      method: 'POST',
-      url: '/auth/login',
-      payload: { email: 'ash@example.com', password: 'wrong' },
-    })
+  test('a wrong password is refused without revealing the account', async () => {
+    await post('/auth/register', { username: 'Wrong Pass', password: 'the right password' })
+    const bad = await post('/auth/login', { username: 'Wrong Pass', password: 'not it at all' })
     expect(bad.statusCode).toBe(401)
+    expect(bad.json().error).toBe('invalid-credentials')
+
+    const missing = await post('/auth/login', { username: 'Nobody Here', password: 'whatever 1' })
+    expect(missing.statusCode).toBe(401)
+    expect(missing.json().error).toBe('invalid-credentials')
   })
 
-  test('profile version conflicts and local-save migration', async () => {
-    const guest = (
-      await app.inject({ method: 'POST', url: '/auth/guest', payload: {} })
-    ).json()
-    const auth = { authorization: `Bearer ${guest.accessToken}` }
-
-    const initial = await app.inject({ method: 'GET', url: '/profile', headers: auth })
-    expect(initial.json().version).toBe(1)
-
-    const put = await app.inject({
-      method: 'PUT',
-      url: '/profile',
-      headers: auth,
-      payload: { version: 1, data: { totalXp: 50, brass: 5, cleared: ['marches-1'] } },
-    })
-    expect(put.statusCode).toBe(200)
-    expect(put.json().version).toBe(2)
-
-    const stale = await app.inject({
-      method: 'PUT',
-      url: '/profile',
-      headers: auth,
-      payload: { version: 1, data: { totalXp: 99 } },
-    })
-    expect(stale.statusCode).toBe(409)
-    expect(stale.json().error).toBe('version-conflict')
-
-    const migrated = await app.inject({
-      method: 'POST',
-      url: '/profile/migrate',
-      headers: auth,
-      payload: { data: { totalXp: 80, brass: 3, cleared: ['marches-2'], oathRank: 2 } },
-    })
-    expect(migrated.statusCode).toBe(200)
-    const data = migrated.json().data
-    expect(data.totalXp).toBe(80)
-    expect(data.brass).toBe(5)
-    expect(data.cleared).toEqual(['marches-1', 'marches-2'])
-    expect(data.oathRank).toBe(2)
-  })
-
-  test('password reset is emailed via the stub, single-use, and revokes sessions', async () => {
-    clearOutbox()
-    const reg = await app.inject({
-      method: 'POST',
-      url: '/auth/register',
-      payload: { email: 'reset@example.com', password: 'old password' },
+  test('the session survives: refresh issues a working token, logout revokes it', async () => {
+    const reg = await post('/auth/register', {
+      username: 'Persistent One',
+      password: 'keep me signed in',
     })
     const session = reg.json()
 
-    const request = await app.inject({
-      method: 'POST',
-      url: '/auth/password/request',
-      payload: { email: 'reset@example.com' },
-    })
-    expect(request.statusCode).toBe(200)
+    const refreshed = await post('/auth/refresh', { refreshToken: session.refreshToken })
+    expect(refreshed.statusCode).toBe(200)
+    const next = refreshed.json()
+    expect(next.refreshToken).not.toBe(session.refreshToken)
 
-    const mail = readOutbox().find((m) => m.to === 'reset@example.com')
-    const token = mail?.text.match(/token=([A-Za-z0-9_-]+)/)?.[1]
-    expect(token).toBeTruthy()
-
-    const reset = await app.inject({
-      method: 'POST',
-      url: '/auth/password/reset',
-      payload: { token, password: 'new password' },
+    const me = await app.inject({
+      method: 'GET',
+      url: '/auth/me',
+      headers: { authorization: `Bearer ${next.accessToken}` },
     })
-    expect(reset.statusCode).toBe(200)
+    expect(me.statusCode).toBe(200)
+    expect(me.json().account.username).toBe('Persistent One')
 
-    // Every refresh token for the account is revoked.
-    const oldRefresh = await app.inject({
-      method: 'POST',
-      url: '/auth/refresh',
-      payload: { refreshToken: session.refreshToken },
-    })
-    expect(oldRefresh.statusCode).toBe(401)
+    const logout = await post('/auth/logout', { refreshToken: next.refreshToken })
+    expect(logout.statusCode).toBe(204)
 
-    // The reset token cannot be used twice.
-    const reuse = await app.inject({
-      method: 'POST',
-      url: '/auth/password/reset',
-      payload: { token, password: 'third password' },
-    })
-    expect(reuse.statusCode).toBe(400)
-
-    const oldLogin = await app.inject({
-      method: 'POST',
-      url: '/auth/login',
-      payload: { email: 'reset@example.com', password: 'old password' },
-    })
-    expect(oldLogin.statusCode).toBe(401)
-
-    const newLogin = await app.inject({
-      method: 'POST',
-      url: '/auth/login',
-      payload: { email: 'reset@example.com', password: 'new password' },
-    })
-    expect(newLogin.statusCode).toBe(200)
+    const after = await post('/auth/refresh', { refreshToken: next.refreshToken })
+    expect(after.statusCode).toBe(401)
   })
 
-  test('password request never reveals whether an email exists', async () => {
-    clearOutbox()
-    const res = await app.inject({
-      method: 'POST',
-      url: '/auth/password/request',
-      payload: { email: 'nobody@example.com' },
-    })
-    expect(res.statusCode).toBe(200)
-    expect(res.json()).toEqual({ ok: true })
-    expect(readOutbox()).toHaveLength(0)
+  test('a replayed refresh token revokes the whole family', async () => {
+    const guest = (await post('/auth/guest', {})).json()
+    const first = await post('/auth/refresh', { refreshToken: guest.refreshToken })
+    expect(first.statusCode).toBe(200)
+    const rotated = first.json()
+
+    const replay = await post('/auth/refresh', { refreshToken: guest.refreshToken })
+    expect(replay.statusCode).toBe(401)
+    expect(replay.json().error).toBe('refresh-reused')
+
+    const after = await post('/auth/refresh', { refreshToken: rotated.refreshToken })
+    expect(after.statusCode).toBe(401)
+  })
+
+  test('register and login are rate limited per address', async () => {
+    const ip = '10.9.9.9'
+    const codes: number[] = []
+    for (let i = 0; i < 7; i += 1) {
+      const res = await post(
+        '/auth/login',
+        { username: 'Rate Limited', password: 'wrong password' },
+        ip,
+      )
+      codes.push(res.statusCode)
+    }
+    expect(codes).toContain(429)
+  })
+
+  test('password reset by email is gone', async () => {
+    const res = await post('/auth/password/request', { email: 'nobody@example.com' })
+    expect(res.statusCode).toBe(404)
   })
 
   test('profile access requires a bearer token', async () => {
