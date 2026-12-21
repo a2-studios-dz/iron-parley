@@ -110,12 +110,14 @@ function strikeFor(state: any, side: 'p1' | 'p2'): { attackerCol: number; target
 
 async function main(): Promise<void> {
   console.log(`PvP proof against ${url}`)
-  const a = new Client('A', 'proof-a')
-  const b = new Client('B', 'proof-b')
+  // Unique keys per run: a reused key reconnects to the previous room.
+  const runId = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
+  const a = new Client('A', `proof-a-${runId}`)
+  const b = new Client('B', `proof-b-${runId}`)
   try {
     await Promise.all([a.open(), b.open()])
-    a.send({ type: 'hello', playerKey: 'proof-a', name: 'Proof A' })
-    b.send({ type: 'hello', playerKey: 'proof-b', name: 'Proof B' })
+    a.send({ type: 'hello', playerKey: a.playerKey, name: 'Proof A' })
+    b.send({ type: 'hello', playerKey: b.playerKey, name: 'Proof B' })
     await Promise.all([a.waitFor((m) => m.type === 'welcome', 'welcome A'), b.waitFor((m) => m.type === 'welcome', 'welcome B')])
 
     a.send({ type: 'create-room' })

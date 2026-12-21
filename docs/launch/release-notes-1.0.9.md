@@ -7,6 +7,18 @@ The first packaged release of the full game for Windows and Android.
 - `IronParley-1.0.9.apk` - Android 8.0+, landscape, sideload.
 - `SHA256SUMS.txt` - checksums for both.
 
+## How to play online (private room code)
+1. Install the exe on PC and/or the APK on Android. Both point at
+   `https://iron-parley-server.onrender.com` by default (change it in
+   **Settings > Duelling Server** if you host your own).
+2. Main menu > **Duel**.
+3. Player 1 picks a battlefield and presses **Create Private Room**: a
+   five-letter code appears (e.g. `Y4KPV`).
+4. Player 2 types that code into **Room Code** and presses **Join by Code**.
+5. Both draft a warband (five champions, 19-star cap).
+6. The server starts the battle; every strike is validated server-side.
+   The first connect may take ~50 s while the free backend cold-starts.
+
 ## In this release
 - **Full 5v5 tactical combat** - 39 champions, Direct Clash, Cross-Strike with
   Flank Cover, Exposed/Winded, Opening Parley, graves.
@@ -42,27 +54,15 @@ The first packaged release of the full game for Windows and Android.
   Without a managed database, online accounts, cloud saves and ranked history
   are unavailable; private-room PvP still works (see `docs/DEPLOY.md`).
 - Match state lives in server memory: a server restart ends a match in progress
-  (history already written stays in the database).
+  (match history is only kept when a database is configured).
 
 ## Verification
 `npx tsc --noEmit` clean, 12 web test files / 94 tests, 8 server test files /
 52 tests, production build, Windows packaging and Android release APK all
-passed. Details and checksums: `docs/qa/launch/README.md`.
+passed. The public backend answered `/health` 200 and a two-client
+private-room match ran end to end over
+`wss://iron-parley-server.onrender.com/ws`. Details and checksums:
+`docs/qa/launch/README.md`.
 
----
-
-## Publishing v1.0.9 (public downloads)
-
-The repository must be **public** so friends can download the installers from Releases. The secrets scan is clean; no keystore, `.env`, database or token is tracked.
-
-```powershell
-# one-time, after `gh auth login`
-gh repo create iron-parley --public --source . --push
-
-# tag and publish both installers plus checksums
-git tag v1.0.9
-git push origin v1.0.9
-gh release create v1.0.9 release/IronParley-1.0.9.exe release/IronParley-1.0.9.apk SHA256SUMS.txt --title "Iron Parley 1.0.9" --notes-file docs/launch/release-notes-1.0.9.md
-```
-
-Players then download `IronParley-1.0.9.exe` (desktop) or `IronParley-1.0.9.apk` (Android sideload) from the Releases page.
+Players download `IronParley-1.0.9.exe` (desktop) or `IronParley-1.0.9.apk`
+(Android sideload) from this Releases page.
