@@ -1,8 +1,11 @@
 import type { FastifyInstance } from 'fastify'
 import { PvpHub } from '../pvp/hub'
+import { dbAvailable } from '../db'
 
 export async function pvpRoutes(app: FastifyInstance): Promise<void> {
-  const hub = new PvpHub(app.db)
+  // Without a database the hub runs purely in memory: room codes, drafts and
+  // battles still work; blocks, ranked and history are skipped.
+  const hub = new PvpHub(dbAvailable() ? app.db : undefined)
 
   app.get('/pvp/status', async () => hub.stats())
 

@@ -21,8 +21,8 @@ The first packaged release of the full game for Windows and Android.
   **Settings > Duelling Server**. Offline PvE ignores it entirely.
 - **Cold-start honest** - the backend runs on a free Render instance that
   sleeps when idle: the first connect can take ~50 s, later ones are fast.
-  Until a managed database is attached, online accounts and cloud saves may
-  reset when the instance restarts.
+  Until a managed database is attached, online accounts, cloud saves and
+  ranked history are unavailable (private-room PvP still works).
 - **Offline-first** - every PvE mode works with no server; cloud save and PvP
   degrade silently with a short timeout.
 - **Android app** - Capacitor shell, landscape-locked, `com.ironparley.game`,
@@ -39,8 +39,8 @@ The first packaged release of the full game for Windows and Android.
   confirmation.
 - Online play needs the backend (`https://iron-parley-server.onrender.com`).
   The free instance sleeps when idle, so the first connect can take ~50 s.
-  Without a managed database attached, online accounts and cloud saves may
-  reset after a restart (see `docs/DEPLOY.md`).
+  Without a managed database, online accounts, cloud saves and ranked history
+  are unavailable; private-room PvP still works (see `docs/DEPLOY.md`).
 - Match state lives in server memory: a server restart ends a match in progress
   (history already written stays in the database).
 

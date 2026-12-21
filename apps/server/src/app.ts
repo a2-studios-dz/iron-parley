@@ -4,7 +4,7 @@ import rateLimit from '@fastify/rate-limit'
 import websocket from '@fastify/websocket'
 import helmet from '@fastify/helmet'
 import { ZodError } from 'zod'
-import { closeDb, getDb, type Queryable } from './db'
+import { closeDb, DbUnavailableError, lazyDb, type Queryable } from './db'
 import { AuthError } from './auth/service'
 import { authRoutes } from './routes/auth'
 import { profileRoutes } from './routes/profile'
@@ -49,7 +49,7 @@ export async function buildApp(opts: BuildAppOptions = {}): Promise<FastifyInsta
   await app.register(rateLimit, { global: false })
   await app.register(websocket)
 
-  app.decorate('db', opts.db ?? (await getDb()))
+  app.decorate('db', opts.db ?? lazyDb())
 
   app.get('/health', async () => ({
     ok: true,
@@ -83,6 +83,10 @@ export async function buildApp(opts: BuildAppOptions = {}): Promise<FastifyInsta
     }
     if (err instanceof LiveOpsError) {
       reply.code(err.statusCode).send({ error: err.code })
+      return
+    }
+    if (err instanceof DbUnavailableError) {
+      reply.code(503).send({ error: err.code, message: err.message })
       return
     }
     const status = (err as { statusCode?: number }).statusCode

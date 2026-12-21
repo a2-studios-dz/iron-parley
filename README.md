@@ -125,10 +125,10 @@ the build-time `VITE_BACKEND_URL`, then the dev-server default
 `http://<host>:8791`, then the public default
 `https://iron-parley-server.onrender.com`.
 
-> **Note:** the free backend has no managed database attached yet, so online
-> accounts and cloud saves can disappear when the instance restarts. PvP rooms
-> and offline progress are unaffected in the moment; add `DATABASE_URL` (see
-> [docs/DEPLOY.md](docs/DEPLOY.md)) for durable online data.
+> **Note:** the free backend runs without a managed database for now. Online
+> accounts, cloud saves and ranked history answer "database not configured"
+> until `DATABASE_URL` is set (see [docs/DEPLOY.md](docs/DEPLOY.md)). Private
+> room-code PvP and every offline mode work regardless.
 
 ## Layout
 

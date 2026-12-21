@@ -1,8 +1,9 @@
 # Render Blueprint for the Iron Parley API + PvP server (free plan).
 # The database is NOT provisioned here: use free Neon Postgres and paste its
 # connection string into DATABASE_URL (see docs/DEPLOY.md). Without it the
-# server falls back to embedded PGlite on the instance's ephemeral disk and
-# every deploy or restart loses data.
+# server runs database-less: private-room PvP works in memory, while accounts,
+# cloud saves and ranked history answer 503. Embedded PGlite is local-only,
+# because its WASM needs ~500 MiB and cannot fit a free 512 MiB instance.
 #
 # Free web services sleep after ~15 minutes idle and cold-start in 30-60 s on
 # the next request; the game stays playable offline meanwhile.
@@ -13,10 +14,10 @@ services:
     runtime: node
     plan: free
     region: frankfurt
-    # Backend only: the server runs TypeScript through tsx, so this compiles
-    # (type-checks) the server workspace instead of building the web client.
+    # Backend only: bundles the server to apps/server/dist/index.js with
+    # esbuild (no tsx at runtime) and type-checks it.
     buildCommand: npm ci --include=dev && npm --workspace @iron-parley/server run build
-    startCommand: npm run server:start
+    startCommand: node apps/server/dist/index.js
     healthCheckPath: /health
     autoDeploy: true
     envVars:

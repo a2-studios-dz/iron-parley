@@ -81,9 +81,11 @@ build-time default can be baked in with
 ## Database persistence story
 - With `DATABASE_URL` set, every account, ranked profile, match and gem ledger
   row lives in Neon. Render restarts, redeploys and sleeps do not touch it.
-- Without `DATABASE_URL`, the server uses embedded PGlite on the instance's
-  ephemeral disk: fine for a demo, but data is lost whenever Render restarts
-  or redeploys. Never rely on that for real players.
+- Without `DATABASE_URL`, production runs database-less: the embedded PGlite
+  fallback needs ~500 MiB of WASM memory and does not fit Render's free 512 MiB
+  instance (it OOM-killed the first deploy). Private-room PvP, drafts and
+  battles work in memory; accounts, cloud saves and ranked history answer
+  503 `db_unavailable`. PGlite remains the local-development database.
 - PvP match state is in memory only; a restart mid-match ends that match
   (players get the history that was written to the database).
 
