@@ -2,6 +2,16 @@
 
 ## 2026-12-21
 
+### 1.3.1 - Sign in / Sign up is visible on the phone
+- **The account entry is now on the main menu.** A high-contrast SIGN IN / SIGN UP button sits in the top bar next to a clear Guest state, in English and French, at every window size including phone landscape (2400x1080, 915x412, 800x360). Signed in, the same bar shows the username, the public `name#1234` ID, Friends and Sign out.
+- **Root cause fixed, not duplicated.** The only auth UI used to live at the bottom of Settings > Cloud Save, and the 780x690 Settings panel clips its content with no scroll on short screens, so on a phone it was unreachable. Settings now scrolls and Cloud Save is the first block in its column.
+- **Duelling Table and Friends.** The lobby carries the same account entry; the Friends view's signed-out state shows SIGN IN / SIGN UP instead of a dead-end sentence, and Friends opens directly from the menu when signed in.
+- **Localized.** The account dialog, cloud-save status and friends prompt have EN/FR strings; the dialog scrolls internally with 44px+ controls at every tested size.
+- **Persistence caveat.** Accounts are still stored in SQLite on Render's ephemeral filesystem until `DATABASE_URL` points at durable Postgres: a deploy or restart can wipe them.
+- Version 1.3.1 everywhere (`package.json` is the single source); Android `versionName 1.3.1`, `versionCode 13100`.
+
+## 2026-12-21
+
 ### 1.3.0 - Accounts, friends and a bigger table
 - **Accounts by username and password only.** No email, phone or social login. Usernames are trimmed, inner whitespace collapsed and unique case-insensitively; each account also has a public `name#1234` ID. Passwords are hashed with Node scrypt (per-user salt, timing-safe compare), sessions stay hashed at rest with an expiry, and logout revokes them. Auth and friend endpoints are rate limited.
 - **Friends.** Add by username or full ID, accept/decline incoming requests, remove friends, online presence from the WebSocket heartbeat, and duel invites that are stored server-side with a five-minute TTL so they survive backgrounding.

@@ -1,0 +1,367 @@
+{
+  "generatedAt": "2026-12-21T21:15:01.859Z",
+  "base": "http://localhost:5173",
+  "backend": "https://iron-parley-server.onrender.com",
+  "throwawayUsername": "QA Parley mxxrx17n",
+  "viewports": [
+    {
+      "w": 2400,
+      "h": 1080,
+      "label": "2400x1080",
+      "screens": [
+        {
+          "id": "menu-guest",
+          "file": "docs/qa/v1.3.1/menu-guest-2400x1080.png",
+          "stage": {
+            "viewport": {
+              "w": 2400,
+              "h": 1080
+            },
+            "stage": {
+              "x": 0,
+              "y": 0,
+              "w": 2400,
+              "h": 1080
+            },
+            "scale": 1.4286,
+            "design": {
+              "w": 1680,
+              "h": 756
+            },
+            "stageFillsViewport": true
+          },
+          "entry": {
+            "entryState": "guest",
+            "label": "Sign in / Sign up",
+            "screenRect": {
+              "x": 211.4,
+              "y": 57.1,
+              "w": 362,
+              "h": 57.1,
+              "bottom": 114.3,
+              "right": 573.4
+            },
+            "viewport": {
+              "w": 2400,
+              "h": 1080
+            },
+            "insideViewport": true,
+            "centerHitTest": true,
+            "overlapsChapterStandard": false,
+            "overlapsLedger": false
+          },
+          "passed": true
+        },
+        {
+          "id": "auth-dialog",
+          "file": "docs/qa/v1.3.1/auth-dialog-2400x1080.png",
+          "measure": {
+            "dialog": {
+              "x": 771.4,
+              "y": 222.9,
+              "w": 857.1,
+              "h": 634.1,
+              "bottom": 857.1
+            },
+            "viewport": {
+              "w": 2400,
+              "h": 1080
+            },
+            "dialogInsideViewport": true,
+            "usernameField": {
+              "h": 62.9,
+              "visible": true
+            },
+            "passwordField": {
+              "h": 62.9,
+              "visible": true
+            },
+            "submitButton": {
+              "h": 62.9,
+              "visible": true
+            },
+            "dialogScrolls": false
+          },
+          "passed": true
+        },
+        {
+          "id": "friends-signed-out",
+          "file": "docs/qa/v1.3.1/friends-signed-out-2400x1080.png",
+          "entry": {
+            "entryState": "guest",
+            "label": "Sign in / Sign up",
+            "screenRect": {
+              "x": 1090.4,
+              "y": 275.7,
+              "w": 362,
+              "h": 57.1,
+              "bottom": 332.9,
+              "right": 1452.4
+            },
+            "viewport": {
+              "w": 2400,
+              "h": 1080
+            },
+            "insideViewport": true,
+            "centerHitTest": true,
+            "overlapsChapterStandard": null,
+            "overlapsLedger": null
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "w": 915,
+      "h": 412,
+      "label": "915x412",
+      "screens": [
+        {
+          "id": "menu-guest",
+          "file": "docs/qa/v1.3.1/menu-guest-915x412.png",
+          "stage": {
+            "viewport": {
+              "w": 915,
+              "h": 412
+            },
+            "stage": {
+              "x": 0,
+              "y": 0,
+              "w": 914.99,
+              "h": 412
+            },
+            "scale": 0.545,
+            "design": {
+              "w": 1678.98,
+              "h": 756
+            },
+            "stageFillsViewport": true
+          },
+          "entry": {
+            "entryState": "guest",
+            "label": "Sign in / Sign up",
+            "screenRect": {
+              "x": 78,
+              "y": 8.7,
+              "w": 162.2,
+              "h": 52.3,
+              "bottom": 61,
+              "right": 240.3
+            },
+            "viewport": {
+              "w": 915,
+              "h": 412
+            },
+            "insideViewport": true,
+            "centerHitTest": true,
+            "overlapsChapterStandard": false,
+            "overlapsLedger": false
+          },
+          "passed": true
+        },
+        {
+          "id": "auth-dialog",
+          "file": "docs/qa/v1.3.1/auth-dialog-915x412.png",
+          "measure": {
+            "dialog": {
+              "x": 294,
+              "y": 34.5,
+              "w": 327,
+              "h": 343,
+              "bottom": 377.5
+            },
+            "viewport": {
+              "w": 915,
+              "h": 412
+            },
+            "dialogInsideViewport": true,
+            "usernameField": {
+              "h": 52.3,
+              "visible": true
+            },
+            "passwordField": {
+              "h": 52.3,
+              "visible": true
+            },
+            "submitButton": {
+              "h": 52.3,
+              "visible": true
+            },
+            "dialogScrolls": false
+          },
+          "passed": true
+        },
+        {
+          "id": "friends-signed-out",
+          "file": "docs/qa/v1.3.1/friends-signed-out-915x412.png",
+          "entry": {
+            "entryState": "guest",
+            "label": "Sign in / Sign up",
+            "screenRect": {
+              "x": 406.7,
+              "y": 105.2,
+              "w": 162.2,
+              "h": 52.3,
+              "bottom": 157.5,
+              "right": 568.9
+            },
+            "viewport": {
+              "w": 915,
+              "h": 412
+            },
+            "insideViewport": true,
+            "centerHitTest": true,
+            "overlapsChapterStandard": null,
+            "overlapsLedger": null
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "w": 800,
+      "h": 360,
+      "label": "800x360",
+      "screens": [
+        {
+          "id": "menu-guest",
+          "file": "docs/qa/v1.3.1/menu-guest-800x360.png",
+          "stage": {
+            "viewport": {
+              "w": 800,
+              "h": 360
+            },
+            "stage": {
+              "x": 0,
+              "y": 0,
+              "w": 800,
+              "h": 360
+            },
+            "scale": 0.4762,
+            "design": {
+              "w": 1680,
+              "h": 756
+            },
+            "stageFillsViewport": true
+          },
+          "entry": {
+            "entryState": "guest",
+            "label": "Sign in / Sign up",
+            "screenRect": {
+              "x": 68.2,
+              "y": 7.6,
+              "w": 141.8,
+              "h": 45.7,
+              "bottom": 53.3,
+              "right": 209.9
+            },
+            "viewport": {
+              "w": 800,
+              "h": 360
+            },
+            "insideViewport": true,
+            "centerHitTest": true,
+            "overlapsChapterStandard": false,
+            "overlapsLedger": false
+          },
+          "passed": true
+        },
+        {
+          "id": "auth-dialog",
+          "file": "docs/qa/v1.3.1/auth-dialog-800x360.png",
+          "measure": {
+            "dialog": {
+              "x": 257.1,
+              "y": 30.1,
+              "w": 285.7,
+              "h": 299.7,
+              "bottom": 329.9
+            },
+            "viewport": {
+              "w": 800,
+              "h": 360
+            },
+            "dialogInsideViewport": true,
+            "usernameField": {
+              "h": 45.7,
+              "visible": true
+            },
+            "passwordField": {
+              "h": 45.7,
+              "visible": true
+            },
+            "submitButton": {
+              "h": 45.7,
+              "visible": true
+            },
+            "dialogScrolls": false
+          },
+          "passed": true
+        },
+        {
+          "id": "friends-signed-out",
+          "file": "docs/qa/v1.3.1/friends-signed-out-800x360.png",
+          "entry": {
+            "entryState": "guest",
+            "label": "Sign in / Sign up",
+            "screenRect": {
+              "x": 355.6,
+              "y": 91.9,
+              "w": 141.8,
+              "h": 45.7,
+              "bottom": 137.6,
+              "right": 497.3
+            },
+            "viewport": {
+              "w": 800,
+              "h": 360
+            },
+            "insideViewport": true,
+            "centerHitTest": true,
+            "overlapsChapterStandard": null,
+            "overlapsLedger": null
+          },
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "uiFlow": {
+    "steps": [
+      {
+        "id": "signup-through-ui",
+        "state": "registered",
+        "displayName": "QA Parley mxxrx17n",
+        "publicId": "qa-parley-mxxrx17n#6150",
+        "publicIdShown": true,
+        "signOutShown": true,
+        "friendsShown": true,
+        "passed": true
+      },
+      {
+        "id": "signout-through-ui",
+        "passed": true
+      },
+      {
+        "id": "signin-through-ui",
+        "passed": true
+      },
+      {
+        "id": "friends-opens-from-menu",
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "ownerCheck": {
+    "status": 200,
+    "error": null,
+    "friend": {
+      "displayName": "Aymen aouni",
+      "publicId": "aymen-aouni#9161"
+    },
+    "exists": true,
+    "note": "39/39 unlocks cannot be read without owner credentials and were not checked; no owner login was attempted."
+  },
+  "allPassed": true
+}

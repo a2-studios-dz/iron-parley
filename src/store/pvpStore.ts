@@ -120,6 +120,9 @@ interface PvpState {
   queue: () => void
   queueRanked: () => void
   leave: () => void
+  friendsRequested: boolean
+  requestFriends: () => void
+  clearFriendsRequest: () => void
   submitDraft: (entries: DraftEntry[]) => void
   parley: (choice: 'swap' | 'guarded', opts: { colA?: number; colB?: number; col?: number }) => void
   strike: (attackerCol: number, targetCol: number) => void
@@ -160,6 +163,7 @@ const INITIAL = {
   message: 'Not connected',
   opponentGraceMs: null,
   queued: false,
+  friendsRequested: false,
 }
 
 export const usePvpStore = create<PvpState>((set, get) => ({
@@ -225,6 +229,8 @@ export const usePvpStore = create<PvpState>((set, get) => ({
     saveRoomResume(null)
     set({ status: 'idle', roomCode: null, players: [], you: null, state: null })
   },
+  requestFriends: () => set({ friendsRequested: true }),
+  clearFriendsRequest: () => set({ friendsRequested: false }),
   submitDraft: (entries) =>
     get().send({
       type: 'draft',

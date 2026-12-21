@@ -17,6 +17,7 @@ import { CHAMPION_DEFS } from '../data/champions'
 import { championUnlock } from '../data/unlocks'
 import { AI_DIFFICULTIES } from '../engine/aiOpponent'
 import { CardArt } from '../components/CardArt'
+import { AuthEntry } from '../components/AuthEntry'
 import { CloudSavePanel } from '../components/CloudSavePanel'
 import { CurrencyBar } from '../components/CurrencyBar'
 import { CosmeticBanner } from '../components/CosmeticBanner'
@@ -283,6 +284,11 @@ export function MainMenu() {
         </div>
       )}
       <h1 className="sr-only">Iron Parley — Tactical Card War</h1>
+
+      {/* Account entry: guest, sign in or signed in, always in the top bar. */}
+      <div className="menu-auth">
+        <AuthEntry />
+      </div>
 
       {/* Persistent currency bar */}
       <div className="absolute right-[96px] top-[20px] z-30">
@@ -974,7 +980,7 @@ function ModalShell({
         initial={{ opacity: 0, y: 16, scale: 0.975 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-        style={{ width, height }}
+        style={{ width, height, maxWidth: 'calc(100% - 24px)', maxHeight: 'calc(100% - 24px)' }}
         className="relative flex flex-col overflow-hidden rounded-sm border border-[#9a7d3a]/45 bg-[linear-gradient(180deg,#13161c_0%,#0b0d12_55%,#080a0e_100%)] shadow-[0_30px_90px_rgba(0,0,0,0.85),0_0_0_1px_rgba(0,0,0,0.6)]"
         role="dialog"
         aria-modal="true"
@@ -1410,7 +1416,7 @@ function SettingsModal({ onClose, onCredits }: { onClose: () => void; onCredits:
         subtitle={t('settings.subtitle')}
         onClose={onClose}
       />
-      <div className="relative z-10 grid flex-1 grid-cols-[1fr_1fr] gap-7 px-7 py-6">
+      <div className="iron-scroll relative z-10 grid min-h-0 flex-1 grid-cols-[1fr_1fr] gap-7 overflow-y-auto px-7 py-6">
         <div>
           <h3 className="mb-4 text-left font-display text-[calc(0.6875rem*var(--text-scale))] font-bold uppercase tracking-[0.28em] text-[#c9a45a]">
             {t('settings.soundMix')}
@@ -1577,6 +1583,9 @@ function SettingsModal({ onClose, onCredits }: { onClose: () => void; onCredits:
         </div>
 
         <div className="border-l border-[#333a46]/60 pl-7">
+          <div className="mb-4">
+            <CloudSavePanel />
+          </div>
           <h3 className="mb-4 text-left font-display text-[calc(0.6875rem*var(--text-scale))] font-bold uppercase tracking-[0.28em] text-[#c9a45a]">
             {t('settings.quickRules')}
           </h3>
@@ -1642,10 +1651,6 @@ function SettingsModal({ onClose, onCredits }: { onClose: () => void; onCredits:
 
           <div className="mt-3">
             <ServerUrlField />
-          </div>
-
-          <div className="mt-3">
-            <CloudSavePanel />
           </div>
         </div>
       </div>

@@ -47,6 +47,27 @@
     display: none;
   }
 
+  /* Account entry sits in the main-menu top bar at every size. */
+  .menu-auth {
+    position: absolute;
+    left: 24px;
+    top: 20px;
+    z-index: 35;
+    display: flex;
+  }
+  .auth-chip {
+    min-height: 40px;
+  }
+  .auth-action {
+    min-height: 40px;
+  }
+  .auth-field {
+    height: 44px;
+  }
+  .auth-submit {
+    min-height: 44px;
+  }
+
   /* Phones held in landscape: the 16:9 stage is scaled far down, so the
      type scale is raised to keep labels legible. Layout boxes stay fixed. */
   @media (orientation: landscape) and (max-width: 1000px) {
@@ -146,6 +167,27 @@
     }
     .ledger-icon-actions {
       display: none !important;
+    }
+
+    /* The account entry takes the top-left corner with a full 96-stage-px
+       target (45.7 screen px at 800×360). The chapter standard moves below it
+       and the command ledger keeps its place, so nothing is clipped. */
+    .menu-auth {
+      left: 16px;
+      top: 8px;
+    }
+    .menu-auth .auth-action {
+      min-height: 96px !important;
+    }
+    .menu-auth .auth-chip {
+      min-height: 96px !important;
+    }
+    .chapter-standard {
+      top: 116px !important;
+      height: 164px !important;
+    }
+    .auth-field {
+      min-height: 96px !important;
     }
 
     /* Battle HUD navigation collapses into two icon targets in one row. */

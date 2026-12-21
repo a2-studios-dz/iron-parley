@@ -18,9 +18,11 @@ import { useFriendsStore } from '../store/friendsStore'
 import { championUnlock } from '../data/unlocks'
 import { ARENA_ORDER, ARENA_STYLES, ArenaBackdrop, arenaName } from '../components/ArenaBackdrop'
 import { useIsMobile } from '../hooks/useIsMobile'
+import { useT } from '../i18n/useT'
 import { shareRoomCode } from '../lib/roomShare'
 import { soundEngine } from '../audio/soundEngine'
 import { CardArt } from '../components/CardArt'
+import { AuthEntry } from '../components/AuthEntry'
 import { ChampionCard } from '../components/ChampionCard'
 import { CosmeticBanner, CosmeticCardBack } from '../components/CosmeticBanner'
 import { CurrencyBar } from '../components/CurrencyBar'
@@ -163,6 +165,7 @@ const BIG_CHOICE =
   'group relative flex min-h-[148px] flex-col justify-between gap-3 overflow-hidden rounded-sm border border-[#9a7d3a]/35 bg-[linear-gradient(160deg,#12151c_0%,#080b10_70%)] p-5 text-left transition-colors hover:border-[#c9a45a]/75'
 
 function Lobby() {
+  const t = useT()
   const status = usePvpStore((s) => s.status)
   const roomCode = usePvpStore((s) => s.roomCode)
   const players = usePvpStore((s) => s.players)
@@ -181,6 +184,15 @@ function Lobby() {
   const signedIn = account?.kind === 'registered'
 
   const [view, setView] = useState<LobbyView>('home')
+  const friendsRequested = usePvpStore((s) => s.friendsRequested)
+  const clearFriendsRequest = usePvpStore((s) => s.clearFriendsRequest)
+
+  useEffect(() => {
+    if (!friendsRequested) return
+    setView('friends')
+    clearFriendsRequest()
+  }, [friendsRequested, clearFriendsRequest])
+
   const [code, setCode] = useState('')
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'shared' | 'failed'>('idle')
   const [mutator, setMutator] = useState<{ name: string; text: string } | null>(null)
@@ -374,6 +386,14 @@ function Lobby() {
         )}
       </div>
 
+      {/* Account entry stays on the table itself: guest, sign in or signed in.
+          The friends view carries its own entry, so it is not repeated there. */}
+      {view !== 'friends' && (
+        <div className="mt-2" data-lobby-auth="">
+          <AuthEntry variant="banner" />
+        </div>
+      )}
+
       {invites.length > 0 && (
         <div className="mt-2 rounded-sm border border-[#c9a45a]/55 bg-[#1a1408]/90 px-3 py-2">
           {invites.map((invite) => (
@@ -557,9 +577,12 @@ function Lobby() {
       {view === 'friends' && (
         <div className="mt-2 rounded-sm border border-[#333a46]/50 bg-[#070a0f]/85 p-4">
           {!signedIn ? (
-            <p className="py-8 text-center text-[13px] text-[#b6b2c0]">
-              Sign in with a username from Settings to add friends.
-            </p>
+            <div className="py-4 text-center" data-friends-signed-out="">
+              <p className="text-[13px] text-[#b6b2c0]">{t('auth.friendsNeedAccount')}</p>
+              <div className="mt-3 flex justify-center">
+                <AuthEntry variant="banner" showFriends={false} />
+              </div>
+            </div>
           ) : (
             <>
               <div className="flex gap-2">
