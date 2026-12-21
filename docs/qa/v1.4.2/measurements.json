@@ -1,0 +1,452 @@
+{
+  "generatedAt": "2026-12-21T23:38:39.850Z",
+  "base": "http://localhost:5173",
+  "note": "Real viewport emulation over CDP (Emulation.setDeviceMetricsOverride). The PvP opponent is the server-labeled Gilded Bot. No physical phone is claimed.",
+  "viewports": [
+    {
+      "view": {
+        "w": 2400,
+        "h": 1080,
+        "label": "2400x1080"
+      },
+      "campaign": {
+        "viewport": {
+          "w": 2400,
+          "h": 1080
+        },
+        "stageScale": 1.4286,
+        "designW": 1680,
+        "designH": 756,
+        "cardCount": 10,
+        "firstCard": {
+          "x": 521.43,
+          "y": 182.86,
+          "w": 214.29,
+          "h": 282.86
+        },
+        "cardSizes": [
+          "214.29x282.86"
+        ],
+        "cellP1Col0": {
+          "x": 521.43,
+          "y": 611.43,
+          "w": 214.29,
+          "h": 285.71
+        },
+        "cellP2Col0": {
+          "x": 521.43,
+          "y": 182.86,
+          "w": 214.29,
+          "h": 285.71
+        }
+      },
+      "pvp": {
+        "picked": [
+          "Pick Ash-Road Watchman",
+          "Pick Ossuary Hound",
+          "Pick Khorvath, Chain-Binder",
+          "Pick Sister Hollow-Tooth",
+          "Pick Solvane, Eclipse Bell"
+        ],
+        "measured": {
+          "viewport": {
+            "w": 2400,
+            "h": 1080
+          },
+          "stageScale": 1.4286,
+          "designW": 1680,
+          "designH": 756,
+          "cardCount": 10,
+          "firstCard": {
+            "x": 521.43,
+            "y": 182.86,
+            "w": 214.29,
+            "h": 282.86
+          },
+          "cardSizes": [
+            "214.29x282.86"
+          ],
+          "cellP1Col0": {
+            "x": 521.43,
+            "y": 611.43,
+            "w": 214.29,
+            "h": 285.71
+          },
+          "cellP2Col0": {
+            "x": 521.43,
+            "y": 182.86,
+            "w": 214.29,
+            "h": 285.71
+          }
+        },
+        "battle": {
+          "myTurn": true,
+          "turn": "1",
+          "clocks": "You 9:58\nFoe 10:00",
+          "status": "YOUR MOVE\n\nPick one of your champions on the bottom row, then a foe to strike.",
+          "opponent": "GILDED BOT · SWORN AI",
+          "hasEmoteButtons": true,
+          "hasConcede": true,
+          "hasPreview": true
+        },
+        "afterPreview": {
+          "myTurn": true,
+          "turn": "5",
+          "clocks": "You 9:56\nFoe 9:58",
+          "status": "YOUR MOVE\n\nPick one of your champions on the bottom row, then a foe to strike.",
+          "opponent": "GILDED BOT · SWORN AI",
+          "hasEmoteButtons": true,
+          "hasConcede": true,
+          "hasPreview": true
+        },
+        "emoteShown": true,
+        "previews": [
+          {
+            "attacker": "ash-road-watchman",
+            "attackerCol": 0,
+            "target": "−4",
+            "targetId": "river-oarsman",
+            "targetCol": 0,
+            "previewDamage": 4,
+            "badgeDamage": 4,
+            "eventDamage": 4,
+            "eventText": "Ash-Road Watchman clashes with River-Oarsman for 4 damage.",
+            "hpBefore": 11,
+            "hpAfterPreview": 7,
+            "domHpAfter": 7,
+            "domAppliedHpChange": 4,
+            "exact": true
+          },
+          {
+            "attacker": "ossuary-hound",
+            "attackerCol": 1,
+            "target": "EXPOSED",
+            "targetId": "river-oarsman",
+            "targetCol": 0,
+            "previewDamage": 6,
+            "badgeDamage": 6,
+            "eventDamage": 6,
+            "eventText": "Ossuary Hound strikes River-Oarsman for 6 damage.",
+            "hpBefore": 7,
+            "hpAfterPreview": 1,
+            "domHpAfter": 1,
+            "domAppliedHpChange": 6,
+            "exact": true
+          }
+        ],
+        "conceded": true
+      },
+      "cardDelta": {
+        "w": 0,
+        "h": 0
+      },
+      "cell0Delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "layoutOk": true,
+      "previewsOk": true,
+      "featuresOk": true,
+      "passed": true
+    },
+    {
+      "view": {
+        "w": 915,
+        "h": 412,
+        "label": "915x412"
+      },
+      "campaign": {
+        "viewport": {
+          "w": 915,
+          "h": 412
+        },
+        "stageScale": 0.545,
+        "designW": 1678.98,
+        "designH": 756,
+        "cardCount": 10,
+        "firstCard": {
+          "x": 198.63,
+          "y": 69.76,
+          "w": 81.75,
+          "h": 107.9
+        },
+        "cardSizes": [
+          "81.75x107.9"
+        ],
+        "cellP1Col0": {
+          "x": 198.63,
+          "y": 233.25,
+          "w": 81.75,
+          "h": 108.99
+        },
+        "cellP2Col0": {
+          "x": 198.63,
+          "y": 69.76,
+          "w": 81.75,
+          "h": 108.99
+        }
+      },
+      "pvp": {
+        "picked": [
+          "Pick Ash-Road Watchman",
+          "Pick Ossuary Hound",
+          "Pick Khorvath, Chain-Binder",
+          "Pick Sister Hollow-Tooth",
+          "Pick Solvane, Eclipse Bell"
+        ],
+        "measured": {
+          "viewport": {
+            "w": 915,
+            "h": 412
+          },
+          "stageScale": 0.545,
+          "designW": 1678.98,
+          "designH": 756,
+          "cardCount": 10,
+          "firstCard": {
+            "x": 198.63,
+            "y": 69.76,
+            "w": 81.75,
+            "h": 107.9
+          },
+          "cardSizes": [
+            "81.75x107.9"
+          ],
+          "cellP1Col0": {
+            "x": 198.63,
+            "y": 233.25,
+            "w": 81.75,
+            "h": 108.99
+          },
+          "cellP2Col0": {
+            "x": 198.63,
+            "y": 69.76,
+            "w": 81.75,
+            "h": 108.99
+          }
+        },
+        "battle": {
+          "myTurn": true,
+          "turn": "1",
+          "clocks": "You 9:58\nFoe 10:00",
+          "status": "YOUR MOVE\n\nPick one of your champions on the bottom row, then a foe to strike.",
+          "opponent": "GILDED BOT · SWORN AI",
+          "hasEmoteButtons": true,
+          "hasConcede": true,
+          "hasPreview": true
+        },
+        "afterPreview": {
+          "myTurn": true,
+          "turn": "5",
+          "clocks": "You 9:57\nFoe 9:58",
+          "status": "YOUR MOVE\n\nPick one of your champions on the bottom row, then a foe to strike.",
+          "opponent": "GILDED BOT · SWORN AI",
+          "hasEmoteButtons": true,
+          "hasConcede": true,
+          "hasPreview": true
+        },
+        "emoteShown": true,
+        "previews": [
+          {
+            "attacker": "ash-road-watchman",
+            "attackerCol": 0,
+            "target": "−4",
+            "targetId": "ash-road-watchman",
+            "targetCol": 0,
+            "previewDamage": 4,
+            "badgeDamage": 4,
+            "eventDamage": 4,
+            "eventText": "Ash-Road Watchman clashes with Ash-Road Watchman for 4 damage.",
+            "hpBefore": 14,
+            "hpAfterPreview": 10,
+            "domHpAfter": 10,
+            "domAppliedHpChange": 4,
+            "exact": true
+          },
+          {
+            "attacker": "ossuary-hound",
+            "attackerCol": 1,
+            "target": "−4",
+            "targetId": "ash-road-watchman",
+            "targetCol": 0,
+            "previewDamage": 4,
+            "badgeDamage": 4,
+            "eventDamage": 4,
+            "eventText": "Ossuary Hound strikes Ash-Road Watchman for 4 damage.",
+            "hpBefore": 10,
+            "hpAfterPreview": 6,
+            "domHpAfter": 6,
+            "domAppliedHpChange": 4,
+            "exact": true
+          }
+        ],
+        "conceded": true
+      },
+      "cardDelta": {
+        "w": 0,
+        "h": 0
+      },
+      "cell0Delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "layoutOk": true,
+      "previewsOk": true,
+      "featuresOk": true,
+      "passed": true
+    },
+    {
+      "view": {
+        "w": 800,
+        "h": 360,
+        "label": "800x360"
+      },
+      "campaign": {
+        "viewport": {
+          "w": 800,
+          "h": 360
+        },
+        "stageScale": 0.4762,
+        "designW": 1680,
+        "designH": 756,
+        "cardCount": 10,
+        "firstCard": {
+          "x": 173.81,
+          "y": 60.95,
+          "w": 71.43,
+          "h": 94.29
+        },
+        "cardSizes": [
+          "71.43x94.29"
+        ],
+        "cellP1Col0": {
+          "x": 173.81,
+          "y": 203.81,
+          "w": 71.43,
+          "h": 95.24
+        },
+        "cellP2Col0": {
+          "x": 173.81,
+          "y": 60.95,
+          "w": 71.43,
+          "h": 95.24
+        }
+      },
+      "pvp": {
+        "picked": [
+          "Pick Ash-Road Watchman",
+          "Pick Ossuary Hound",
+          "Pick Khorvath, Chain-Binder",
+          "Pick Sister Hollow-Tooth",
+          "Pick Solvane, Eclipse Bell"
+        ],
+        "measured": {
+          "viewport": {
+            "w": 800,
+            "h": 360
+          },
+          "stageScale": 0.4762,
+          "designW": 1680,
+          "designH": 756,
+          "cardCount": 10,
+          "firstCard": {
+            "x": 173.81,
+            "y": 60.95,
+            "w": 71.43,
+            "h": 94.29
+          },
+          "cardSizes": [
+            "71.43x94.29"
+          ],
+          "cellP1Col0": {
+            "x": 173.81,
+            "y": 203.81,
+            "w": 71.43,
+            "h": 95.24
+          },
+          "cellP2Col0": {
+            "x": 173.81,
+            "y": 60.95,
+            "w": 71.43,
+            "h": 95.24
+          }
+        },
+        "battle": {
+          "myTurn": true,
+          "turn": "1",
+          "clocks": "You 9:58\nFoe 10:00",
+          "status": "YOUR MOVE\n\nPick one of your champions on the bottom row, then a foe to strike.",
+          "opponent": "GILDED BOT · SWORN AI",
+          "hasEmoteButtons": true,
+          "hasConcede": true,
+          "hasPreview": true
+        },
+        "afterPreview": {
+          "myTurn": true,
+          "turn": "5",
+          "clocks": "You 9:57\nFoe 9:58",
+          "status": "YOUR MOVE\n\nPick one of your champions on the bottom row, then a foe to strike.",
+          "opponent": "GILDED BOT · SWORN AI",
+          "hasEmoteButtons": true,
+          "hasConcede": true,
+          "hasPreview": true
+        },
+        "emoteShown": true,
+        "previews": [
+          {
+            "attacker": "ash-road-watchman",
+            "attackerCol": 0,
+            "target": "−4",
+            "targetId": "pavise-shield-maid",
+            "targetCol": 0,
+            "previewDamage": 4,
+            "badgeDamage": 4,
+            "eventDamage": 4,
+            "eventText": "Ash-Road Watchman clashes with Pavise Shield-Maid for 4 damage.",
+            "hpBefore": 15,
+            "hpAfterPreview": 11,
+            "domHpAfter": 11,
+            "domAppliedHpChange": 4,
+            "exact": true
+          },
+          {
+            "attacker": "ossuary-hound",
+            "attackerCol": 1,
+            "target": "−4",
+            "targetId": "pavise-shield-maid",
+            "targetCol": 0,
+            "previewDamage": 4,
+            "badgeDamage": 4,
+            "eventDamage": 4,
+            "eventText": "Ossuary Hound strikes Pavise Shield-Maid for 4 damage.",
+            "hpBefore": 11,
+            "hpAfterPreview": 7,
+            "domHpAfter": 7,
+            "domAppliedHpChange": 4,
+            "exact": true
+          }
+        ],
+        "conceded": true
+      },
+      "cardDelta": {
+        "w": 0,
+        "h": 0
+      },
+      "cell0Delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "layoutOk": true,
+      "previewsOk": true,
+      "featuresOk": true,
+      "passed": true
+    }
+  ],
+  "allPassed": true
+}

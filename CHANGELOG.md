@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-22
+
+### 1.4.2 - PvP duels on the same 16:9 war table as campaign battles
+- **Root cause.** The PvP battle was a separate responsive panel: a 720px-wide column with five stacked rows and 84/108px cards, so on a phone it read as a portrait list instead of the campaign war table.
+- **Shared layout, not a copy.** `src/components/BattleTable.tsx` now owns the board geometry (150x200 cards on the Stage column centres), the top/bottom HUD frame, the column stack, grave/empty markers and warband meters. Campaign `BattleBoard` and PvP `BattlePhase` both render through it, so card size is identical by construction.
+- **All PvP features stay in the new layout.** Chess clocks, opponent info, exact damage preview, emotes (buttons and feed), Opening Parley, reconnect grace banner, room-code copy, concede with confirmation, ranked tier, mutator, cosmetics and leave. Lobby friends/invites are unchanged.
+- **Measured, not eyeballed.** At 2400x1080, 915x412 and 800x360 the campaign and PvP cards measure exactly the same (214.29x282.86, 81.75x107.9, 71.43x94.29) with a 0.00px delta; the board cells match to 0.00px. A live bot duel proved the previewed damage and HP-after equal the server's applied HP change.
+- Version 1.4.2 everywhere (`package.json` is the single source); Android `versionName 1.4.2`, `versionCode 14200`.
+
 ## 2026-12-21
 
 ### 1.4.1 - Reserved names are first-come, no secret

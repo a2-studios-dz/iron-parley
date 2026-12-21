@@ -1,2 +1,2 @@
-678d912761b039b8a8a23ef2c4becdbc515b5b2dba9b566f0ae021c340f36bda  IronParley-1.4.1.exe
-8ee0e1aa0a4864b5fa429c5ee2105cbc4ce9051631a4d3e0928a1fc8b94f3e1c  IronParley-1.4.1.apk
+3cb9939cce1bd1cd3e5c41c9d5d4faa9670e7805d1cde6a78fd369ec6655fe5e  IronParley-1.4.2.exe
+dd3f5e4760debcb2537c6823cc581b8fdf790940155d2ba4661c321fd48c8372  IronParley-1.4.2.apk

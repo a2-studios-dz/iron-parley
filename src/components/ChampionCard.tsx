@@ -83,6 +83,10 @@ export function ChampionCard({
       whileTap={champ.alive ? { scale: 0.985 } : undefined}
       transition={{ type: 'spring', stiffness: 420, damping: 26, mass: 0.7 }}
       style={{ width, transformPerspective: 900 }}
+      data-champion-card=""
+      data-champ-id={champ.id}
+      data-champ-hp={champ.hp}
+      data-champ-col={champ.col}
       className="relative shrink-0 select-none"
     >
       {/* Striker marker */}

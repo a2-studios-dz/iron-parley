@@ -23,9 +23,20 @@ import { shareRoomCode } from '../lib/roomShare'
 import { soundEngine } from '../audio/soundEngine'
 import { CardArt } from '../components/CardArt'
 import { AuthEntry } from '../components/AuthEntry'
-import { ChampionCard } from '../components/ChampionCard'
 import { CosmeticBanner, CosmeticCardBack } from '../components/CosmeticBanner'
 import { CurrencyBar } from '../components/CurrencyBar'
+import { CARD_W } from '../components/Stage'
+import {
+  BATTLE_BOTTOM_HUD,
+  BATTLE_COLS,
+  BATTLE_TOP_HUD,
+  BattleTableBackdrop,
+  ColumnStack,
+  EmptySlotMarker,
+  GraveMarker,
+  WarbandMeter,
+  battleCellStyle,
+} from '../components/BattleTable'
 import {
   ArrowLeftIcon,
   CheckIcon,
@@ -35,7 +46,7 @@ import {
   CrownIcon,
   DoorIcon,
   LockIcon,
-  ShieldIcon,
+  ScrollIcon,
   SkullIcon,
   SparkIcon,
   StarIcon,
@@ -80,6 +91,9 @@ export function PvpScreen() {
   }, [])
 
   return (
+    status === 'battle' ? (
+      <BattlePhase />
+    ) : (
     <div className="relative h-full w-full select-none overflow-hidden bg-[#05070a]">
       <ArenaBackdrop arena={arena} />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,rgba(11,14,21,0.62)_0%,rgba(4,6,10,0.92)_100%)]" />
@@ -94,7 +108,7 @@ export function PvpScreen() {
           type="button"
           onClick={() => {
             soundEngine.play('uiBack')
-            if (status === 'waiting' || status === 'drafting' || status === 'battle') leave()
+            if (status === 'waiting' || status === 'drafting') leave()
             setScreen('MAIN_MENU')
           }}
           className={`flex h-[32px] items-center gap-1.5 rounded-sm border border-[#9a7d3a]/30 bg-[#0c0f14]/75 font-display font-bold uppercase tracking-[0.16em] text-[#c9c2b0] transition-colors hover:border-[#c9a45a]/70 hover:text-[#f6e3a8] ${
@@ -146,12 +160,12 @@ export function PvpScreen() {
         <div className="mx-auto w-full max-w-[1120px]">
           {(status === 'idle' || status === 'offline' || status === 'waiting') && <Lobby />}
           {status === 'drafting' && <DraftPhase />}
-          {status === 'battle' && <BattlePhase />}
           {status === 'ended' && <ResultsPhase />}
           <p className="mt-3 text-center font-serif text-[12px] italic text-[#8f8d9c]">{message}</p>
         </div>
       </div>
     </div>
+    )
   )
 }
 
@@ -914,189 +928,289 @@ function BattlePhase() {
   const sendEmote = usePvpStore((s) => s.emote)
   const mutator = usePvpStore((s) => s.mutator)
   const cosmetics = usePvpStore((s) => s.cosmetics)
-  const isMobile = useIsMobile()
+  const roomCode = usePvpStore((s) => s.roomCode)
+  const arena = usePvpStore((s) => s.arena)
+  const ranked = usePvpStore((s) => s.ranked)
+  const rank = usePvpStore((s) => s.rank)
+  const opponentGraceMs = usePvpStore((s) => s.opponentGraceMs)
+  const connected = usePvpStore((s) => s.connected)
+  const playerName = usePvpStore((s) => s.name)
+  const leave = usePvpStore((s) => s.leave)
+  const setScreen = useGameStore((s) => s.setScreen)
   const [selectedCol, setSelectedCol] = useState<number | null>(null)
+  const [hoveredCol, setHoveredCol] = useState<number | null>(null)
   const [concedeArmed, setConcedeArmed] = useState(false)
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'shared' | 'failed'>('idle')
 
   if (!state || !you) return null
   const mySide = you
-  const foeSide = you === 'p1' ? 'p2' : 'p1'
+  const foeSide: 'p1' | 'p2' = you === 'p1' ? 'p2' : 'p1'
   const myTurn = state.activePlayer === mySide
-  const cardWidth = isMobile ? 84 : 108
-
   const attacker =
     selectedCol !== null ? state[mySide].find((c) => c.col === selectedCol && c.alive) : undefined
-
   const previewFor = (col: number) =>
     selectedCol !== null && myTurn ? computeAttackPreview(state, selectedCol, col) : null
 
+  const myHp = state[mySide].reduce((sum, c) => sum + Math.max(0, c.hp), 0)
+  const foeHp = state[foeSide].reduce((sum, c) => sum + Math.max(0, c.hp), 0)
+  const myMaxHp = state[mySide].reduce((sum, c) => sum + c.maxHp, 0) || 1
+  const foeMaxHp = state[foeSide].reduce((sum, c) => sum + c.maxHp, 0) || 1
+
+  const hoveredFoe =
+    hoveredCol !== null ? state[foeSide].find((c) => c.col === hoveredCol && c.alive) : undefined
+  const hoveredPreview = hoveredFoe ? previewFor(hoveredCol as number) : null
+  const hoverIsDirect = hoveredCol !== null && selectedCol === hoveredCol
+
+  const headline = attacker
+    ? `${attacker.name} Strikes`
+    : myTurn
+      ? 'Your Move'
+      : 'The Opponent Moves'
+  let subline = myTurn
+    ? 'Pick one of your champions on the bottom row, then a foe to strike.'
+    : 'Await the opponent’s strike. The clocks are running.'
+  let subTone: 'normal' | 'gold' | 'lethal' | 'warn' = 'normal'
+  if (hoveredFoe && hoveredPreview?.valid) {
+    subline = `${hoverIsDirect ? 'Direct Clash' : 'Cross-Strike'} · ${hoveredPreview.damage} damage · ${hoveredFoe.name} ${hoveredFoe.hp} → ${hoveredPreview.targetHpAfter} HP${hoveredPreview.targetDies ? ' · LETHAL' : ''}${hoveredPreview.guardedHit ? ' · Guarded halves it' : ''}`
+    subTone = hoveredPreview.targetDies ? 'lethal' : 'gold'
+  } else if (attacker) {
+    subline = 'Hover a foe to preview the exact damage, then click to strike.'
+    subTone = 'gold'
+  } else if (!myTurn) {
+    subTone = 'warn'
+  }
+
+  const copyCode = async () => {
+    if (!roomCode) return
+    const outcome = await shareRoomCode(roomCode)
+    setCopyState(outcome === 'shared' ? 'shared' : outcome === 'copied' ? 'copied' : 'failed')
+    window.setTimeout(() => setCopyState('idle'), 2400)
+  }
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.2 }}
-      className={`${PANEL} relative mx-auto mt-3 w-full max-w-[720px] p-4 battle-ltr`}
+    <div
+      data-pvp-war-table=""
+      data-pvp-turn={myTurn ? 'you' : 'foe'}
+      data-pvp-card-width={CARD_W}
+      className="battle-ltr relative h-full w-full select-none overflow-hidden bg-[#05070a]"
     >
-      <div className="pointer-events-none absolute right-3 top-2 z-20 flex flex-col items-end gap-1">
+      <BattleTableBackdrop arena={arena} />
+
+      {/* Incoming emotes float over the table, as in the old layout. */}
+      <div className="pointer-events-none absolute right-5 top-[76px] z-30 flex flex-col items-end gap-1">
         {emotes.map((e) => (
           <motion.span
             key={e.id}
             initial={{ opacity: 0, y: -6, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            className="rounded-sm border border-[#c9a45a]/50 bg-[#0b0d12]/95 px-2 py-1 font-serif text-[11px] text-[#e6cf8b] shadow-[0_6px_16px_rgba(0,0,0,0.6)]"
+            className="rounded-sm border border-[#c9a45a]/50 bg-[#0b0d12]/95 px-2 py-1 font-serif text-[calc(0.6875rem*var(--text-scale))] text-[#e6cf8b] shadow-[0_6px_16px_rgba(0,0,0,0.6)]"
           >
             {e.from === you ? 'You' : e.name}: {emoteLabel(e.emote)}
           </motion.span>
         ))}
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.18em] text-[#c9a45a]">
-          <CrownIcon size={13} /> vs {opponent ?? 'Opponent'}
-        </span>
-        <span className="flex items-center gap-3 font-mono text-[11px]">
-          <span className="flex items-center gap-1.5 text-[#9fd0a8]">
-            <ClockIcon size={11} /> You {formatClock(clock?.[mySide])}
-          </span>
-          <span className="flex items-center gap-1 text-[#ffb59e]">
-            <ClockIcon size={11} /> Foe {formatClock(clock?.[foeSide])}
-          </span>
-          <CosmeticBanner size={10} />
-          <CosmeticCardBack size={9} />
-        </span>
-        <span
-          className={`rounded-sm border px-2 py-[2px] font-display text-[9px] font-bold uppercase tracking-[0.16em] ${
-            myTurn
-              ? 'border-[#c9a45a]/60 bg-[#1d180d] text-[#f0dca0]'
-              : 'border-[#c94a32]/50 bg-[#1a0805] text-[#ffb59e]'
-          }`}
-        >
-          {myTurn ? 'Your Turn' : 'Their Turn'}
-        </span>
-      </div>
 
-      {mutator && (
-        <p className="mt-1.5 rounded-sm border border-[#9a7d3a]/25 bg-[#14110a]/70 px-2 py-1 text-center font-serif text-[11px] italic text-[#c9a45a]">
-          Weekly mutator · {mutator.name}: {mutator.text}
-        </p>
-      )}
+      {/* Top HUD: same frame as the campaign battle. */}
+      <div className={BATTLE_TOP_HUD}>
+        <WarbandMeter
+          side="enemy"
+          title={
+            <span className="flex items-center gap-1.5" data-pvp-opponent="">
+              {opponent ?? 'Opponent'}
+              {ranked && <CrownIcon size={10} className="text-[#e6cf8b]" />}
+            </span>
+          }
+          hp={foeHp}
+          maxHp={foeMaxHp}
+          team={state[foeSide]}
+        />
 
-      <div className="mt-2 space-y-1.5">        {[0, 1, 2, 3, 4].map((col) => {
-          const foe = state[foeSide].find((c) => c.col === col && c.alive)
-          const mine = state[mySide].find((c) => c.col === col && c.alive)
-          const preview = foe ? previewFor(col) : null
-          return (
-            <div
-              key={col}
-              className="flex items-center justify-center gap-3 rounded-sm border border-[#9a7d3a]/18 bg-[#070a0f]/70 px-2 py-1.5"
-            >
-              <span className="w-3 text-center font-mono text-[9px] text-[#6f7280]">{col + 1}</span>
-              <div className="flex-1">
-                {foe ? (
-                  <button
-                    type="button"
-                    aria-label={`Enemy ${foe.name} column ${col + 1}`}
-                    onClick={() => {
-                      if (selectedCol === null || !myTurn) return
-                      strike(selectedCol, col)
-                      setSelectedCol(null)
-                    }}
-                    className="block w-full"
-                  >
-                    <ChampionCard
-                      champ={foe}
-                      owner={foeSide}
-                      width={cardWidth}
-                      cosmeticFrame={cosmetics.opponent.frame}
-                      previewDamage={preview?.valid ? preview.damage : undefined}
-                      previewLethal={preview?.valid ? preview.targetDies : false}
-                      previewGuarded={preview?.valid ? preview.guardedHit : false}
-                    />
-                  </button>
-                ) : (
-                  <div className="flex h-[100px] items-center justify-center rounded-sm border border-dashed border-[#3d4450]/40 text-[#4b505c]">
-                    <SkullIcon size={14} />
-                  </div>
-                )}
-              </div>
-              <span className="h-14 w-px bg-gradient-to-b from-transparent via-[#9a7d3a]/25 to-transparent" />
-              <div className="flex-1">
-                {mine ? (
-                  <button
-                    type="button"
-                    aria-label={`Your ${mine.name} column ${col + 1}`}
-                    onClick={() => {
-                      if (!myTurn) return
-                      if (selectedCol === col) setSelectedCol(null)
-                      else if (!mine.winded) setSelectedCol(col)
-                    }}
-                    className={`block w-full rounded-sm ${
-                      selectedCol === col ? 'ring-2 ring-[#e6cf8b] ring-offset-2 ring-offset-[#070a0f]' : ''
-                    }`}
-                  >
-                    <ChampionCard
-                      champ={mine}
-                      owner={mySide}
-                      width={cardWidth}
-                      selected={selectedCol === col}
-                      showStriker={false}
-                      cosmeticFrame={cosmetics.you.frame}
-                      targetable={myTurn}
-                    />
-                  </button>
-                ) : (
-                  <div className="flex h-[100px] items-center justify-center rounded-sm border border-dashed border-[#3d4450]/40 text-[#4b505c]">
-                    <ShieldIcon size={14} />
-                  </div>
-                )}
-              </div>
-            </div>
-          )
-        })}
-      </div>
-
-      <div className="mt-2 rounded-sm border border-[#9a7d3a]/20 bg-[#0a0d12]/70 px-3 py-2 text-center">
-        <p className="flex items-center justify-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.1em] text-[#f0dca0]">
-          {attacker ? <SwordsIcon size={12} /> : <CrossStrikeIcon size={12} />}
-          {attacker
-            ? `${attacker.name} · choose a target`
-            : myTurn
-              ? 'Choose a champion to strike'
-              : 'The Gilded Crown is acting…'}
-        </p>
-        {lastEvent && (
-          <p className="mt-1 truncate font-serif text-[11.5px] italic text-[#8f8d9c]">
-            {lastEvent.text}
-          </p>
-        )}
-      </div>
-
-      <div className="mt-2 flex flex-wrap items-center justify-center gap-1.5">
-        <span className="font-display text-[8.5px] font-bold uppercase tracking-[0.16em] text-[#6f7280]">
-          Emotes
-        </span>
-        {EMOTES.map((e) => {
-          const equipped = cosmetics.you.emote === `emote-${e.id}`
-          return (
-            <button
-              key={e.id}
-              type="button"
-              onClick={() => sendEmote(e.id)}
-              onMouseEnter={() => soundEngine.play('uiHover')}
-              className={`h-[26px] rounded-sm border px-2 font-display text-[9px] font-bold uppercase tracking-[0.08em] transition-colors ${
-                equipped
-                  ? 'border-[#c9a45a]/70 bg-[#1d180d] text-[#f0dca0]'
-                  : 'border-[#9a7d3a]/30 bg-[#0c0f14]/80 text-[#c9c2b0] hover:border-[#c9a45a]/60 hover:text-[#f6e3a8]'
+        <div className="flex justify-center">
+          <div className="flex items-center gap-2.5 rounded-sm border border-[#9a7d3a]/45 bg-[#080a0f]/86 px-4 py-[7px] shadow-[0_8px_20px_rgba(0,0,0,0.5)] backdrop-blur-[2px]">
+            <span className="font-display text-[calc(0.6563rem*var(--text-scale))] font-bold uppercase tracking-[0.26em] text-[#a39b84]">
+              Turn
+            </span>
+            <span className="font-display text-[calc(1.0625rem*var(--text-scale))] font-bold leading-none text-[#f3ead2]">
+              {state.turn}
+            </span>
+            <span className="h-4 w-px bg-[#9a7d3a]/35" />
+            <span
+              className={`flex items-center gap-1.5 font-display text-[calc(0.6875rem*var(--text-scale))] font-bold uppercase tracking-[0.2em] ${
+                myTurn ? 'text-[#f0dca0]' : 'text-[#ff9f84]'
               }`}
             >
-              {e.label}
-            </button>
-          )
-        })}
+              <span
+                className={`h-[6px] w-[6px] rounded-full ${
+                  myTurn
+                    ? 'bg-[#e6cf8b] shadow-[0_0_8px_rgba(230,207,139,0.9)]'
+                    : 'animate-pulse bg-[#c94a32] shadow-[0_0_8px_rgba(201,74,50,0.9)]'
+                }`}
+              />
+              {myTurn ? 'Your Turn' : 'Their Turn'}
+            </span>
+            <span className="h-4 w-px bg-[#9a7d3a]/35" />
+            <span className="flex items-center gap-2 font-mono text-[calc(0.6875rem*var(--text-scale))] font-bold" data-pvp-clocks="">
+              <span className="flex items-center gap-1 text-[#9fd0a8]">
+                <ClockIcon size={11} /> You {formatClock(clock?.[mySide])}
+              </span>
+              <span className="flex items-center gap-1 text-[#ffb59e]">
+                <ClockIcon size={11} /> Foe {formatClock(clock?.[foeSide])}
+              </span>
+            </span>
+            {mutator && (
+              <>
+                <span className="h-4 w-px bg-[#9a7d3a]/35" />
+                <span
+                  title={mutator.text}
+                  className="flex items-center gap-1 font-display text-[calc(0.5938rem*var(--text-scale))] font-bold uppercase tracking-[0.16em] text-[#c9a45a]"
+                >
+                  <SparkIcon size={9} /> {mutator.name}
+                </span>
+              </>
+            )}
+          </div>
+        </div>
+
+        <WarbandMeter
+          side="player"
+          title={
+            <span className="flex items-center gap-1.5">
+              {playerName}
+              <CosmeticBanner size={10} />
+              <CosmeticCardBack size={9} />
+            </span>
+          }
+          hp={myHp}
+          maxHp={myMaxHp}
+          team={state[mySide]}
+        />
       </div>
 
+      {/* The five columns, same coordinates and card size as the campaign. */}
+      {BATTLE_COLS.map((col) => {
+        const foe = state[foeSide].find((c) => c.col === col && c.alive)
+        const foeFallen = state[foeSide].find((c) => c.col === col && !c.alive) ?? null
+        const foeGrave = state.graves.some((g) => g.owner === foeSide && g.col === col)
+        const mine = state[mySide].find((c) => c.col === col && c.alive)
+        const myFallen = state[mySide].find((c) => c.col === col && !c.alive) ?? null
+        const myGrave = state.graves.some((g) => g.owner === mySide && g.col === col)
+        const preview = foe ? previewFor(col) : null
+        const targetable = Boolean(myTurn && selectedCol !== null && foe)
+        const hovered = hoveredCol === col && targetable
+        return (
+          <div key={col} className="contents">
+            <div
+              role="button"
+              tabIndex={targetable ? 0 : -1}
+              aria-label={
+                foe
+                  ? `${targetable ? 'Strike' : 'Enemy'} ${foe.name} — column ${col + 1}`
+                  : `Enemy column ${col + 1} — no living champion`
+              }
+              aria-disabled={!targetable}
+              data-side="p2"
+              data-col={col}
+              data-preview-damage={preview?.valid ? preview.damage : undefined}
+              data-preview-hp-after={preview?.valid ? preview.targetHpAfter : undefined}
+              data-target-hp={foe?.hp}
+              className={`absolute z-10 outline-none ${targetable ? 'cursor-crosshair' : ''}`}
+              style={battleCellStyle(col, 'p2')}
+              onClick={() => {
+                if (!targetable) return
+                strike(selectedCol as number, col)
+                setSelectedCol(null)
+              }}
+              onKeyDown={(e) => {
+                if (!targetable) return
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  strike(selectedCol as number, col)
+                  setSelectedCol(null)
+                }
+              }}
+              onMouseEnter={() => setHoveredCol(col)}
+              onMouseLeave={() => setHoveredCol((c) => (c === col ? null : c))}
+            >
+              {foe ? (
+                <ColumnStack
+                  owner="p2"
+                  living={[foe]}
+                  selected={false}
+                  targetable={targetable}
+                  hovered={hovered}
+                  previewDamage={preview?.valid ? preview.damage : undefined}
+                  previewLethal={preview?.valid ? preview.targetDies : false}
+                  previewGuarded={preview?.valid ? preview.guardedHit : false}
+                  cosmeticFrame={cosmetics.opponent.frame}
+                />
+              ) : foeGrave || foeFallen ? (
+                <GraveMarker name={foeFallen?.name} />
+              ) : (
+                <EmptySlotMarker />
+              )}
+            </div>
+
+            <div
+              role="button"
+              tabIndex={mine && myTurn ? 0 : -1}
+              aria-label={
+                mine
+                  ? `${selectedCol === col ? 'Selected striker' : 'Select'} ${mine.name}${mine.winded ? ' (Winded)' : ''} — column ${col + 1}`
+                  : `Your column ${col + 1} — no living champion`
+              }
+              aria-pressed={selectedCol === col}
+              aria-disabled={!myTurn}
+              data-side="p1"
+              data-col={col}
+              className={`absolute z-10 outline-none ${mine && myTurn ? 'cursor-pointer' : ''}`}
+              style={battleCellStyle(col, 'p1')}
+              onClick={() => {
+                if (!myTurn || !mine) return
+                if (selectedCol === col) setSelectedCol(null)
+                else if (!mine.winded) setSelectedCol(col)
+              }}
+              onKeyDown={(e) => {
+                if (!myTurn || !mine) return
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  if (selectedCol === col) setSelectedCol(null)
+                  else if (!mine.winded) setSelectedCol(col)
+                }
+              }}
+            >
+              {mine ? (
+                <ColumnStack
+                  owner="p1"
+                  living={[mine]}
+                  selected={selectedCol === col}
+                  targetable={myTurn}
+                  hovered={false}
+                  cosmeticFrame={cosmetics.you.frame}
+                />
+              ) : myGrave || myFallen ? (
+                <GraveMarker name={myFallen?.name} />
+              ) : (
+                <EmptySlotMarker />
+              )}
+            </div>
+          </div>
+        )
+      })}
+
+      {/* Reconnect grace over the central band. */}
+      {opponentGraceMs !== null && (
+        <div className="pointer-events-none absolute inset-x-0 top-[352px] z-[35] flex justify-center">
+          <div className="flex items-center gap-2 border-y border-[#c94a32]/45 bg-[#140706]/85 px-8 py-1.5 font-display text-[calc(0.6875rem*var(--text-scale))] font-bold uppercase tracking-[0.2em] text-[#ffb59e]">
+            <span className="h-[6px] w-[6px] animate-pulse rounded-full bg-[#c94a32]" />
+            Opponent disconnected · grace {formatClock(opponentGraceMs)}
+          </div>
+        </div>
+      )}
+
+      {/* Opening Parley prompt. */}
       {state.parleyAvailable && !state.parleyUsed && myTurn && (
-        <div className="mt-2 rounded-sm border border-[#c9a45a]/35 bg-[#14110a]/75 px-3 py-2">
-          <p className="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#e6cf8b]">
+        <div className="absolute bottom-[124px] left-1/2 z-30 w-[470px] -translate-x-1/2 rounded-sm border border-[#c9a45a]/45 bg-[#14110a]/95 px-4 py-2.5 text-center shadow-[0_18px_44px_rgba(0,0,0,0.75)]">
+          <p className="font-display text-[calc(0.625rem*var(--text-scale))] font-bold uppercase tracking-[0.22em] text-[#e6cf8b]">
             Opening Parley
           </p>
           <div className="mt-1.5 flex gap-2">
@@ -1106,7 +1220,7 @@ function BattlePhase() {
                 const allies = state[mySide].filter((c) => c.alive).sort((a, b) => a.hp - b.hp)
                 if (allies[0]) parley('guarded', { col: allies[0].col })
               }}
-              className="h-[30px] flex-1 rounded-sm border border-[#9a7d3a]/45 bg-[#0e1015] font-display text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#d4c49a] hover:border-[#c9a45a]/70"
+              className="h-[32px] flex-1 rounded-sm border border-[#9a7d3a]/45 bg-[#0e1015] font-display text-[calc(0.5625rem*var(--text-scale))] font-bold uppercase tracking-[0.12em] text-[#d4c49a] hover:border-[#c9a45a]/70"
             >
               Guard lowest-HP ally
             </button>
@@ -1116,7 +1230,7 @@ function BattlePhase() {
                 const allies = state[mySide].filter((c) => c.alive).sort((a, b) => a.hp - b.hp)
                 if (allies[0] && allies[1]) parley('swap', { colA: allies[0].col, colB: allies[1].col })
               }}
-              className="h-[30px] flex-1 rounded-sm border border-[#9a7d3a]/45 bg-[#0e1015] font-display text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#d4c49a] hover:border-[#c9a45a]/70"
+              className="h-[32px] flex-1 rounded-sm border border-[#9a7d3a]/45 bg-[#0e1015] font-display text-[calc(0.5625rem*var(--text-scale))] font-bold uppercase tracking-[0.12em] text-[#d4c49a] hover:border-[#c9a45a]/70"
             >
               Swap two weakest
             </button>
@@ -1124,28 +1238,164 @@ function BattlePhase() {
         </div>
       )}
 
-      <div className="mt-2 flex justify-center">
-        <button
-          type="button"
-          onClick={() => {
-            if (!concedeArmed) {
-              setConcedeArmed(true)
-              return
-            }
-            soundEngine.play('cardDeselect')
-            concede()
-            setConcedeArmed(false)
-          }}
-          className={`h-[28px] rounded-sm border px-4 font-display text-[9px] font-bold uppercase tracking-[0.14em] ${
-            concedeArmed
-              ? 'border-[#c94a32]/70 bg-[#220b07] text-[#ffb59e]'
-              : 'border-[#333a46]/60 bg-[#0b0d12] text-[#6f7280] hover:text-[#e0a292]'
-          }`}
+      {/* Bottom HUD: dispatch · exact preview · emotes and concede. */}
+      <div className={BATTLE_BOTTOM_HUD}>
+        <div className="flex w-[452px] shrink-0 flex-col rounded-sm border border-[#9a7d3a]/25 bg-[#06080d]/88 px-3.5 py-2 text-left shadow-[0_10px_26px_rgba(0,0,0,0.45)] backdrop-blur-[2px]">
+          <div className="flex shrink-0 items-center gap-2">
+            <ScrollIcon size={12} className="text-[#c9a45a]" />
+            <span className="font-display text-[calc(0.6563rem*var(--text-scale))] font-bold uppercase tracking-[0.26em] text-[#c9a45a]">
+              Duel Dispatch
+            </span>
+            {roomCode && (
+              <span className="ml-auto flex items-center gap-1.5">
+                <span className="font-mono text-[calc(0.6563rem*var(--text-scale))] tracking-[0.14em] text-[#8f8d9c]">
+                  {roomCode}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void copyCode()}
+                  className="h-[20px] rounded-sm border border-[#9a7d3a]/40 px-1.5 font-display text-[calc(0.5rem*var(--text-scale))] font-bold uppercase tracking-[0.1em] text-[#d4c49a] hover:border-[#c9a45a]/70"
+                >
+                  {copyState === 'copied' ? 'Copied' : copyState === 'shared' ? 'Shared' : copyState === 'failed' ? 'Failed' : 'Copy'}
+                </button>
+              </span>
+            )}
+          </div>
+          <div className="iron-scroll mt-1 flex-1 space-y-[3px] overflow-y-auto pr-1.5">
+            {lastEvent ? (
+              <p data-pvp-event={lastEvent.text} className="text-[calc(0.75rem*var(--text-scale))] leading-[1.4] text-[#e9e3d3]">
+                <SwordsIcon size={10} className="mr-1.5 inline text-[#c9a45a]" />
+                {lastEvent.text}
+              </p>
+            ) : (
+              <p className="text-[calc(0.75rem*var(--text-scale))] italic text-[#8f8d9c]">
+                Awaiting the first blow…
+              </p>
+            )}
+            {emotes.map((e) => (
+              <p key={`log-${e.id}`} className="text-[calc(0.6875rem*var(--text-scale))] text-[#c9a45a]">
+                {e.from === you ? 'You' : e.name} · {emoteLabel(e.emote)}
+              </p>
+            ))}
+            {mutator && (
+              <p className="text-[calc(0.6875rem*var(--text-scale))] italic text-[#8f8a7a]">
+                Mutator · {mutator.name}: {mutator.text}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div
+          aria-live="polite"
+          aria-atomic="true"
+          data-pvp-status=""
+          className="flex min-w-0 flex-1 flex-col items-center justify-center rounded-sm border border-[#9a7d3a]/25 bg-[#06080d]/84 px-5 py-2 text-center shadow-[0_10px_26px_rgba(0,0,0,0.45)] backdrop-blur-[2px]"
         >
-          {concedeArmed ? 'Confirm Concede' : 'Concede'}
-        </button>
+          <div
+            className={`flex items-center gap-2 font-display text-[calc(0.75rem*var(--text-scale))] font-bold uppercase tracking-[0.26em] ${
+              subTone === 'lethal'
+                ? 'text-[#ff9c84]'
+                : subTone === 'warn'
+                  ? 'text-[#e2c078]'
+                  : 'text-[#f0dca0]'
+            }`}
+          >
+            <SwordsIcon size={14} />
+            {headline}
+            {!myTurn && (
+              <span
+                aria-hidden="true"
+                className="ml-1 inline-block h-[10px] w-[10px] animate-spin rounded-full border-[1.5px] border-[#ffb39c]/25 border-t-[#ffb39c]"
+              />
+            )}
+          </div>
+          <p
+            className={`mt-1.5 max-w-[560px] text-[calc(0.8438rem*var(--text-scale))] leading-snug ${
+              subTone === 'lethal'
+                ? 'text-[#ffc4b3]'
+                : subTone === 'warn'
+                  ? 'text-[#ecd7a8]'
+                  : subTone === 'gold'
+                    ? 'text-[#f0e4c8]'
+                    : 'text-[#c2bfcb]'
+            }`}
+          >
+            {subline}
+          </p>
+        </div>
+
+        <div className="flex w-[400px] shrink-0 flex-col justify-center gap-1.5 rounded-sm border border-[#9a7d3a]/25 bg-[#06080d]/84 px-3 shadow-[0_10px_26px_rgba(0,0,0,0.45)] backdrop-blur-[2px]">
+          <div className="flex items-center gap-1.5">
+            <span className="mr-0.5 font-display text-[calc(0.5rem*var(--text-scale))] font-bold uppercase tracking-[0.16em] text-[#6f7280]">
+              Emotes
+            </span>
+            {EMOTES.map((e) => {
+              const equipped = cosmetics.you.emote === `emote-${e.id}`
+              return (
+                <button
+                  key={e.id}
+                  type="button"
+                  onClick={() => sendEmote(e.id)}
+                  onMouseEnter={() => soundEngine.play('uiHover')}
+                  className={`h-[26px] flex-1 rounded-sm border font-display text-[calc(0.5rem*var(--text-scale))] font-bold uppercase tracking-[0.08em] transition-colors ${
+                    equipped
+                      ? 'border-[#c9a45a]/70 bg-[#1d180d] text-[#f0dca0]'
+                      : 'border-[#9a7d3a]/30 bg-[#0c0f14]/80 text-[#c9c2b0] hover:border-[#c9a45a]/60 hover:text-[#f6e3a8]'
+                  }`}
+                >
+                  {e.label}
+                </button>
+              )
+            })}
+          </div>
+          <div className="flex items-center gap-1.5">
+            <span className="flex items-center gap-1 font-display text-[calc(0.5rem*var(--text-scale))] font-bold uppercase tracking-[0.12em]">
+              <span className={`h-[6px] w-[6px] rounded-full ${connected ? 'bg-[#7fc18b]' : 'bg-[#c94a32]'}`} />
+              <span className={connected ? 'text-[#9fd0a8]' : 'text-[#ffb59e]'}>
+                {connected ? 'Linked' : 'Offline'}
+              </span>
+            </span>
+            {rank && ranked && (
+              <span className="truncate font-mono text-[calc(0.5rem*var(--text-scale))] text-[#e6cf8b]">
+                {rank.tierName} · {rank.rating}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                if (!concedeArmed) {
+                  setConcedeArmed(true)
+                  return
+                }
+                soundEngine.play('cardDeselect')
+                concede()
+                setConcedeArmed(false)
+              }}
+              onBlur={() => setConcedeArmed(false)}
+              className={`ml-auto h-[26px] rounded-sm border px-3 font-display text-[calc(0.5rem*var(--text-scale))] font-bold uppercase tracking-[0.14em] ${
+                concedeArmed
+                  ? 'border-[#c94a32]/70 bg-[#220b07] text-[#ffb59e]'
+                  : 'border-[#333a46]/60 bg-[#0b0d12] text-[#6f7280] hover:text-[#e0a292]'
+              }`}
+            >
+              {concedeArmed ? 'Confirm Concede' : 'Concede'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.play('uiBack')
+                leave()
+                setScreen('MAIN_MENU')
+              }}
+              aria-label="Leave the duel"
+              className="flex h-[26px] w-[26px] items-center justify-center rounded-sm border border-[#333a46]/60 bg-[#0b0d12] text-[#8f8d9c] hover:text-[#e6d9b0]"
+            >
+              <DoorIcon size={12} />
+            </button>
+          </div>
+        </div>
       </div>
-    </motion.div>
+    </div>
   )
 }
 

@@ -28,20 +28,20 @@ Grab the latest files from the **Releases** page of this repository:
 
 | Platform | File | Notes |
 | --- | --- | --- |
-| Windows 10/11 x64 | `IronParley-1.4.1.exe` | Portable, no install, ~120.5 MiB |
-| Android 8.0+ | `IronParley-1.4.1.apk` | Sideload, landscape-locked, signed release build |
+| Windows 10/11 x64 | `IronParley-1.4.2.exe` | Portable, no install, ~120.5 MiB |
+| Android 8.0+ | `IronParley-1.4.2.apk` | Sideload, landscape-locked, signed release build |
 | Any | `SHA256SUMS.txt` | Verify your download with `certutil -hashfile <file> SHA256` |
 
 ### Windows
 
-1. Download `IronParley-1.4.1.exe`.
+1. Download `IronParley-1.4.2.exe`.
 2. SmartScreen may warn because the build is not code-signed with a paid
    certificate: click **More info > Run anyway**.
 3. Double-click to play. Nothing is installed; delete the file to remove it.
 
 ### Android (sideload)
 
-1. Download `IronParley-1.4.1.apk` on the phone (or copy it over).
+1. Download `IronParley-1.4.2.apk` on the phone (or copy it over).
 2. Allow installs from your browser/file manager:
    **Settings > Apps > Special access > Install unknown apps**.
 3. Tap the APK > **Install**. Play Protect may say the developer is unknown:
@@ -49,7 +49,7 @@ Grab the latest files from the **Releases** page of this repository:
 4. Open **Iron Parley**. The app is landscape-locked and asks you to rotate if
    you hold the phone upright.
 
-The APK is `com.ironparley.game`, versionName `1.4.1`, signed with the
+The APK is `com.ironparley.game`, versionName `1.4.2`, signed with the
 project's local release key (not a Play Store upload).
 
 ## Playing online (private room code)
@@ -158,7 +158,7 @@ docs/                  Deploy guide, QA evidence, launch copy
 
 ---
 
-## Publishing v1.4.1 (public downloads)
+## Publishing v1.4.2 (public downloads)
 
 The repository must be **public** so friends can download the installers from Releases. The secrets scan is clean; no keystore, `.env`, database or token is tracked.
 
@@ -167,9 +167,9 @@ The repository must be **public** so friends can download the installers from Re
 gh repo create iron-parley --public --source . --push
 
 # tag and publish both installers plus checksums
-git tag v1.4.1
-git push origin v1.4.1
-gh release create v1.4.1 release/IronParley-1.4.1.exe release/IronParley-1.4.1.apk SHA256SUMS.txt --title "Iron Parley 1.4.1" --notes-file docs/launch/release-notes-1.4.1.md
+git tag v1.4.2
+git push origin v1.4.2
+gh release create v1.4.2 release/IronParley-1.4.2.exe release/IronParley-1.4.2.apk SHA256SUMS.txt --title "Iron Parley 1.4.2" --notes-file docs/launch/release-notes-1.4.2.md
 ```
 
-Players then download `IronParley-1.4.1.exe` (desktop) or `IronParley-1.4.1.apk` (Android sideload) from the Releases page.
+Players then download `IronParley-1.4.2.exe` (desktop) or `IronParley-1.4.2.apk` (Android sideload) from the Releases page.
