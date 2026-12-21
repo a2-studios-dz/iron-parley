@@ -216,7 +216,7 @@ export function SaltRoadRun() {
       </aside>
 
       {/* Road + encounter */}
-      <section className="absolute left-[334px] top-[86px] z-20 flex h-[658px] w-[610px] flex-col">
+      <section className="absolute left-[calc(50%-338px)] top-[86px] z-20 flex h-[658px] w-[610px] flex-col">
         {/* Path */}
         <div className={`${PANEL} relative overflow-hidden px-6 pb-4 pt-4`}>
           <div className="flex items-center justify-between">
@@ -473,7 +473,7 @@ export function SaltRoadRun() {
       </section>
 
       {/* Relics */}
-      <aside className={`absolute left-[962px] top-[86px] z-20 flex h-[658px] w-[358px] flex-col p-3.5 ${PANEL}`}>
+      <aside className={`absolute right-6 top-[86px] z-20 flex h-[658px] w-[358px] flex-col p-3.5 ${PANEL}`}>
         <div className="flex items-center justify-between px-1">
           <span className="flex items-center gap-1.5 font-display text-[calc(0.6563rem*var(--text-scale))] font-bold uppercase tracking-[0.24em] text-[#c9a45a]">
             <RelicIcon size={12} /> Relics Sworn

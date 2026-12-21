@@ -421,7 +421,7 @@ export function BattleBoard() {
                   : ''
             }`}
             style={{
-              left: COL_CENTER[col],
+              left: `calc(${COL_CENTER[col]}px + var(--board-shift, 0px))`,
               top: ROW_CENTER.p2,
               width: CARD_W,
               height: CARD_H,
@@ -480,7 +480,7 @@ export function BattleBoard() {
               interactive && living.length > 0 ? 'cursor-pointer' : ''
             }`}
             style={{
-              left: COL_CENTER[col],
+              left: `calc(${COL_CENTER[col]}px + var(--board-shift, 0px))`,
               top: ROW_CENTER.p1,
               width: CARD_W,
               height: CARD_H,

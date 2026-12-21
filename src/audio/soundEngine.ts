@@ -155,6 +155,86 @@ let fallbackNodes: { osc: OscillatorNode; gain: GainNode }[] = []
 let fallbackNoise: AudioBufferSourceNode | null = null
 let startToken = 0
 
+/* Background lifecycle: never keep music or SFX audible off-app. */
+const backgroundReasons = new Set<string>()
+const pausedMedia = new Set<HTMLMediaElement>()
+let suspendedByLifecycle = false
+let resumeMusicOnForeground = false
+let lifecycleInstalled = false
+
+const isBackgrounded = () => backgroundReasons.size > 0
+
+const musicAudible = () =>
+  Boolean(activeMusic || fallbackNodes.length > 0 || fallbackNoise || synthScene)
+
+const suspendAudio = () => {
+  if (typeof document !== 'undefined') {
+    document.querySelectorAll<HTMLMediaElement>('audio, video').forEach((el) => {
+      if (!el.paused) {
+        pausedMedia.add(el)
+        el.pause()
+      }
+    })
+  }
+  if (!audioCtx || audioCtx.state !== 'running') return
+  suspendedByLifecycle = true
+  resumeMusicOnForeground = musicAudible()
+  void audioCtx.suspend().catch(() => {
+    // The browser refused; nothing else can be done here.
+  })
+}
+
+const resumeAudio = () => {
+  if (suspendedByLifecycle) {
+    suspendedByLifecycle = false
+    // Resume the score only if it was playing before the app left the
+    // foreground. If it was silent, the context stays silent too.
+    if (resumeMusicOnForeground && audioCtx) {
+      void audioCtx.resume().catch(() => {})
+      const target = pendingScene !== 'none' ? pendingScene : scene
+      if (target !== 'none') {
+        scene = 'none'
+        void startScene(target)
+      }
+    }
+    resumeMusicOnForeground = false
+  }
+  pausedMedia.forEach((el) => {
+    void el.play().catch(() => {})
+  })
+  pausedMedia.clear()
+}
+
+const addBackgroundReason = (reason: string) => {
+  const wasBackgrounded = isBackgrounded()
+  backgroundReasons.add(reason)
+  if (!wasBackgrounded) suspendAudio()
+}
+
+const removeBackgroundReason = (reason: string) => {
+  backgroundReasons.delete(reason)
+  if (!isBackgrounded()) resumeAudio()
+}
+
+/** Native shell app-state (Capacitor App appStateChange). */
+export const setAppActive = (active: boolean) => {
+  if (active) removeBackgroundReason('app')
+  else addBackgroundReason('app')
+}
+
+const installLifecycle = () => {
+  if (lifecycleInstalled || typeof window === 'undefined' || typeof document === 'undefined') return
+  lifecycleInstalled = true
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') addBackgroundReason('hidden')
+    else removeBackgroundReason('hidden')
+  })
+  window.addEventListener('blur', () => addBackgroundReason('blur'))
+  window.addEventListener('focus', () => removeBackgroundReason('blur'))
+  window.addEventListener('pagehide', () => addBackgroundReason('pagehide'))
+  window.addEventListener('pageshow', () => removeBackgroundReason('pagehide'))
+}
+
 const bufferCache = new Map<string, AudioBuffer>()
 const loadingBuffers = new Map<string, Promise<AudioBuffer | null>>()
 
@@ -530,6 +610,10 @@ const stopActiveMusic = (fade = 0.9) => {
 }
 
 const startScene = async (next: MusicScene) => {
+  if (isBackgrounded()) {
+    pendingScene = next
+    return
+  }
   const ctx = ensureGraph()
   if (!ctx) return
   if (ctx.state === 'suspended') {
@@ -724,11 +808,21 @@ export const soundEngine = {
     return { ...settings }
   },
 
+  /** Read-only lifecycle state, used by UI and the audio regression test. */
+  get playback() {
+    return {
+      backgrounded: isBackgrounded(),
+      contextState: audioCtx?.state ?? 'none',
+      musicPlaying: musicAudible(),
+    }
+  },
+
   /** Preload every asset (safe to call on mount before any gesture). */
   preload: preloadAll,
 
   init: () => {
     ensureGraph()
+    installLifecycle()
     preloadAll()
   },
 
@@ -736,7 +830,7 @@ export const soundEngine = {
     if (unlocked) return
     unlocked = true
     const ctx = ensureGraph()
-    if (ctx && ctx.state === 'suspended') {
+    if (ctx && ctx.state === 'suspended' && !isBackgrounded()) {
       void ctx.resume()
     }
     preloadAll()
@@ -783,6 +877,7 @@ export const soundEngine = {
 
   /** Play a one-shot effect by id. Safe to call at any time. */
   play: (id: SoundId) => {
+    if (isBackgrounded()) return
     const ctx = ensureGraph()
     if (!ctx || !sfxGain) return
     if (ctx.state === 'suspended') void ctx.resume()
@@ -803,6 +898,7 @@ export const soundEngine = {
   },
 
   playBuffer: (buffer: AudioBuffer, id: SoundId) => {
+    if (isBackgrounded()) return
     const ctx = audioCtx
     const out = sfxGain
     if (!ctx || !out) return

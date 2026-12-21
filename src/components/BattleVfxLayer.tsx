@@ -13,7 +13,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useGameStore, type VfxEvent } from '../store/gameStore'
 import { useProfileStore } from '../store/profileStore'
-import { COL_CENTER, ROW_CENTER } from './Stage'
+import { boardColumnX, ROW_CENTER } from './Stage'
 import { ArrowRightIcon } from './Icons'
 import { AttackEffect, SplashEffect } from './vfx/attackEffects'
 import { EclipseMark } from './vfx/fiveStarVfx'
@@ -161,8 +161,7 @@ function shakeStage(soft = false) {
   window.setTimeout(() => el.classList.remove(cls), soft ? 260 : 480)
 }
 
-const COL_X = (col: number) =>
-  COL_CENTER[Math.max(0, Math.min(COL_CENTER.length - 1, Math.round(col)))]
+const COL_X = (col: number) => boardColumnX(col)
 const ROW_Y = (row: 'p1' | 'p2') => ROW_CENTER[row]
 
 function EffectView({ event }: { event: VfxEvent }) {

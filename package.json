@@ -1,7 +1,7 @@
 {
   "name": "iron-parley",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Iron Parley — a 5v5 tactical card war of matte slate, weathered iron and blood-gold.",
   "author": "Iron Parley",
   "type": "module",
@@ -33,6 +33,7 @@
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
     "@capacitor/core": "^9.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

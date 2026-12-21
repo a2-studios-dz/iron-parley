@@ -13,7 +13,8 @@ import type { Screen } from './store/gameStore'
 import { useProfileStore } from './store/profileStore'
 import { useCloudStore } from './store/cloudStore'
 import { useCosmeticsStore } from './store/cosmeticsStore'
-import { soundEngine } from './audio/soundEngine'
+import { soundEngine, setAppActive } from './audio/soundEngine'
+import { App as CapacitorApp } from '@capacitor/app'
 import { Stage } from './components/Stage'
 import { AudioControls } from './components/AudioControls'
 import { EqualizerIcon } from './components/Icons'
@@ -108,6 +109,23 @@ export default function App() {
     return () => {
       window.removeEventListener('pointerdown', unlock)
       window.removeEventListener('keydown', unlock)
+    }
+  }, [])
+
+  // Native app lifecycle: pause all audio when Android backgrounds the app and
+  // resume only what was playing when it returns.
+  useEffect(() => {
+    let handle: { remove: () => Promise<void> } | undefined
+    let cancelled = false
+    void CapacitorApp.addListener('appStateChange', ({ isActive }) => setAppActive(isActive)).then(
+      (listener) => {
+        if (cancelled) void listener.remove()
+        else handle = listener
+      },
+    )
+    return () => {
+      cancelled = true
+      void handle?.remove()
     }
   }, [])
 

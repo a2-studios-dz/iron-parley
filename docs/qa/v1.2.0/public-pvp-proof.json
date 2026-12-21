@@ -1,0 +1,182 @@
+{
+  "startedAt": "2026-12-21T18:16:08.889Z",
+  "backend": "wss://iron-parley-server.onrender.com/ws",
+  "players": {
+    "A": {
+      "key": "v120-host-mxxlizll",
+      "name": "Host Human"
+    },
+    "B": {
+      "key": "v120-guest-mxxlizll",
+      "name": "Guest Human"
+    }
+  },
+  "teams": {
+    "A": {
+      "picks": [
+        {
+          "defId": "ash-road-watchman",
+          "col": 0
+        },
+        {
+          "defId": "khorvath-chain-binder",
+          "col": 1
+        },
+        {
+          "defId": "sister-hollow-tooth",
+          "col": 2
+        },
+        {
+          "defId": "ossuary-hound",
+          "col": 3
+        },
+        {
+          "defId": "solvane-eclipse-bell",
+          "col": 4
+        }
+      ],
+      "stars": 19
+    },
+    "B": {
+      "picks": [
+        {
+          "defId": "pitch-slinger",
+          "col": 0
+        },
+        {
+          "defId": "vael-ash-taxer",
+          "col": 1
+        },
+        {
+          "defId": "orin-salt-bearer",
+          "col": 2
+        },
+        {
+          "defId": "ossuary-hound",
+          "col": 3
+        },
+        {
+          "defId": "salt-kings-effigy",
+          "col": 4
+        }
+      ],
+      "stars": 19
+    }
+  },
+  "steps": [
+    "two independent human clients connected (no bot)",
+    "guest joined F94SW; two human seats, no bot",
+    "match started: p1 vs Guest Human; 19-star drafts accepted",
+    "six strikes (3 from p1, 3 from p2), every preview matched applied HP",
+    "match ended cleanly: winner=p2, reason=concede"
+  ],
+  "roomCode": "F94SW",
+  "strikes": [
+    {
+      "strike": 1,
+      "actor": "Host Human",
+      "side": "p1",
+      "turn": 1,
+      "attacker": "Solvane, Eclipse Bell",
+      "attackerCol": 4,
+      "target": "Salt-King's Effigy",
+      "targetCol": 4,
+      "hpBefore": 23,
+      "preview": 7,
+      "hpAfter": 16,
+      "applied": 7,
+      "previewMatchesApplied": true,
+      "bothClientsAgree": true
+    },
+    {
+      "strike": 2,
+      "actor": "Guest Human",
+      "side": "p2",
+      "turn": 2,
+      "attacker": "Vael Ash-Taxer",
+      "attackerCol": 1,
+      "target": "Khorvath, Chain-Binder",
+      "targetCol": 1,
+      "hpBefore": 17,
+      "preview": 9,
+      "hpAfter": 8,
+      "applied": 9,
+      "previewMatchesApplied": true,
+      "bothClientsAgree": true
+    },
+    {
+      "strike": 3,
+      "actor": "Host Human",
+      "side": "p1",
+      "turn": 3,
+      "attacker": "Khorvath, Chain-Binder",
+      "attackerCol": 1,
+      "target": "Vael Ash-Taxer",
+      "targetCol": 1,
+      "hpBefore": 13,
+      "preview": 7,
+      "hpAfter": 6,
+      "applied": 7,
+      "previewMatchesApplied": true,
+      "bothClientsAgree": true
+    },
+    {
+      "strike": 4,
+      "actor": "Guest Human",
+      "side": "p2",
+      "turn": 4,
+      "attacker": "Pitch-Slinger",
+      "attackerCol": 0,
+      "target": "Ash-Road Watchman",
+      "targetCol": 0,
+      "hpBefore": 14,
+      "preview": 6,
+      "hpAfter": 8,
+      "applied": 6,
+      "previewMatchesApplied": true,
+      "bothClientsAgree": true
+    },
+    {
+      "strike": 5,
+      "actor": "Host Human",
+      "side": "p1",
+      "turn": 5,
+      "attacker": "Ossuary Hound",
+      "attackerCol": 3,
+      "target": "Pitch-Slinger",
+      "targetCol": 0,
+      "hpBefore": 8,
+      "preview": 7,
+      "hpAfter": 1,
+      "applied": 7,
+      "previewMatchesApplied": true,
+      "bothClientsAgree": true
+    },
+    {
+      "strike": 6,
+      "actor": "Guest Human",
+      "side": "p2",
+      "turn": 6,
+      "attacker": "Ossuary Hound",
+      "attackerCol": 3,
+      "target": "Ossuary Hound",
+      "targetCol": 3,
+      "hpBefore": 9,
+      "preview": 8,
+      "hpAfter": 1,
+      "applied": 8,
+      "previewMatchesApplied": true,
+      "bothClientsAgree": true
+    }
+  ],
+  "perSide": {
+    "p1": 3,
+    "p2": 3
+  },
+  "result": {
+    "winner": "p2",
+    "reason": "concede"
+  },
+  "finishedAt": "2026-12-21T18:16:09.629Z",
+  "pass": true
+}

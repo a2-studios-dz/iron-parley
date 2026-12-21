@@ -1,14 +1,17 @@
 /**
- * Stage — fixed 16:9 design-space viewport (1344 × 756, matching the
- * source key art). Everything inside is laid out in stage pixels and the
- * whole canvas is uniformly scaled to fit the browser window, so layouts,
- * hit targets and VFX stay pixel-consistent at any resolution.
+ * Stage — the viewport itself.
  *
- * On phones the viewport is much wider than 16:9 (≈20:9). Rather than leaving
- * black letterbox bars, the same backdrop is painted full-bleed behind the
- * stage (cover) while the interactive 16:9 UI stays contained on top. The
- * contained stage is centered inside the safe-area insets so no control sits
- * under a notch or a system bar.
+ * There is no fixed-aspect box and no letterboxing: the stage is exactly
+ * 100vw × 100dvh (100vh fallback) and the screen art is painted full-bleed,
+ * cover, to all four edges at any aspect ratio.
+ *
+ * Screens are authored in a 1344 × 756 design space (the source key art), but
+ * the design plane is elastic horizontally: its height is always 756 design
+ * units and its width is whatever the viewport needs, so a 20:9 phone simply
+ * gets a wider table instead of black side bars. The whole plane is scaled by
+ * min(vw, vh) / 756 (i.e. height in landscape), which keeps type, cards and hit
+ * targets proportional and undistorted. Edge-anchored panels therefore hug the
+ * real screen edges, and everything is laid out inside the safe-area insets.
  */
 
 import { useEffect, useState, type ReactNode } from 'react'
@@ -18,7 +21,7 @@ export const STAGE_W = 1344
 export const STAGE_H = 756
 
 /**
- * Shared battle-board geometry (stage pixels). Cards are 3:4 and sit over the
+ * Shared battle-board geometry (design pixels). Cards are 3:4 and sit over the
  * carved slate outlines of the war-table art; VFX anchors use the same
  * column/row centers so strokes, rings and damage numbers land on the cards.
  *
@@ -35,10 +38,27 @@ export const ROW_CENTER = { p1: 518, p2: 250 } as const
 export const DRAFT_SLOT_W = 168
 export const DRAFT_SLOT_H = 224
 
+/**
+ * The design plane can be wider than the 1344-wide key art. Central pieces
+ * (the war table's five columns) stay centred by shifting them by half the
+ * extra width. Cards read this as a CSS variable so they reflow on resize;
+ * VFX read it at effect time through boardColumnX().
+ */
+let boardShiftX = 0
+
+export const setBoardShift = (shift: number) => {
+  boardShiftX = shift
+}
+
+export const boardColumnX = (col: number) =>
+  COL_CENTER[Math.max(0, Math.min(COL_CENTER.length - 1, Math.round(col)))] + boardShiftX
+
+export const stageExtraWidth = () => boardShiftX * 2
+
 interface StageProps {
   children: ReactNode
   className?: string
-  /** Optional ambient backdrop rendered full-bleed behind the 16:9 stage */
+  /** Optional ambient backdrop rendered full-bleed behind the screen */
   backdrop?: string
 }
 
@@ -47,6 +67,13 @@ interface Insets {
   right: number
   bottom: number
   left: number
+}
+
+interface Layout {
+  scale: number
+  designW: number
+  designH: number
+  insets: Insets
 }
 
 const ZERO_INSETS: Insets = { top: 0, right: 0, bottom: 0, left: 0 }
@@ -67,11 +94,12 @@ function readInsets(): Insets {
   }
 }
 
+const INITIAL_LAYOUT: Layout = { scale: 1, designW: STAGE_W, designH: STAGE_H, insets: ZERO_INSETS }
+
 export function Stage({ children, className = '', backdrop }: StageProps) {
   const t = useT()
-  const [scale, setScale] = useState(1)
+  const [layout, setLayout] = useState<Layout>(INITIAL_LAYOUT)
   const [size, setSize] = useState({ w: 1, h: 1 })
-  const [insets, setInsets] = useState<Insets>(ZERO_INSETS)
   const [portraitDismissed, setPortraitDismissed] = useState(false)
 
   useEffect(() => {
@@ -79,12 +107,17 @@ export function Stage({ children, className = '', backdrop }: StageProps) {
       const w = window.innerWidth
       const h = window.innerHeight
       const safe = readInsets()
-      setSize({ w, h })
-      setInsets(safe)
-      // Lay the interactive stage out inside the safe area only.
       const availW = Math.max(1, w - safe.left - safe.right)
       const availH = Math.max(1, h - safe.top - safe.bottom)
-      setScale(Math.min(availW / STAGE_W, availH / STAGE_H))
+      // Scale by the tighter axis: min(vw/vh) keeps type, cards and targets
+      // proportional. The other axis becomes elastic design space, so the plane
+      // always covers the viewport and never letterboxes.
+      const scale = Math.max(0.05, Math.min(availW / STAGE_W, availH / STAGE_H))
+      const designW = availW / scale
+      const designH = availH / scale
+      setSize({ w, h })
+      setLayout({ scale, designW, designH, insets: safe })
+      setBoardShift(Math.max(0, (designW - STAGE_W) / 2))
     }
     fit()
     window.addEventListener('resize', fit)
@@ -97,11 +130,11 @@ export function Stage({ children, className = '', backdrop }: StageProps) {
 
   const portrait = size.w < size.h
   const showRotate = portrait && size.w < 900 && !portraitDismissed
+  const { scale, designW, designH, insets } = layout
 
   return (
-    <div className="stage-letterbox fixed inset-0 overflow-hidden bg-[#05070a]">
-      {/* Full-bleed art: on 20:9 phones this paints the side bands that the
-          16:9 stage cannot reach, so there are no black bars. */}
+    <div className="stage-viewport fixed inset-0 overflow-hidden bg-[#05070a]">
+      {/* Full-bleed art: cover to all four edges at any aspect ratio. */}
       {backdrop && (
         <div
           className="stage-bleed absolute inset-0"
@@ -109,38 +142,34 @@ export function Stage({ children, className = '', backdrop }: StageProps) {
           aria-hidden="true"
         />
       )}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(0,0,0,0.55)_100%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(0,0,0,0.45)_100%)]" />
 
-      {/* Interactive 16:9 UI, contained inside the safe area. */}
+      {/* Design plane, laid out inside the safe area and stretched to fill. */}
       <div
-        className="absolute flex items-center justify-center"
-        style={{
-          top: insets.top,
-          right: insets.right,
-          bottom: insets.bottom,
-          left: insets.left,
-        }}
+        className="absolute"
+        style={{ top: insets.top, right: insets.right, bottom: insets.bottom, left: insets.left }}
       >
         <div
-          className="stage-frame relative"
           data-stage-frame=""
           data-stage-scale={scale.toFixed(4)}
+          data-design-w={designW.toFixed(2)}
+          data-design-h={designH.toFixed(2)}
           data-safe-top={insets.top}
           data-safe-right={insets.right}
           data-safe-bottom={insets.bottom}
           data-safe-left={insets.left}
-          style={{ width: STAGE_W * scale, height: STAGE_H * scale }}
+          className={`stage-frame relative origin-top-left overflow-hidden ${className}`}
+          style={{
+            width: designW,
+            height: designH,
+            transform: `scale(${scale})`,
+            ['--stage-scale' as string]: scale,
+            ['--design-w' as string]: `${designW}px`,
+            ['--design-h' as string]: `${designH}px`,
+            ['--board-shift' as string]: `${Math.max(0, (designW - STAGE_W) / 2)}px`,
+          }}
         >
-          <div
-            className={`absolute left-0 top-0 origin-top-left overflow-hidden ${className}`}
-            style={{
-              width: STAGE_W,
-              height: STAGE_H,
-              transform: `scale(${scale})`,
-            }}
-          >
-            {children}
-          </div>
+          {children}
         </div>
       </div>
 

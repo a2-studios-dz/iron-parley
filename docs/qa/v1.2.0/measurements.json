@@ -1,0 +1,475 @@
+{
+  "generatedAt": "2026-12-21T18:15:17.824Z",
+  "base": "http://127.0.0.1:4173",
+  "viewports": [
+    {
+      "w": 2400,
+      "h": 1080,
+      "label": "2400x1080",
+      "screens": [
+        {
+          "id": "menu",
+          "file": "docs/qa/v1.2.0/menu-2400x1080.png",
+          "viewport": {
+            "w": 2400,
+            "h": 1080
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 2400,
+            "h": 1080
+          },
+          "viewportEl": {
+            "x": 0,
+            "y": 0,
+            "w": 2400,
+            "h": 1080
+          },
+          "scale": 1.4286,
+          "design": {
+            "w": 1680,
+            "h": 756
+          },
+          "oldLetterboxPresent": false,
+          "stageFillsViewport": true,
+          "edges": {
+            "left": {
+              "mean": [
+                10.5,
+                11.8,
+                14
+              ],
+              "stdDev": 4.01,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0.0604,
+              "nonBlack": true
+            },
+            "right": {
+              "mean": [
+                15.4,
+                15.6,
+                16.4
+              ],
+              "stdDev": 4.99,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0.0037,
+              "nonBlack": true
+            },
+            "top": {
+              "mean": [
+                14.7,
+                15.7,
+                16.8
+              ],
+              "stdDev": 6.36,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0.0179,
+              "nonBlack": true
+            },
+            "bottom": {
+              "mean": [
+                19.7,
+                18.3,
+                17.7
+              ],
+              "stdDev": 10.35,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0.1052,
+              "nonBlack": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "battle",
+          "file": "docs/qa/v1.2.0/battle-2400x1080.png",
+          "viewport": {
+            "w": 2400,
+            "h": 1080
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 2400,
+            "h": 1080
+          },
+          "viewportEl": {
+            "x": 0,
+            "y": 0,
+            "w": 2400,
+            "h": 1080
+          },
+          "scale": 1.4286,
+          "design": {
+            "w": 1680,
+            "h": 756
+          },
+          "oldLetterboxPresent": false,
+          "stageFillsViewport": true,
+          "edges": {
+            "left": {
+              "mean": [
+                10.7,
+                9.9,
+                10
+              ],
+              "stdDev": 3.63,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0.1298,
+              "nonBlack": true
+            },
+            "right": {
+              "mean": [
+                11.5,
+                10,
+                10.3
+              ],
+              "stdDev": 3.11,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0.1056,
+              "nonBlack": true
+            },
+            "top": {
+              "mean": [
+                5.3,
+                6.8,
+                10.8
+              ],
+              "stdDev": 0.99,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0,
+              "nonBlack": true
+            },
+            "bottom": {
+              "mean": [
+                4.7,
+                5.3,
+                6.7
+              ],
+              "stdDev": 0.81,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0.8044,
+              "nonBlack": true
+            }
+          },
+          "passed": true
+        }
+      ],
+      "tutorial": "clicked skip"
+    },
+    {
+      "w": 915,
+      "h": 412,
+      "label": "915x412",
+      "screens": [
+        {
+          "id": "menu",
+          "file": "docs/qa/v1.2.0/menu-915x412.png",
+          "viewport": {
+            "w": 915,
+            "h": 412
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 914.99,
+            "h": 412
+          },
+          "viewportEl": {
+            "x": 0,
+            "y": 0,
+            "w": 915,
+            "h": 412
+          },
+          "scale": 0.545,
+          "design": {
+            "w": 1678.98,
+            "h": 756
+          },
+          "oldLetterboxPresent": false,
+          "stageFillsViewport": true,
+          "edges": {
+            "left": {
+              "mean": [
+                10.3,
+                11.6,
+                13.7
+              ],
+              "stdDev": 3.9,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0.0572,
+              "nonBlack": true
+            },
+            "right": {
+              "mean": [
+                15.1,
+                15.2,
+                16
+              ],
+              "stdDev": 4.88,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0.0065,
+              "nonBlack": true
+            },
+            "top": {
+              "mean": [
+                15.1,
+                16.1,
+                17.2
+              ],
+              "stdDev": 6.95,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0.0157,
+              "nonBlack": true
+            },
+            "bottom": {
+              "mean": [
+                20.5,
+                18.9,
+                18.3
+              ],
+              "stdDev": 10.72,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0.105,
+              "nonBlack": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "battle",
+          "file": "docs/qa/v1.2.0/battle-915x412.png",
+          "viewport": {
+            "w": 915,
+            "h": 412
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 914.99,
+            "h": 412
+          },
+          "viewportEl": {
+            "x": 0,
+            "y": 0,
+            "w": 915,
+            "h": 412
+          },
+          "scale": 0.545,
+          "design": {
+            "w": 1678.98,
+            "h": 756
+          },
+          "oldLetterboxPresent": false,
+          "stageFillsViewport": true,
+          "edges": {
+            "left": {
+              "mean": [
+                10.8,
+                9.9,
+                10
+              ],
+              "stdDev": 3.58,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0.1332,
+              "nonBlack": true
+            },
+            "right": {
+              "mean": [
+                11.4,
+                9.9,
+                10.2
+              ],
+              "stdDev": 3.17,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0.1103,
+              "nonBlack": true
+            },
+            "top": {
+              "mean": [
+                5.7,
+                7.1,
+                11.1
+              ],
+              "stdDev": 1.07,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0,
+              "nonBlack": true
+            },
+            "bottom": {
+              "mean": [
+                4.7,
+                5.3,
+                6.6
+              ],
+              "stdDev": 0.81,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0.8888,
+              "nonBlack": true
+            }
+          },
+          "passed": true
+        }
+      ],
+      "tutorial": "not shown"
+    },
+    {
+      "w": 800,
+      "h": 360,
+      "label": "800x360",
+      "screens": [
+        {
+          "id": "menu",
+          "file": "docs/qa/v1.2.0/menu-800x360.png",
+          "viewport": {
+            "w": 800,
+            "h": 360
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 800,
+            "h": 360
+          },
+          "viewportEl": {
+            "x": 0,
+            "y": 0,
+            "w": 800,
+            "h": 360
+          },
+          "scale": 0.4762,
+          "design": {
+            "w": 1680,
+            "h": 756
+          },
+          "oldLetterboxPresent": false,
+          "stageFillsViewport": true,
+          "edges": {
+            "left": {
+              "mean": [
+                10.3,
+                11.6,
+                13.7
+              ],
+              "stdDev": 3.9,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0.0637,
+              "nonBlack": true
+            },
+            "right": {
+              "mean": [
+                14.9,
+                15,
+                15.9
+              ],
+              "stdDev": 4.83,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0.0075,
+              "nonBlack": true
+            },
+            "top": {
+              "mean": [
+                15.1,
+                16.1,
+                17.2
+              ],
+              "stdDev": 6.98,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0.0151,
+              "nonBlack": true
+            },
+            "bottom": {
+              "mean": [
+                20.1,
+                18.6,
+                18
+              ],
+              "stdDev": 10.63,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0.1097,
+              "nonBlack": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "battle",
+          "file": "docs/qa/v1.2.0/battle-800x360.png",
+          "viewport": {
+            "w": 800,
+            "h": 360
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 800,
+            "h": 360
+          },
+          "viewportEl": {
+            "x": 0,
+            "y": 0,
+            "w": 800,
+            "h": 360
+          },
+          "scale": 0.4762,
+          "design": {
+            "w": 1680,
+            "h": 756
+          },
+          "oldLetterboxPresent": false,
+          "stageFillsViewport": true,
+          "edges": {
+            "left": {
+              "mean": [
+                11,
+                10,
+                10.1
+              ],
+              "stdDev": 3.63,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0.1245,
+              "nonBlack": true
+            },
+            "right": {
+              "mean": [
+                11.7,
+                10.2,
+                10.5
+              ],
+              "stdDev": 3.18,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0.1058,
+              "nonBlack": true
+            },
+            "top": {
+              "mean": [
+                5.8,
+                7.2,
+                11.1
+              ],
+              "stdDev": 1.11,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0,
+              "nonBlack": true
+            },
+            "bottom": {
+              "mean": [
+                4.6,
+                5.3,
+                6.5
+              ],
+              "stdDev": 0.81,
+              "exactBlackShare": 0,
+              "nearBlackShare": 0.9028,
+              "nonBlack": true
+            }
+          },
+          "passed": true
+        }
+      ],
+      "tutorial": "not shown"
+    }
+  ],
+  "allPassed": true
+}

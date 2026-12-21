@@ -7,11 +7,10 @@
 import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import type { VfxEvent } from '../../store/gameStore'
-import { COL_CENTER, ROW_CENTER } from '../Stage'
+import { boardColumnX, ROW_CENTER } from '../Stage'
 import { SkullIcon } from '../Icons'
 
-export const COL_X = (col: number) =>
-  COL_CENTER[Math.max(0, Math.min(COL_CENTER.length - 1, Math.round(col)))]
+export const COL_X = (col: number) => boardColumnX(col)
 export const ROW_Y = (row: 'p1' | 'p2') => ROW_CENTER[row]
 export const targetRowOf = (attackerOwner: 'p1' | 'p2' | undefined): 'p1' | 'p2' =>
   attackerOwner === 'p1' ? 'p2' : 'p1'

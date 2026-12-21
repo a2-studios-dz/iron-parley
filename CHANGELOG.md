@@ -2,6 +2,14 @@
 
 ## 2026-12-21
 
+### 1.2.0 — True fullscreen stage and background audio pause
+- **No more letterbox on phones.** The fixed 16:9 contained stage is gone. The stage is now the viewport itself (`100vw × 100dvh`), the art is painted cover to all four edges at any aspect ratio, and the design plane stretches horizontally (or vertically on screens narrower than 16:9) while UI sizing follows `min(vw, vh)`. Edge panels sit inside `env(safe-area-inset-*)`.
+- **Fullscreen toast removed on Android.** The APK is already immersive, so the Fullscreen API button and the "Fullscreen is not available in this browser" toast only exist on the web when the browser supports it.
+- **Audio stops in the background.** Music and effects suspend on `visibilitychange`, `blur`/`pagehide` and Capacitor `appStateChange`, and resume only if the score was playing before. Mute and volume remain respected.
+- Version 1.2.0 everywhere (`package.json` is the single source); Android `versionName 1.2.0`, `versionCode 12000`. Windows portable exe and signed Android APK rebuilt.
+
+## 2026-12-21
+
 ### 1.1.0 — Immersive fullscreen on phones
 - **Android** now runs truly immersive: status and navigation bars are hidden with sticky behaviour (swipe reveals them transiently), the layout draws into the display cutout on the short edges, edge-to-edge is on, the WebView is painted in the game's slate, and the screen stays on. Landscape lock is unchanged.
 - **Web stage** no longer shows black letterbox bars on ~20:9 phones: the screen backdrop is painted full-bleed (cover) behind the interactive 16:9 stage, which stays contained and is centred inside `env(safe-area-inset-*)` so no control sits under a notch or system bar. Desktop 1344×756 and the portrait rotate prompt are unchanged.

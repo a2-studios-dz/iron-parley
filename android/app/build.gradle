@@ -24,8 +24,8 @@ android {
     defaultConfig {
         applicationId "com.ironparley.game"
         minSdkVersion rootProject.ext.minSdkVersion
-        // 1.0.9 shipped as 10009; 1.1.0 is 11000 so the update always wins.
-        versionCode 11000
+        // 1.0.9 shipped as 10009; 1.1.0 was 11000 and 1.2.0 is 12000 so the update always wins.
+        versionCode 12000
         versionName gameManifest.version
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {

@@ -25,6 +25,7 @@ import { Tutorial } from '../components/Tutorial'
 import { Tooltip } from '../components/Tooltip'
 import { useT } from '../i18n/useT'
 import { LANGUAGES } from '../i18n'
+import { APP_VERSION } from '../version'
 import { defaultBackendUrl, loadBackendUrl, normalizeBackendUrl, saveBackendUrl } from '../api/base'
 import { AudioControls } from '../components/AudioControls'
 import {
@@ -125,6 +126,15 @@ export function MainMenu() {
   const [toast, setToast] = useState<string | null>(null)
   const [bgOk, setBgOk] = useState(true)
   const [isFullscreen, setIsFullscreen] = useState(false)
+  // The APK is already immersive (Capacitor + MainActivity hide the bars), so
+  // the Fullscreen API affordance and its failure toast are web-only.
+  const nativeShell =
+    typeof window !== 'undefined' &&
+    Boolean(
+      (window as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.(),
+    )
+  const canUseFullscreen =
+    !nativeShell && typeof document !== 'undefined' && document.fullscreenEnabled === true
   const [loreIndex, setLoreIndex] = useState(0)
   const toastTimer = useRef<number | null>(null)
   const embers = useMemo(() => makeEmbers(30), [])
@@ -176,6 +186,8 @@ export function MainMenu() {
   }, [modal])
 
   const toggleFullscreen = async () => {
+    // Native shell: never touch the web Fullscreen API, never toast.
+    if (!canUseFullscreen) return
     try {
       if (document.fullscreenElement) await document.exitFullscreen()
       else await document.documentElement.requestFullscreen()
@@ -209,7 +221,7 @@ export function MainMenu() {
         void toggleFullscreen()
       },
     },
-  ]
+  ].filter((action) => canUseFullscreen || !action.label.includes('fullscreen'))
 
   const handleAction = (id: MenuButtonId) => {
     switch (id) {
@@ -642,7 +654,7 @@ export function MainMenu() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.42, duration: 0.6, ease: [0.22, 0.61, 0.36, 1] }}
-        className="warband-fan absolute left-[838px] top-[552px] z-20 h-[190px] w-[430px]"
+        className="warband-fan absolute right-[76px] top-[552px] z-20 h-[190px] w-[430px]"
       >
         <div className="flex items-end justify-between px-1">
           <div className="rounded-sm border border-[#9a7d3a]/30 bg-[#070a0f]/90 px-2 py-1 text-left shadow-[0_4px_12px_rgba(0,0,0,0.5)] backdrop-blur-[2px]">
@@ -1800,7 +1812,7 @@ const CREDITS: Array<[string, string]> = [
   ['Art & Atmosphere', 'Painted war-table key art, champion plates and custom inline SVG sigils.'],
   ['Score & Sound', 'Original procedural music and effects synthesized in-house. No third-party or paid samples.'],
   ['Typefaces', 'Cinzel and Crimson Pro, bundled under the SIL Open Font License.'],
-  ['Interface', 'React, TypeScript, Vite and Framer Motion on a 1344×756 stage.'],
+  ['Interface', 'React, TypeScript, Vite and Framer Motion on a full-viewport stage.'],
 ]
 
 function CreditsModal({ onClose }: { onClose: () => void }) {
@@ -1829,6 +1841,9 @@ function CreditsModal({ onClose }: { onClose: () => void }) {
         </dl>
         <p className="mt-3 text-left text-[calc(0.75rem*var(--text-scale))] italic text-[#7f8190]">
           Every battle resolves in this browser — no account, no server.
+        </p>
+        <p className="mt-1 text-left font-mono text-[calc(0.6563rem*var(--text-scale))] uppercase tracking-[0.2em] text-[#9a7d3a]">
+          Iron Parley v{APP_VERSION}
         </p>
       </div>
       <div className="relative z-10 flex items-center justify-between border-t border-[#333a46]/60 px-7 py-4">

@@ -361,7 +361,6 @@ export function WarbandDraft() {
 
   // Squad slot geometry (centered row of five 214px panels with 18px gaps).
   const slotRowWidth = 5 * SLOT_PANEL_W + 4 * 18
-  const slotRowLeft = (1344 - slotRowWidth) / 2
 
   const onRosterDragOver = (e: DragEvent<HTMLDivElement>) => {
     if (dragRef.current?.kind === 'slot') {
@@ -565,7 +564,7 @@ export function WarbandDraft() {
       {/* Squad slots */}
       <div
         className="draft-slots absolute z-20 flex gap-[18px]"
-        style={{ left: slotRowLeft, top: SLOT_TOP, width: slotRowWidth, height: SLOT_PANEL_H }}
+        style={{ left: '50%', transform: 'translateX(-50%)', top: SLOT_TOP, width: slotRowWidth, height: SLOT_PANEL_H }}
       >
         {COLS.map((col) => {
           const assigned = draft.find((c) => c.col === col) ?? null
@@ -751,7 +750,7 @@ export function WarbandDraft() {
 
       {/* Roster panel */}
       <section
-        className="draft-roster absolute left-6 z-20 flex h-[378px] w-[1296px] flex-col rounded-sm border border-[#9a7d3a]/25 bg-[#070a0f]/82 px-4 pb-3 pt-3 shadow-[0_18px_46px_rgba(0,0,0,0.55)] backdrop-blur-[2px]"
+        className="draft-roster absolute inset-x-6 z-20 flex h-[378px] flex-col rounded-sm border border-[#9a7d3a]/25 bg-[#070a0f]/82 px-4 pb-3 pt-3 shadow-[0_18px_46px_rgba(0,0,0,0.55)] backdrop-blur-[2px]"
         style={{ top: 366 }}
         onDragOver={onRosterDragOver}
         onDrop={onRosterDrop}

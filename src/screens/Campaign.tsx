@@ -345,7 +345,7 @@ export function CampaignScreen() {
       </aside>
 
       {/* Stage road */}
-      <section className="absolute left-[334px] top-[86px] z-20 flex h-[658px] w-[610px] flex-col">
+      <section className="absolute left-[calc(50%-338px)] top-[86px] z-20 flex h-[658px] w-[610px] flex-col">
         <motion.div
           key={chapter.id}
           initial={{ opacity: 0, y: 10 }}
@@ -530,7 +530,7 @@ export function CampaignScreen() {
       </section>
 
       {/* Stage dossier */}
-      <aside className="absolute left-[962px] top-[86px] z-20 flex h-[658px] w-[358px] flex-col">
+      <aside className="absolute right-6 top-[86px] z-20 flex h-[658px] w-[358px] flex-col">
         <motion.div
           key={stage.id}
           initial={{ opacity: 0, x: 14 }}
