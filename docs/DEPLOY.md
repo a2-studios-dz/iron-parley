@@ -55,7 +55,7 @@ curl https://iron-parley-server.onrender.com/ready
 `/health` answers immediately; `/ready` also proves the database answers.
 
 ### Step 5 - Point the clients at it
-The 1.0.9 installers already default to
+The 1.1.0 installers already default to
 `https://iron-parley-server.onrender.com`, so nothing is needed for the
 official server. To use a different one, no rebuild is needed: **Settings >
 Duelling Server**, paste the address, press Save (stored on the device). A
