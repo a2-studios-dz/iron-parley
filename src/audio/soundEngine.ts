@@ -191,10 +191,10 @@ const resumeAudio = () => {
     // foreground. If it was silent, the context stays silent too.
     if (resumeMusicOnForeground && audioCtx) {
       void audioCtx.resume().catch(() => {})
-      const target = pendingScene !== 'none' ? pendingScene : scene
-      if (target !== 'none') {
-        scene = 'none'
-        void startScene(target)
+      // A scene change that happened while backgrounded was deferred; start it
+      // now. Otherwise the suspended source simply continues from where it was.
+      if (pendingScene !== 'none' && pendingScene !== scene) {
+        void startScene(pendingScene)
       }
     }
     resumeMusicOnForeground = false
