@@ -6,8 +6,17 @@
  * Combat validation is delegated to the engine via the store.
  */
 
-import { useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type DragEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
+  type WheelEvent as ReactWheelEvent,
+} from 'react'
+import { motion } from 'framer-motion'
 import { useGameStore } from '../store/gameStore'
 import { soundEngine } from '../audio/soundEngine'
 import { CHAMPION_DEFS, enemyWarband } from '../data/champions'
@@ -112,6 +121,33 @@ export function WarbandDraft() {
     rosterPageIndex * ROSTER_PAGE_SIZE,
     rosterPageIndex * ROSTER_PAGE_SIZE + ROSTER_PAGE_SIZE,
   )
+
+  // Paging is explicit only: arrow buttons, mouse wheel, or arrow keys.
+  // Hovering a card must never move the roster under the cursor.
+  const turnRosterPage = (delta: number) => {
+    setRosterPage((p) => {
+      const current = Math.min(p, rosterPages - 1)
+      return Math.max(0, Math.min(rosterPages - 1, current + delta))
+    })
+    soundEngine.play('uiHover')
+  }
+
+  const wheelLockRef = useRef(0)
+  const onRosterWheel = (e: ReactWheelEvent) => {
+    if (Math.abs(e.deltaY) < 8) return
+    const now = Date.now()
+    if (now - wheelLockRef.current < 260) return
+    wheelLockRef.current = now
+    turnRosterPage(e.deltaY > 0 ? 1 : -1)
+  }
+
+  const onRosterKeyDown = (e: ReactKeyboardEvent) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+    const target = e.target as HTMLElement | null
+    if (target?.closest('input, textarea, select')) return
+    e.preventDefault()
+    turnRosterPage(e.key === 'ArrowRight' ? 1 : -1)
+  }
 
   const statusLine = valid
     ? { text: `WARBAND READY — ${totalStars} / ${STAR_BUDGET} ★`, tone: 'ok' as const }
@@ -347,11 +383,6 @@ export function WarbandDraft() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [pendingDefId, selectedSlot])
-
-  useEffect(() => {
-    const idx = CHAMPION_DEFS.findIndex((d) => d.id === focusedDefId)
-    if (idx >= 0) setRosterPage(Math.floor(idx / ROSTER_PAGE_SIZE))
-  }, [focusedDefId])
 
   /* ---------------- derived focus info ---------------- */
 
@@ -765,6 +796,8 @@ export function WarbandDraft() {
         style={{ top: 366 }}
         onDragOver={onRosterDragOver}
         onDrop={onRosterDrop}
+        onWheel={onRosterWheel}
+        onKeyDown={onRosterKeyDown}
       >
         <div className="flex h-[20px] shrink-0 items-center justify-between px-1">
           <h2 className="flex items-center gap-2 font-display text-[calc(0.6875rem*var(--text-scale))] font-bold uppercase tracking-[0.28em] text-[#c9a45a]">
@@ -787,10 +820,7 @@ export function WarbandDraft() {
                   type="button"
                   aria-label="Previous roster page"
                   disabled={rosterPageIndex === 0}
-                  onClick={() => {
-                    setRosterPage(Math.max(0, rosterPageIndex - 1))
-                    soundEngine.play('uiHover')
-                  }}
+                  onClick={() => turnRosterPage(-1)}
                   className="flex h-[18px] w-[18px] items-center justify-center rounded-sm border border-[#9a7d3a]/40 bg-[#0c0f14]/80 text-[#c9c2b0] transition-colors hover:border-[#c9a45a]/80 hover:text-[#f6e3a8] disabled:opacity-30 disabled:hover:border-[#9a7d3a]/40 disabled:hover:text-[#c9c2b0]"
                 >
                   <ArrowLeftIcon size={9} />
@@ -803,10 +833,7 @@ export function WarbandDraft() {
                   type="button"
                   aria-label="Next roster page"
                   disabled={rosterPageIndex >= rosterPages - 1}
-                  onClick={() => {
-                    setRosterPage(Math.min(rosterPages - 1, rosterPageIndex + 1))
-                    soundEngine.play('uiHover')
-                  }}
+                  onClick={() => turnRosterPage(1)}
                   className="flex h-[18px] w-[18px] items-center justify-center rounded-sm border border-[#9a7d3a]/40 bg-[#0c0f14]/80 text-[#c9c2b0] transition-colors hover:border-[#c9a45a]/80 hover:text-[#f6e3a8] disabled:opacity-30 disabled:hover:border-[#9a7d3a]/40 disabled:hover:text-[#c9c2b0]"
                 >
                   <ArrowRightIcon size={9} />
@@ -818,47 +845,46 @@ export function WarbandDraft() {
 
         {/* Roster row */}
         <div className="relative mt-2 flex h-[160px] shrink-0 items-center justify-center gap-[9px]">
-          <AnimatePresence mode="popLayout" initial={false}>
-            {rosterSlice.map((def, i) => (
-              <motion.div
+          <motion.div
+            key={rosterPageIndex}
+            initial={{ opacity: 0.45 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.14, ease: 'easeOut' }}
+            className="flex h-full w-full items-center justify-center gap-[9px]"
+          >
+            {rosterSlice.map((def) => (
+              <RosterCard
                 key={def.id}
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -14 }}
-                transition={{ delay: i * 0.028, duration: 0.3, ease: [0.22, 0.61, 0.36, 1] }}
-              >
-                <RosterCard
-                  def={def}
-                  inDraft={draft.find((c) => c.id === def.id) ?? null}
-                  focused={focusedDef.id === def.id}
-                  pending={pendingDefId === def.id}
-                  locked={!unlockedChampions.includes(def.id)}
-                  unlockText={championUnlock(def.id).text}
-                  gemPrice={championUnlock(def.id).gems ?? 0}
-                  onClick={() => {
-                    if (!unlockedChampions.includes(def.id)) {
-                      setFocusedDefId(def.id)
-                      soundEngine.play('uiHover')
-                      return
-                    }
-                    deployFromRoster(def.id)
-                  }}
-                  onHover={() => {
+                def={def}
+                inDraft={draft.find((c) => c.id === def.id) ?? null}
+                focused={focusedDef.id === def.id}
+                pending={pendingDefId === def.id}
+                locked={!unlockedChampions.includes(def.id)}
+                unlockText={championUnlock(def.id).text}
+                gemPrice={championUnlock(def.id).gems ?? 0}
+                onClick={() => {
+                  if (!unlockedChampions.includes(def.id)) {
                     setFocusedDefId(def.id)
                     soundEngine.play('uiHover')
-                  }}
-                  onDragStart={(e) => {
-                    if (!unlockedChampions.includes(def.id)) {
-                      e.preventDefault()
-                      return
-                    }
-                    onRosterDragStart(e, def.id)
-                  }}
-                  onDragEnd={onDragEnd}
-                />
-              </motion.div>
+                    return
+                  }
+                  deployFromRoster(def.id)
+                }}
+                onHover={() => {
+                  setFocusedDefId(def.id)
+                  soundEngine.play('uiHover')
+                }}
+                onDragStart={(e) => {
+                  if (!unlockedChampions.includes(def.id)) {
+                    e.preventDefault()
+                    return
+                  }
+                  onRosterDragStart(e, def.id)
+                }}
+                onDragEnd={onDragEnd}
+              />
             ))}
-          </AnimatePresence>
+          </motion.div>
         </div>
 
         {/* Dossier ribbon */}
@@ -870,27 +896,17 @@ export function WarbandDraft() {
 
           <div className="relative flex w-[106px] shrink-0 items-center justify-center overflow-hidden bg-[#05070b]/90 p-2">
             <span className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(201,164,90,0.12),transparent_72%)]" />
-            <motion.div
-              key={focusedDef.id}
-              initial={{ opacity: 0, scale: 0.94, rotate: -1 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              transition={{ duration: 0.26, ease: [0.22, 0.61, 0.36, 1] }}
+            <div
               className={`relative w-[88px] rounded-[5px] p-[2px] ${tierFrame(focusedDef.star)}`}
             >
               <div className="overflow-hidden rounded-[3px]">
                 <CardArt src={focusedDef.imagePath} alt={focusedDef.name} />
               </div>
               <span className="pointer-events-none absolute inset-0 rounded-[5px] bg-gradient-to-t from-black/45 via-transparent to-white/[0.06]" />
-            </motion.div>
+            </div>
           </div>
 
-          <motion.div
-            key={`${focusedDef.id}-info`}
-            initial={{ opacity: 0, x: 8 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.26, ease: [0.22, 0.61, 0.36, 1] }}
-            className="flex min-w-0 flex-1 flex-col justify-center px-4 py-2.5 text-left"
-          >
+          <div className="flex min-w-0 flex-1 flex-col justify-center px-4 py-2.5 text-left">
             <div className="flex items-center gap-2.5">
               <h3 className="truncate font-display text-[calc(1.125rem*var(--text-scale))] font-bold leading-none tracking-[0.03em] text-[#f4ead0]">
                 {focusedDef.name}
@@ -964,7 +980,7 @@ export function WarbandDraft() {
                 {focusAbility}
               </p>
             </div>
-          </motion.div>
+          </div>
 
           <div className="dossier-actions relative flex w-[290px] shrink-0 flex-col justify-center gap-[7px] border-l border-[#9a7d3a]/18 bg-[#07090d]/70 px-4 py-3">
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_0%,rgba(201,164,90,0.06),transparent_60%)]" />

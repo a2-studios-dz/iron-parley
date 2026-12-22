@@ -2,6 +2,13 @@
 
 ## 2026-12-22
 
+### 1.4.4 - The roster stays where you park the cursor
+- **Hover paging bug.** Root cause: a `useEffect` in `src/screens/WarbandDraft.tsx` mapped the focused champion's index in `CHAMPION_DEFS` onto `rosterPage`, but the visible roster is a different, sorted list (unlocked first, then star and name). Hovering a card set the focus, the effect jumped the page, the newly mounted card under the stationary cursor fired `mouseEnter`, and the roster paged again by itself - up to three page flips in a single hover, with the detail panel fading through opacity 0.
+- **Hover never pages.** The focus-to-page sync is gone. Paging is explicit only: the prev/next arrows, the mouse wheel (throttled), and Left/Right arrow keys. Hover only highlights and previews the detail.
+- **No ghost cards, no blank dossier.** The roster row swaps as one quick fade instead of `AnimatePresence mode="popLayout"` exit ghosts, and the dossier portrait/info are no longer keyed remounts, so the panel stays populated through every hover and page change.
+- **Proof.** Edge CDP at a real 1440x900 viewport, hovering 10s over the second-last card and 10s over the right edge of the last card: before, 3 and 2 automatic page flips with 6 and 5 low-opacity detail samples; after, 0 flips, page fixed at 1/4, 0 empty-detail samples, scrollLeft 0. Arrow click, wheel, ArrowRight/ArrowLeft and clear-slot-then-deploy all still work.
+- Version 1.4.4 everywhere (`package.json` is the single source); Android `versionName 1.4.4`, `versionCode 14400`.
+
 ### 1.4.3 - The warband you pick is the warband you march with
 - **Campaign team bug.** Root cause: the picked warband lived only in the in-memory game store and was re-initialized from `starterTeam()` on every reload; Free Skirmish also hard-coded the starter five. `src/lib/warbandSelection.ts` is now the single source of truth: the selection is persisted (ids and columns only, stats rebuilt from the roster), validated on load and before every battle (exactly five, unlocked-only, unique columns, 19★ cap), and an illegal or locked selection opens the draft with the reason instead of silently substituting starters. Campaign, Free Skirmish and Run use it; PvP keeps its separate server-validated draft.
 - **Durable accounts, prepared.** `/health` and `/ready` now report the database adapter and whether it is durable, so an ephemeral SQLite instance can never silently claim durability. Postgres TLS/pooling is configured for Neon on Render's 512 MiB free instance, and a repeatable SQLite→Postgres importer (dry-run, counts, checksums, idempotent inserts) plus `docs/DATABASE.md` cover the cutover. No backend deploy or restart was made.
