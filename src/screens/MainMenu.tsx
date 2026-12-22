@@ -19,6 +19,7 @@ import { AI_DIFFICULTIES } from '../engine/aiOpponent'
 import { CardArt } from '../components/CardArt'
 import { AuthEntry } from '../components/AuthEntry'
 import { CloudSavePanel } from '../components/CloudSavePanel'
+import { RedeemCodePanel } from '../components/RedeemCodePanel'
 import { CurrencyBar } from '../components/CurrencyBar'
 import { CosmeticBanner } from '../components/CosmeticBanner'
 import { LiveOpsOverlay } from '../components/LiveOpsOverlay'
@@ -1585,6 +1586,9 @@ function SettingsModal({ onClose, onCredits }: { onClose: () => void; onCredits:
         <div className="border-l border-[#333a46]/60 pl-7">
           <div className="mb-4">
             <CloudSavePanel />
+          </div>
+          <div className="mb-4">
+            <RedeemCodePanel />
           </div>
           <h3 className="mb-4 text-left font-display text-[calc(0.6875rem*var(--text-scale))] font-bold uppercase tracking-[0.28em] text-[#c9a45a]">
             {t('settings.quickRules')}

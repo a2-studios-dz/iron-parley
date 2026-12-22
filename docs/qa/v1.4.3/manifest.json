@@ -1,0 +1,138 @@
+{
+  "generatedAt": "2026-12-22T09:11:34.929Z",
+  "viewport": {
+    "width": 1344,
+    "height": 756
+  },
+  "method": "Hidden offscreen Electron window on the production build; no real-phone claim.",
+  "picked": [
+    {
+      "id": "pitch-slinger",
+      "name": "Pitch-Slinger",
+      "star": 3
+    },
+    {
+      "id": "toll-road-pikeman",
+      "name": "Toll-Road Pikeman",
+      "star": 3
+    },
+    {
+      "id": "alley-trapper",
+      "name": "Alley-Trapper",
+      "star": 3
+    },
+    {
+      "id": "field-chirurgeon",
+      "name": "Field Chirurgeon",
+      "star": 3
+    },
+    {
+      "id": "foundry-smelter",
+      "name": "Foundry-Smelter",
+      "star": 3
+    }
+  ],
+  "screens": {
+    "01-draft": {
+      "bytes": 1100971,
+      "slots": [
+        "Slot I: Pitch-Slinger",
+        "Slot II: Toll-Road Pikeman",
+        "Slot III: Alley-Trapper",
+        "Slot IV: Field Chirurgeon",
+        "Slot V: Foundry-Smelter"
+      ]
+    },
+    "02-draft-after-reload": {
+      "bytes": 1100948,
+      "slots": [
+        "Slot I: Pitch-Slinger",
+        "Slot II: Toll-Road Pikeman",
+        "Slot III: Alley-Trapper",
+        "Slot IV: Field Chirurgeon",
+        "Slot V: Foundry-Smelter"
+      ]
+    },
+    "03-campaign-battle": {
+      "bytes": 1172561,
+      "stage": "The Salt Road · The Broken Gate",
+      "pickedVisible": [
+        {
+          "name": "Pitch-Slinger",
+          "visible": true
+        },
+        {
+          "name": "Toll-Road Pikeman",
+          "visible": true
+        },
+        {
+          "name": "Alley-Trapper",
+          "visible": true
+        },
+        {
+          "name": "Field Chirurgeon",
+          "visible": true
+        },
+        {
+          "name": "Foundry-Smelter",
+          "visible": true
+        }
+      ]
+    },
+    "04-skirmish-battle": {
+      "bytes": 1209372,
+      "pickedVisible": [
+        {
+          "name": "Pitch-Slinger",
+          "visible": true
+        },
+        {
+          "name": "Toll-Road Pikeman",
+          "visible": true
+        },
+        {
+          "name": "Alley-Trapper",
+          "visible": true
+        },
+        {
+          "name": "Field Chirurgeon",
+          "visible": true
+        },
+        {
+          "name": "Foundry-Smelter",
+          "visible": true
+        }
+      ]
+    },
+    "05-run": {
+      "bytes": 548326,
+      "pickedVisible": [
+        {
+          "name": "Pitch-Slinger",
+          "visible": true
+        },
+        {
+          "name": "Toll-Road Pikeman",
+          "visible": true
+        },
+        {
+          "name": "Alley-Trapper",
+          "visible": true
+        },
+        {
+          "name": "Field Chirurgeon",
+          "visible": true
+        },
+        {
+          "name": "Foundry-Smelter",
+          "visible": true
+        }
+      ]
+    },
+    "06-pvp-lobby": {
+      "bytes": 677383,
+      "note": "PvP drafts separately on the server; no starter fallback exists in DraftPhase."
+    }
+  },
+  "storedAfterReload": "{\"version\":1,\"entries\":[{\"id\":\"pitch-slinger\",\"col\":0},{\"id\":\"toll-road-pikeman\",\"col\":1},{\"id\":\"alley-trapper\",\"col\":2},{\"id\":\"field-chirurgeon\",\"col\":3},{\"id\":\"foundry-smelter\",\"col\":4}]}"
+}

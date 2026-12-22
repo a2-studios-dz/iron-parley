@@ -125,7 +125,10 @@ export function WarbandDraft() {
             text: `NEEDS ${5 - count} MORE CHAMPION${5 - count === 1 ? '' : 'S'}`,
             tone: 'warn' as const,
           }
-        : { text: 'WARBAND NOT LEGAL', tone: 'bad' as const }
+        : {
+            text: (draftValidation.reason ?? 'WARBAND NOT LEGAL').toUpperCase(),
+            tone: 'bad' as const,
+          }
 
   /* ---------------- actions ---------------- */
 
@@ -240,6 +243,14 @@ export function WarbandDraft() {
     if (!result.ok) {
       soundEngine.play('cardDeselect')
       setShareMsg(result.reason)
+      return
+    }
+    const locked = result.champions.filter((c) => !unlockedChampions.includes(c.id))
+    if (locked.length > 0) {
+      soundEngine.play('cardDeselect')
+      setShareMsg(
+        `Locked champion${locked.length === 1 ? '' : 's'}: ${locked.map((c) => c.name).join(', ')}`,
+      )
       return
     }
     setDraft(result.champions)

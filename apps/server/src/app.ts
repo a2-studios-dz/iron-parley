@@ -4,7 +4,7 @@ import rateLimit from '@fastify/rate-limit'
 import websocket from '@fastify/websocket'
 import helmet from '@fastify/helmet'
 import { ZodError } from 'zod'
-import { closeDb, DbUnavailableError, lazyDb, type Queryable } from './db'
+import { closeDb, DbUnavailableError, dbDurability, lazyDb, type Queryable } from './db'
 import { AuthError } from './auth/service'
 import { authRoutes } from './routes/auth'
 import { friendRoutes } from './routes/friends'
@@ -12,7 +12,9 @@ import { profileRoutes } from './routes/profile'
 import { pvpRoutes } from './routes/pvp'
 import { rankedRoutes } from './routes/ranked'
 import { liveOpsRoutes } from './routes/liveops'
+import { redeemRoutes } from './routes/redeem'
 import { LiveOpsError } from './liveops/service'
+import { RedeemError } from './redeem/service'
 import { FriendError } from './friends/service'
 
 export interface BuildAppOptions {
@@ -53,21 +55,26 @@ export async function buildApp(opts: BuildAppOptions = {}): Promise<FastifyInsta
 
   app.decorate('db', opts.db ?? lazyDb())
 
-  app.get('/health', async () => ({
-    ok: true,
-    service: 'iron-parley-server',
-    schema: 2,
-    uptime: Math.round(process.uptime()),
-    time: new Date().toISOString(),
-  }))
+  app.get('/health', async () => {
+    const durability = dbDurability()
+    return {
+      ok: true,
+      service: 'iron-parley-server',
+      schema: 2,
+      db: durability.kind,
+      durable: durability.durable,
+      uptime: Math.round(process.uptime()),
+      time: new Date().toISOString(),
+    }
+  })
 
   app.get('/ready', async (_req, reply) => {
     try {
       await app.db.query('SELECT 1 AS ok')
-      return { ok: true, db: 'up' }
+      return { ok: true, db: 'up', durable: dbDurability().durable }
     } catch {
       reply.code(503)
-      return { ok: false, db: 'down' }
+      return { ok: false, db: 'down', durable: dbDurability().durable }
     }
   })
 
@@ -91,6 +98,10 @@ export async function buildApp(opts: BuildAppOptions = {}): Promise<FastifyInsta
       reply.code(err.statusCode).send({ error: err.code })
       return
     }
+    if (err instanceof RedeemError) {
+      reply.code(err.statusCode).send({ error: err.code })
+      return
+    }
     if (err instanceof DbUnavailableError) {
       reply.code(503).send({ error: err.code, message: err.message })
       return
@@ -110,6 +121,7 @@ export async function buildApp(opts: BuildAppOptions = {}): Promise<FastifyInsta
   await app.register(pvpRoutes)
   await app.register(rankedRoutes)
   await app.register(liveOpsRoutes)
+  await app.register(redeemRoutes)
 
   app.addHook('onClose', async () => {
     if (!opts.db) await closeDb()

@@ -73,7 +73,10 @@ build-time default can be baked in with
 ## Environment variable names (values are never committed)
 | Name | Purpose |
 | --- | --- |
-| `DATABASE_URL` | Optional Postgres connection string (Neon pooled) |
+| `DATABASE_URL` | Optional Postgres connection string (Neon pooled); see `docs/DATABASE.md` |
+| `DATABASE_SSL` | Optional `true` to force TLS when the URL has no `sslmode` |
+| `DATABASE_SSL_STRICT` | `false` disables certificate verification (default: verify) |
+| `DATABASE_POOL_MAX` | Optional Postgres pool size (default 5) |
 | `SQLITE_PATH` | SQLite file when `DATABASE_URL` is unset (default `.data/iron-parley.sqlite`) |
 | `OWNER_USERNAME` | Owner account name (a name, not a secret); grants all 39 champions |
 | `JWT_SECRET` | Signs access tokens - long random string |

@@ -2,7 +2,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildApp } from './app'
 import { loadEnv } from './env'
-import { dbAvailable, getDb, unavailableDb } from './db'
+import { dbAvailable, dbDurability, getDb, unavailableDb } from './db'
 import { migrate } from './migrate'
 import { runAccountBootMigration } from './accounts/boot'
 
@@ -30,6 +30,13 @@ try {
 } catch (err) {
   app.log.error(err)
   process.exit(1)
+}
+
+const durability = dbDurability()
+if (env.NODE_ENV === 'production' && !durability.durable) {
+  app.log.warn(
+    `[db] ${durability.note}. Accounts can be lost on the next deploy or restart: set DATABASE_URL to a durable Postgres.`,
+  )
 }
 
 // Apply pending migrations, then the idempotent account maintenance, in the

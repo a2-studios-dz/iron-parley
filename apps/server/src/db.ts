@@ -35,6 +35,34 @@ let pending: Promise<Queryable> | null = null
 
 export type DbKind = 'postgres' | 'pglite' | 'sqlite'
 
+export interface DbDurability {
+  kind: DbKind
+  /** Storage survives a deploy/restart. Only a real Postgres is durable here. */
+  durable: boolean
+  /** Short, non-secret explanation for /health and the boot log. */
+  note: string
+}
+
+/**
+ * Honest durability report. Render's free filesystem is ephemeral, so SQLite
+ * there is not durable even though it works. PGlite is durable only on a
+ * persistent local disk. Never claims durability that DATABASE_URL provides.
+ */
+export function dbDurability(): DbDurability {
+  const kind = dbKind()
+  if (kind === 'postgres') {
+    return { kind, durable: true, note: 'DATABASE_URL Postgres' }
+  }
+  if (kind === 'sqlite') {
+    return {
+      kind,
+      durable: false,
+      note: 'SQLite file: local only; ephemeral on Render free',
+    }
+  }
+  return { kind, durable: false, note: 'PGlite: local dev; ephemeral on Render free' }
+}
+
 /**
  * Which engine runs here.
  * - DATABASE_URL always wins: a real Postgres (Render/Neon/Docker).
@@ -85,7 +113,23 @@ export async function getDb(): Promise<Queryable> {
 async function initDb(): Promise<Queryable> {
   if (dbKind() === 'postgres') {
     const { Pool } = await import('pg')
-    const pool = new Pool({ connectionString: process.env.DATABASE_URL })
+    // Neon (and any managed Postgres) requires TLS. sslmode=require in the URL
+    // is honoured here explicitly; verification stays on unless the operator
+    // opts out for a provider with a private CA.
+    const url = process.env.DATABASE_URL ?? ''
+    const sslRequested =
+      process.env.DATABASE_SSL === 'true' || /[?&]sslmode=(require|verify-ca|verify-full)/.test(url)
+    const pool = new Pool({
+      connectionString: url,
+      ssl: sslRequested
+        ? { rejectUnauthorized: process.env.DATABASE_SSL_STRICT !== 'false' }
+        : undefined,
+      // Render free shares 512 MiB with the node process; a small pool is plenty
+      // for this API and keeps Neon's connection count low.
+      max: Number(process.env.DATABASE_POOL_MAX ?? 5),
+      idleTimeoutMillis: 30_000,
+      connectionTimeoutMillis: 15_000,
+    })
     const queryable: Queryable = {
       query: async <T>(sql: string, params?: unknown[]) => {
         const result = await pool.query(sql, params as unknown[])
@@ -132,26 +176,47 @@ async function initDb(): Promise<Queryable> {
     if (dir) fs.mkdirSync(dir, { recursive: true })
     const lite = dir ? new PGlite(dir) : new PGlite()
     await lite.waitReady
-    client = {
+    // One connection: transactions must not interleave with each other or
+    // with an outside query, exactly like the SQLite adapter. Production
+    // Postgres uses a pool with one connection per transaction.
+    const txContext = new AsyncLocalStorage<boolean>()
+    let txLock: Promise<void> = Promise.resolve()
+    const queryable: Queryable = {
       query: async <T>(sql: string, params?: unknown[]) => {
-        const result = await lite.query<T>(sql, params as never[])
-        return { rows: result.rows }
+        const run = async () => {
+          const result = await lite.query<T>(sql, params as never[])
+          return { rows: result.rows }
+        }
+        if (txContext.getStore()) return run()
+        await txLock
+        return run()
       },
       exec: async (sql: string) => {
+        if (!txContext.getStore()) await txLock
         await lite.exec(sql)
       },
       transaction: async <T>(fn: (tx: Queryable) => Promise<T>) => {
-        await lite.query('BEGIN')
+        if (txContext.getStore()) return fn(queryable)
+        const previous = txLock
+        let release!: () => void
+        txLock = new Promise<void>((resolve) => {
+          release = resolve
+        })
+        await previous
         try {
-          const out = await fn(client!)
+          await lite.query('BEGIN')
+          const out = await txContext.run(true, () => fn(queryable))
           await lite.query('COMMIT')
           return out
         } catch (err) {
           await lite.query('ROLLBACK')
           throw err
+        } finally {
+          release()
         }
       },
     }
+    client = queryable
     closer = async () => {
       await lite.close()
     }
@@ -256,7 +321,7 @@ async function initSqlite(): Promise<Queryable> {
       return runQuery<T>(sql, params)
     },
     exec: async (sql: string) => {
-      await txLock
+      if (!txContext.getStore()) await txLock
       db.exec(translateSqlToSqlite(sql))
     },
     transaction: async <T>(fn: (tx: Queryable) => Promise<T>) => {

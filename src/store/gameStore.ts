@@ -26,6 +26,11 @@ import { oathBonuses } from '../engine/progression'
 import { soundEngine } from '../audio/soundEngine'
 import { useProfileStore, type BattleRewardSummary } from './profileStore'
 import { useRunStore } from './runStore'
+import {
+  readStoredWarband,
+  validateWarband,
+  writeStoredWarband,
+} from '../lib/warbandSelection'
 
 export type Screen = 'MAIN_MENU' | 'WARBAND_DRAFT' | 'BATTLE' | 'CAMPAIGN' | 'RUN' | 'PVP' | 'ICONS'
 
@@ -195,8 +200,15 @@ const newVfxEvent = (event: Omit<VfxEvent, 'id' | 'timestamp'>): VfxEvent => ({
   timestamp: now(),
 })
 
-const initialDraft = starterTeam()
-const initialValidation = validateTeam(initialDraft.map((c) => ({ ...c })))
+// One source of truth for the warband: the saved selection if there is one,
+// the starter five only on a genuinely fresh save. A saved-but-broken
+// selection is kept as-is (possibly empty) and reported, never replaced.
+const storedWarband = readStoredWarband()
+const initialDraft = storedWarband.status === 'empty' ? starterTeam() : storedWarband.champions
+const initialValidation =
+  storedWarband.status === 'invalid'
+    ? { valid: false, reason: storedWarband.reason }
+    : validateWarband(initialDraft, useProfileStore.getState().unlockedChampions)
 
 export const useGameStore = create<GameStore>((set, get) => ({
   // Screen
@@ -205,10 +217,15 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
   // Draft
   draft: initialDraft,
-  setDraft: (d) => set({ draft: d }),
+  setDraft: (d) => {
+    set({ draft: d })
+    writeStoredWarband(d)
+    get().validateDraft()
+  },
   assignChampion: (defId, col) => {
     const def = CHAMPION_DEFS.find((d) => d.id === defId)
     if (!def || col < 0 || col > 4) return
+    if (!useProfileStore.getState().unlockedChampions.includes(defId)) return
     set((draftState) => {
       const next = draftState.draft.map((c) => ({ ...c }))
       const existingIdx = next.findIndex((c) => c.id === defId)
@@ -235,12 +252,14 @@ export const useGameStore = create<GameStore>((set, get) => ({
       else next.push(champ)
       return { draft: next }
     })
+    writeStoredWarband(get().draft)
     get().validateDraft()
   },
   clearSlot: (col) => {
     set((draftState) => ({
       draft: draftState.draft.filter((c) => c.col !== col),
     }))
+    writeStoredWarband(get().draft)
     get().validateDraft()
   },
   swapSlots: (colA, colB) => {
@@ -254,19 +273,24 @@ export const useGameStore = create<GameStore>((set, get) => ({
       }
       return { draft: next }
     })
+    writeStoredWarband(get().draft)
     get().validateDraft()
   },
   autoFillDraft: () => {
     set({ draft: starterTeam() })
+    writeStoredWarband(get().draft)
     get().validateDraft()
   },
   clearDraft: () => {
     set({ draft: [] })
+    writeStoredWarband([])
     get().validateDraft()
   },
   draftValidation: initialValidation,
   validateDraft: () => {
-    set({ draftValidation: validateTeam(get().draft) })
+    // Unlocked-only is enforced here: a profile/cloud load can change the
+    // roster, and the selection is re-checked instead of silently falling back.
+    set({ draftValidation: validateWarband(get().draft, useProfileStore.getState().unlockedChampions) })
   },
 
   // Match
@@ -302,9 +326,20 @@ export const useGameStore = create<GameStore>((set, get) => ({
     })
   },
   quickSkirmish: () => {
-    const p1 = starterTeam()
-    const p2 = enemyWarband()
-    get().startMatch(p1, p2)
+    // Skirmish uses the same picked warband as the campaign. If it is not
+    // legal the draft opens with the reason instead of quietly using starters.
+    const selection = validateWarband(
+      get().draft,
+      useProfileStore.getState().unlockedChampions,
+    )
+    if (!selection.valid) {
+      set({ draftValidation: selection, screen: 'WARBAND_DRAFT', pendingStageId: null })
+      return
+    }
+    get().startMatch(
+      get().draft.map((c) => ({ ...c })),
+      enemyWarband(),
+    )
   },
   rematch: () => {
     const { activeStageId, draft } = get()
@@ -379,8 +414,12 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const stage = getStage(stageId)
     if (!stage) return
     const draft = get().draft.map((c) => ({ ...c }))
-    if (!validateTeam(draft).valid) {
-      set({ pendingStageId: stageId, screen: 'WARBAND_DRAFT' })
+    const selection = validateWarband(
+      draft,
+      useProfileStore.getState().unlockedChampions,
+    )
+    if (!selection.valid) {
+      set({ pendingStageId: stageId, screen: 'WARBAND_DRAFT', draftValidation: selection })
       return
     }
 
@@ -506,7 +545,14 @@ export const useGameStore = create<GameStore>((set, get) => ({
       const def = CHAMPION_DEFS.find((d) => d.id === entry.defId) ?? CHAMPION_DEFS[0]
       return makeChampion(def, entry.col)
     })
-    if (!validateTeam(warband.map((c) => ({ ...c }))).valid) return
+    // A run's warband is locked in when the run starts; it is validated here
+    // against the roster and the cap but never swapped for the starter five.
+    if (
+      !validateWarband(warband, useProfileStore.getState().unlockedChampions).valid ||
+      !validateTeam(warband.map((c) => ({ ...c }))).valid
+    ) {
+      return
+    }
 
     const seed = run.seed + run.depth * 7919
     const player = applyRunRelics(warband, run.relics, seed)
@@ -1023,6 +1069,13 @@ export const useGameStore = create<GameStore>((set, get) => ({
  * Applies the persistent Warband Oath bonuses to the player's deployed team.
  * Stars never change, so team validation still runs on the base champions.
  */
+// A cloud/profile load can add unlocks after the warband was restored from
+// storage. Re-validate then so the March button reflects the live roster.
+useProfileStore.subscribe((state, previous) => {
+  if (state.unlockedChampions === previous.unlockedChampions) return
+  useGameStore.getState().validateDraft()
+})
+
 function applyOaths(team: Champion[]): Champion[] {
   const rank = useProfileStore.getState().oathRank
   const { hp, atk } = oathBonuses(rank)

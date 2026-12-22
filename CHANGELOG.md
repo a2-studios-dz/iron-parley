@@ -2,6 +2,12 @@
 
 ## 2026-12-22
 
+### 1.4.3 - The warband you pick is the warband you march with
+- **Campaign team bug.** Root cause: the picked warband lived only in the in-memory game store and was re-initialized from `starterTeam()` on every reload; Free Skirmish also hard-coded the starter five. `src/lib/warbandSelection.ts` is now the single source of truth: the selection is persisted (ids and columns only, stats rebuilt from the roster), validated on load and before every battle (exactly five, unlocked-only, unique columns, 19★ cap), and an illegal or locked selection opens the draft with the reason instead of silently substituting starters. Campaign, Free Skirmish and Run use it; PvP keeps its separate server-validated draft.
+- **Durable accounts, prepared.** `/health` and `/ready` now report the database adapter and whether it is durable, so an ephemeral SQLite instance can never silently claim durability. Postgres TLS/pooling is configured for Neon on Render's 512 MiB free instance, and a repeatable SQLite→Postgres importer (dry-run, counts, checksums, idempotent inserts) plus `docs/DATABASE.md` cover the cutover. No backend deploy or restart was made.
+- **Redeem codes.** Authenticated `POST /redeem`: keyed-hash storage only, one redemption per account enforced by a primary key inside the crediting transaction, authoritative balance returned, per-account and per-IP rate limits, audit rows without plaintext, expiry/disable support. Settings has an honest entry panel; nothing is ever granted client-side. Initial plaintext codes are generated only to a private file outside the repo, never committed.
+- Version 1.4.3 everywhere (`package.json` is the single source); Android `versionName 1.4.3`, `versionCode 14300`.
+
 ### 1.4.2 - PvP duels on the same 16:9 war table as campaign battles
 - **Root cause.** The PvP battle was a separate responsive panel: a 720px-wide column with five stacked rows and 84/108px cards, so on a phone it read as a portrait list instead of the campaign war table.
 - **Shared layout, not a copy.** `src/components/BattleTable.tsx` now owns the board geometry (150x200 cards on the Stage column centres), the top/bottom HUD frame, the column stack, grave/empty markers and warband meters. Campaign `BattleBoard` and PvP `BattlePhase` both render through it, so card size is identical by construction.

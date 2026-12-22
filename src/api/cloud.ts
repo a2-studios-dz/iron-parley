@@ -255,6 +255,27 @@ const requireSession = (): CloudSession => {
   return session
 }
 
+/* ------------------------------------------------------------------ */
+/* Redeem codes                                                       */
+/* ------------------------------------------------------------------ */
+
+export interface RedeemResult {
+  /** Gems granted by this code. */
+  gems: number
+  /** Authoritative server balance after the grant. */
+  balance: number
+}
+
+/** Redeem one code on the signed-in account. The server grants the gems. */
+export async function redeemCode(code: string): Promise<RedeemResult> {
+  const res = await authFetch<{ ok: true; gems: number; balance: number }>(
+    '/redeem',
+    { method: 'POST', body: JSON.stringify({ code }) },
+    requireSession(),
+  )
+  return { gems: res.gems, balance: res.balance }
+}
+
 export async function fetchFriends(): Promise<FriendLists> {
   return authFetch('/friends', { method: 'GET' }, requireSession())
 }

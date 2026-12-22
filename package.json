@@ -1,7 +1,7 @@
 {
   "name": "iron-parley",
   "private": true,
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "Iron Parley — a 5v5 tactical card war of matte slate, weathered iron and blood-gold.",
   "author": "Iron Parley",
   "type": "module",
@@ -30,6 +30,8 @@
     "server:test:sqlite": "npm --workspace @iron-parley/server run test:sqlite",
     "server:typecheck": "npm --workspace @iron-parley/server run typecheck",
     "db:migrate": "npm --workspace @iron-parley/server run db:migrate",
+    "db:import-sqlite": "npm --workspace @iron-parley/server run db:import-sqlite",
+    "redeem-codes": "npm --workspace @iron-parley/server run redeem-codes",
     "verify:backend": "npm --workspace @iron-parley/server run verify"
   },
   "dependencies": {

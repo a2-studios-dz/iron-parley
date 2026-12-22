@@ -1,0 +1,41 @@
+{
+  "viewport": "1344x756",
+  "images": [
+    {
+      "file": "01-draft.png",
+      "width": 1344,
+      "height": 756,
+      "bytes": 1100971
+    },
+    {
+      "file": "02-draft-after-reload.png",
+      "width": 1344,
+      "height": 756,
+      "bytes": 1100948
+    },
+    {
+      "file": "03-campaign-battle.png",
+      "width": 1344,
+      "height": 756,
+      "bytes": 1172561
+    },
+    {
+      "file": "04-skirmish-battle.png",
+      "width": 1344,
+      "height": 756,
+      "bytes": 1209372
+    },
+    {
+      "file": "05-run.png",
+      "width": 1344,
+      "height": 756,
+      "bytes": 548326
+    },
+    {
+      "file": "06-pvp-lobby.png",
+      "width": 1344,
+      "height": 756,
+      "bytes": 677383
+    }
+  ]
+}

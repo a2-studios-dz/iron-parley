@@ -12,6 +12,8 @@
     "test:sqlite": "vitest run --config vitest.sqlite.config.ts",
     "build": "tsc --noEmit && node ../../scripts/build-server.mjs",
     "db:migrate": "tsx scripts/migrate.ts",
+    "db:import-sqlite": "tsx scripts/import-sqlite.ts",
+    "redeem-codes": "tsx scripts/redeem-codes.ts",
     "loadtest": "tsx scripts/loadtest.ts",
     "verify": "npm run typecheck && npm run test && npm run test:sqlite && npm run build"
   },
